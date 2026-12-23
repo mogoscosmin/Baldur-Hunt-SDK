@@ -1,0 +1,5 @@
+# Only what the GitHub workflow "Game server" needs to publish the Edge Function. The database is changed separately (migrations).
+project_id = "baldur-hunt"
+
+[functions.game]
+verify_jwt = false

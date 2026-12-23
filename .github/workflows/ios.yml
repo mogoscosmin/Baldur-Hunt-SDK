@@ -11,6 +11,11 @@ on:
         description: Send the build to TestFlight
         type: boolean
         default: true
+      server:
+        description: Game server the build talks to (staging until the public launch)
+        type: choice
+        options: [staging, production]
+        default: staging
 concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
@@ -24,6 +29,9 @@ jobs:
         with: { node-version: 24, cache: npm }
       - uses: maxim-lobanov/setup-xcode@v1
         with: { xcode-version: latest-stable }
+      - name: Game server (test builds and runs by hand default to staging)
+        if: github.event_name == 'push' || inputs.server != 'production'
+        run: cp conf/config.staging.js www/config.js
       - run: npm ci
       - run: npx cap sync ios
       - name: Check that the app compiles (no signing)

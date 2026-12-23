@@ -16,6 +16,10 @@ The apps are a Capacitor shell around the game. The game is in `www/` and is bui
 | Android upload key | Run workflow, once | the upload key for Google Play (artifact, kept 1 day) |
 | iOS | a push that changes the iOS project | a check that the app compiles, nothing signed |
 | iOS | Run workflow (by hand) | archive signed by Apple's cloud signing, sent to TestFlight |
+| Game server | a push that changes `supabase/functions` | the game server published to the staging project |
+| Game server | Run workflow (by hand) | the game server published to staging or production |
+
+Test builds talk to the **staging** server (`conf/config.staging.js`); builds run by hand ask which server (staging until the public launch).
 
 Secrets go in GitHub: **Settings > Secrets and variables > Actions > New repository secret**. Nothing secret is ever stored in the repository.
 
@@ -41,6 +45,14 @@ Secrets go in GitHub: **Settings > Secrets and variables > Actions > New reposit
    - `APPLE_TEAM_ID`: developer.apple.com > Account > Membership details > Team ID
 5. **Actions > iOS > Run workflow** (upload on). After Apple processes it (about 10 to 30 minutes) the build shows in TestFlight.
 6. App Store Connect > the app > **Monetization > In-App Purchases**: create the Gem packs below as **Consumable**. The Paid Apps agreement (Business) must be active before purchases work.
+
+## C. The game server (one time)
+
+1. supabase.com > your avatar > **Account preferences > Access Tokens > Generate new token** (name: GitHub). Copy it (shown once).
+2. GitHub secret `SUPABASE_ACCESS_TOKEN`: the token.
+3. **Actions > Game server > Run workflow** (staging). Production only after its database migration is in place.
+
+The database changes (`supabase/*.sql` in the website source) are applied separately, staging first.
 
 ## Gem packs (store products)
 

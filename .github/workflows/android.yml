@@ -11,6 +11,11 @@ on:
         type: choice
         options: [none, internal, alpha, beta, production]
         default: none
+      server:
+        description: Game server the build talks to (staging until the public launch)
+        type: choice
+        options: [staging, production]
+        default: staging
       status:
         description: Release status on Google Play (draft until the app has been published once)
         type: choice
@@ -31,6 +36,9 @@ jobs:
         with: { distribution: temurin, java-version: 21, cache: gradle }
       - uses: android-actions/setup-android@v3
         with: { packages: platform-tools }   # the runner has the SDK; this only accepts the licences
+      - name: Game server (test builds and runs by hand default to staging)
+        if: github.event_name == 'push' || inputs.server != 'production'
+        run: cp conf/config.staging.js www/config.js
       - run: npm ci
       - run: npx cap sync android
       - name: Test build (APK, installable on a phone; purchases do not work in it)
