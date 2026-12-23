@@ -30,6 +30,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21, cache: gradle }
       - uses: android-actions/setup-android@v3
+        with: { packages: platform-tools }   # the runner has the SDK; this only accepts the licences
       - run: npm ci
       - run: npx cap sync android
       - name: Test build (APK, installable on a phone; purchases do not work in it)
