@@ -17,6 +17,9 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        // Dark, not white, around the game: the strip next to the camera cut-out is painted like the sea.
+        getWindow().getDecorView().setBackgroundColor(0xFF02171C);
+        getBridge().getWebView().setBackgroundColor(0xFF02171C);
         WebSettings s = getBridge().getWebView().getSettings();
         s.setUseWideViewPort(true);
         s.setLoadWithOverviewMode(true);

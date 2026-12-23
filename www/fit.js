@@ -22,12 +22,13 @@
   let todo = new Set(), queued = false;
   const floorPx = () => Math.min(12, Math.max(10, 8.2 / (parseFloat(getComputedStyle(H).getPropertyValue('--vz')) || 1)));
   function raise() {
-    queued = false; if (!H.classList.contains('scaled')) { todo.clear(); return; } const min = floorPx();
+    queued = false; if (!H.classList.contains('scaled')) { todo.clear(); return; } const min = floorPx(), low = [];
+    // all the reading first, then all the writing: a write between two reads would make the browser lay the page out again each time
     for (const root of todo) { if (!root.isConnected) continue; for (const el of [root, ...root.querySelectorAll('*')]) {
       if (el.dataset.fl || /^(SCRIPT|STYLE|SVG|CANVAS|IMG|PATH)$/i.test(el.tagName) || el.closest('svg,#nav')) continue;
       let txt = false; for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { txt = true; break; } if (!txt) continue;
-      const f = parseFloat(getComputedStyle(el).fontSize); if (f && f < min) { el.style.fontSize = min + 'px'; el.dataset.fl = 1; } } }
-    todo.clear();
+      const f = parseFloat(getComputedStyle(el).fontSize); if (f && f < min) low.push(el); } }
+    todo.clear(); for (const el of low) { el.style.fontSize = min + 'px'; el.dataset.fl = 1; }
   }
   const watch = () => { if (!document.body) return setTimeout(watch, 50); todo.add(document.body); raise(); new MutationObserver(list => { for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1) todo.add(n); else if (n.nodeType === 3 && n.parentElement) todo.add(n.parentElement); if (todo.size && !queued) { queued = true; requestAnimationFrame(raise); } }).observe(document.body, { childList: true, subtree: true }); };
   watch();

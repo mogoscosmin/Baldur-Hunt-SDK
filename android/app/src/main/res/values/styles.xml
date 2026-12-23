@@ -13,6 +13,10 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- The game's dark sea behind everything: the strip beside the camera cut-out and any moment before the game is drawn. -->
+        <item name="android:windowBackground">#FF02171C</item>
+        <item name="android:statusBarColor">#FF02171C</item>
+        <item name="android:navigationBarColor">#FF02171C</item>
     </style>
 
 

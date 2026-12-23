@@ -1,0 +1,200 @@
+/* Phones held sideways (fit.js: html.scaled). The pages are game screens, not web pages: each one fits the screen, nothing scrolls the
+   whole page, headers are one compact row, long grids are turned page by page with a swipe (swipe.js) and side panels scroll inside
+   themselves. The painted design and the top bar stay as they are; only sizes and placement change. */
+
+/* ---------- every page: one screen, no page scroll ---------- */
+html.scaled .page{overflow:hidden}
+html.scaled .page:not([hidden]){display:block}
+html.scaled .page>.w{height:100%;max-width:none;margin:0;padding:.45rem .9rem .55rem 2rem;gap:.5rem;align-content:stretch;overflow:hidden}
+html.scaled .page .split{grid-template-columns:minmax(0,1fr) 20rem;gap:.75rem;align-items:stretch;min-height:0;height:100%}
+html.scaled .page .split>.stack{min-height:0;gap:.45rem;align-content:start;grid-template-rows:auto auto auto minmax(0,1fr)}
+html.scaled .page .split>aside.stack{overflow-y:auto;overscroll-behavior:contain;padding-right:.2rem;grid-template-rows:none;scrollbar-width:thin}
+
+/* the big painted banner becomes a one-line header: the page's name and its buttons */
+html.scaled .page .hero{min-height:0;display:flex;align-items:center;gap:.8rem;padding:0}
+html.scaled .page .hero>.bgp,html.scaled .page .hero .txt,html.scaled .page .hero .eye,html.scaled .page .hero .glow,html.scaled .page .hero h1{display:none}
+html.scaled .page .hero .tit{display:block;flex:1 1 auto;min-width:0}
+html.scaled .page .hero .caps{margin:0;font:700 1.25rem/1.1 Cinzel,serif;letter-spacing:.06em;color:#f1c56b;text-shadow:0 1px 0 #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.scaled .page .hero .btns{display:flex;gap:.45rem;margin:0;flex:none}
+html.scaled .page .hero .btns button{min-height:2.3rem;padding:.3rem .8rem;font-size:.85rem}
+
+/* tabs: one row */
+html.scaled .tabs4{grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+html.scaled .tabs4 button{min-height:2.5rem;padding:.25rem .5rem;gap:.4rem}
+html.scaled .tabs4 button svg{width:1.1rem;height:1.1rem}
+html.scaled .tabs4 b{font-size:.85rem}
+html.scaled .tabs4 small{font-size:.68rem}
+
+/* search and filters: one compact row */
+html.scaled .page .tools{flex-wrap:nowrap;gap:.4rem}
+html.scaled .page .tools .sech{display:none}
+html.scaled .page .tools .seek{flex:1 1 9rem;min-width:0}
+html.scaled .page .tools .sel{width:auto;flex:0 1 8.2rem;min-width:0}
+html.scaled .page .tools .in{min-height:2.1rem;font-size:.8rem;padding-block:.2rem}
+
+/* grids of cards: one page of cards fills the space, the pager is a small row of dots under it, a swipe turns the page */
+html.scaled .page .rels{grid-template-columns:repeat(8,minmax(0,1fr));gap:.4rem}
+html.scaled .page .rc{padding:.3rem .25rem .35rem;gap:.15rem}
+html.scaled .page .rc .pic img{max-height:4.6rem;object-fit:contain}
+html.scaled .page .rc h3{font-size:.72rem;line-height:1.1;margin:0}
+html.scaled .page .rc .q{font-size:.62rem}
+html.scaled .page .rc .se{display:none}
+html.scaled .page .pager{gap:.15rem;margin-top:.25rem}
+html.scaled .page .pager button{min-width:1.7rem;min-height:1.7rem;padding:0 .3rem;font-size:.75rem}
+html.scaled .swiped{animation:swin .22s ease-out}
+html.scaled .swiped.back{animation-name:swback}
+@keyframes swin{from{transform:translateX(2.5rem);opacity:.35}}
+@keyframes swback{from{transform:translateX(-2.5rem);opacity:.35}}
+
+/* ---------- Museum ---------- */
+html.scaled #museum .fset{display:none}
+html.scaled #museum #mg{min-height:0;overflow:hidden;align-content:start}
+html.scaled #museum aside #mp{min-height:0}
+/* the relic's details on the right: picture and name side by side, the facts in one column under them */
+html.scaled #rel,html.scaled #hp{padding:.7rem .75rem}
+html.scaled #rel .hd,html.scaled #hp .hd{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.6rem;align-items:start}
+html.scaled #rel .hd .pic img,html.scaled #hp .hd .pic img{width:5.2rem;height:5.2rem;object-fit:contain}
+html.scaled #rel .hd h2,html.scaled #hp .hd h2{font-size:1.15rem;line-height:1.1;margin:0 0 .25rem}
+html.scaled #rel .hd .mt,html.scaled #hp .hd .mt{grid-column:1/-1;width:100%;font-size:.78rem}
+html.scaled #rel .hd .mt td:first-child,html.scaled #hp .hd .mt td:first-child{width:5.6rem;white-space:normal;line-height:1.1}
+html.scaled #rel .hd>div,html.scaled #hp .hd>div{display:contents}
+html.scaled #rel .hd>div>h2,html.scaled #rel .hd>div>.tag2{grid-column:2}
+html.scaled #rel .hd>div>.tag2{justify-self:start;margin-top:-2.6rem}
+html.scaled #rel p,html.scaled #rel dd,html.scaled #rel dt,html.scaled #hp p,html.scaled #hp dd,html.scaled #hp dt{font-size:.8rem}
+html.scaled #rel .om,html.scaled #hp .om{height:4.6rem}
+
+/* titles: the top bar already shows which page is open, so a page keeps only a small title line where it has room */
+html.scaled .page .hero{min-height:0!important;height:auto}
+html.scaled .page .hero>div:not(.tit):not(.btns){display:flex;align-items:center;gap:.8rem;min-width:0;flex:1 1 auto}
+
+/* ---------- Shop: the categories on top, the goods turn sideways with a swipe, the cart on the right ---------- */
+html.scaled #shop>.w{grid-template-rows:auto minmax(0,1fr)}
+html.scaled #shop .hero,html.scaled #shop .shp>.side,html.scaled #shop .eyeh,html.scaled #shop .ft4,html.scaled #shop .shp>.stack>.tools,html.scaled #shop .shp>.stack>p.q2{display:none}
+html.scaled #shop .ctabs{display:flex;gap:.4rem;flex-wrap:nowrap}
+html.scaled #shop .ctabs button{flex:1 1 0;min-width:0;min-height:2.4rem;padding:.2rem .4rem;font-size:.8rem;white-space:nowrap}
+html.scaled #shop .shp{grid-template-columns:minmax(0,1fr) 18.5rem;gap:.7rem;min-height:0;height:100%;align-items:stretch}
+html.scaled #shop .shp>.stack{min-height:0;grid-template-rows:minmax(0,1fr)}
+html.scaled #shop .shp>.stack{grid-column:1;grid-row:1;order:0}
+html.scaled #shop .shp>#ct{grid-column:2;grid-row:1;order:0;width:auto}
+html.scaled #shop #sg{min-height:0;height:100%}
+html.scaled .snapx,html.scaled #shop #sg>div{display:grid!important;grid-auto-flow:column;grid-template-rows:repeat(2,minmax(0,1fr));grid-template-columns:none!important;grid-auto-columns:calc((100% - 3 * .5rem) / 4);gap:.5rem;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+html.scaled .snapx::-webkit-scrollbar,html.scaled #shop #sg>div::-webkit-scrollbar{display:none}
+html.scaled #shop #sg .card{scroll-snap-align:start;min-height:0;padding:.45rem .5rem .5rem;display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;gap:.2rem;overflow:hidden}
+html.scaled #shop #sg .card .pic{min-height:0;display:grid;place-items:center}
+html.scaled #shop #sg .card .pic img{max-height:100%;max-width:100%;object-fit:contain}
+html.scaled #shop #sg .card h3{font-size:.82rem;line-height:1.1;margin:0}
+html.scaled #shop #sg .card p{font-size:.68rem;line-height:1.2;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.scaled #shop #sg .card button.s,html.scaled #shop #sg .card button.g{min-height:2rem;font-size:.75rem;padding:.2rem .5rem}
+html.scaled #shop #ct{overflow-y:auto;overscroll-behavior:contain;padding:.7rem .75rem;position:relative;top:0;max-height:none;scrollbar-width:thin}
+html.scaled #shop #ct h2{font-size:1rem}
+html.scaled #shop #ct .q2{font-size:.72rem}
+
+/* ---------- Market: the tabs on top, filters in a narrow column, the lots and the trader's stall scroll inside ---------- */
+html.scaled #market>.w{grid-template-rows:auto minmax(0,1fr)}
+html.scaled #market .hero>.bgp,html.scaled #market .hero .tit{display:none}
+html.scaled #market .mtabs{display:flex;gap:.4rem;margin:0}
+html.scaled #market .mtabs button{min-height:2.3rem;padding:.2rem .8rem;font-size:.8rem}
+html.scaled #market .mk2{grid-template-columns:13rem minmax(0,1fr);gap:.7rem;min-height:0;height:100%;align-items:stretch}
+html.scaled #market .mk2>.side{overflow-y:auto;overscroll-behavior:contain;padding:.6rem;scrollbar-width:thin}
+html.scaled #market .mk2>.stack{min-height:0;grid-template-rows:auto auto minmax(0,1fr);gap:.4rem}
+html.scaled #market #kn{font-size:.95rem!important;min-width:0!important}
+html.scaled #market #kg{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:grid;gap:.6rem;align-content:start}
+
+/* ---------- Mythics ---------- */
+html.scaled #hall .hero h1,html.scaled #hall .hero .caps{display:none}
+html.scaled #hall .trin{padding:.45rem .7rem;gap:.7rem;grid-template-columns:3.4rem minmax(0,1fr) 12rem auto}
+html.scaled #hall .trin .em img{width:3.4rem;height:3.4rem}
+html.scaled #hall .trin h2{font-size:1rem;margin:0}
+html.scaled #hall .trin p{font-size:.72rem;margin:0}
+html.scaled #hall .trin .rw img{width:2.6rem;height:2.6rem}
+html.scaled #hall #hg{min-height:0;overflow:hidden;align-content:start}
+
+/* ---------- Inscriptions: the stone and its fragments in one screen ---------- */
+html.scaled #stone>.w{grid-template-rows:auto minmax(0,1fr)}
+html.scaled #stone .hero>.bgp,html.scaled #stone .hero .tit{display:none}
+html.scaled #stone .hero{justify-content:flex-end}
+html.scaled #stone .split>.stack{grid-template-rows:minmax(0,1fr);overflow:hidden}
+/* the inscription or, after Archive Index, the archive of fragments: one at a time, like two tabs */
+html.scaled #stone:not(.arch) .split>.stack>.tools,html.scaled #stone:not(.arch) #ig,html.scaled #stone.arch .insw{display:none}
+html.scaled #stone.arch .split>.stack{grid-template-rows:auto minmax(0,1fr)}
+html.scaled #stone.arch #ig{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+html.scaled #stone .hero [data-a=idx][aria-pressed=true]{filter:brightness(1.25)}
+html.scaled #stone .insw{min-height:0}
+
+/* ---------- Profile: three screens side by side, a swipe goes from one to the next ---------- */
+html.scaled #me>.w{display:grid;grid-template-columns:repeat(3,96%);grid-template-rows:auto minmax(0,1fr);grid-auto-flow:column;column-gap:.8rem;row-gap:.5rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+html.scaled #me>.w::-webkit-scrollbar{display:none}
+html.scaled #me .mtop{grid-column:1;grid-row:1;scroll-snap-align:start;padding:.5rem .8rem;min-height:0}
+html.scaled #me .mgr{grid-column:1;grid-row:2;min-height:0;overflow-y:auto;scrollbar-width:thin}
+html.scaled #me #mBag{grid-column:2;grid-row:1/3;scroll-snap-align:start;overflow-y:auto;min-height:0;scrollbar-width:thin}
+html.scaled #me #mProg{grid-column:3;grid-row:1/3;scroll-snap-align:start;overflow-y:auto;min-height:0;scrollbar-width:thin}
+html.scaled #me .mtop .mbg{display:none}
+html.scaled #me .mtop{display:grid;grid-template-columns:4.2rem minmax(0,1fr) minmax(0,1.4fr);gap:.8rem;align-items:center}
+html.scaled #me .mtop .mrk{width:4.2rem;grid-column:1;grid-row:1}
+html.scaled #me .mtop .mrk img{width:4.2rem;height:auto}
+html.scaled #me .mtop .mrk b{font-size:.85rem;min-width:1.8rem;padding:.12rem .4rem;bottom:-.2rem}
+html.scaled #me .mtop .mwho{grid-column:2;grid-row:1;gap:.2rem}
+html.scaled #me .mtop .mbigs{grid-column:3;grid-row:1}
+html.scaled #me .mtop .mbigs dd,html.scaled #me .mtop .mbigs b{font-size:1.1rem}
+html.scaled #me .mtop .mnick{font-size:1.2rem;padding:.1rem .3rem;min-height:0}
+html.scaled #me .mtop .mbigs{grid-column:auto;margin:0;gap:.4rem}
+html.scaled #me .mtop .mbigs>div{padding:.3rem}
+
+/* ---------- Workshop and Forge: their painted bench is fitted to the screen's height ---------- */
+html.scaled #work>.w,html.scaled #forge>.w{display:block;padding:0}
+html.scaled #work .wkx{zoom:.69}
+html.scaled #forge .fgx{zoom:.64}
+html.scaled #work #wTal{display:none}
+
+html.scaled #hp .hd>div>h2,html.scaled #hp .hd>div>.tags,html.scaled #hp .hd>div>p{grid-column:2}
+html.scaled #hp .hd>div>.tags{display:flex;flex-wrap:wrap;gap:.25rem}
+html.scaled #hp .hd>div>p{margin:0;font-size:.75rem}
+html.scaled #hp .ft{display:grid;gap:.5rem}
+html.scaled #hp .rib{display:none}
+/* the mythic relics: one row of tall cards, swiped sideways */
+html.scaled #hall #hg>.rels{display:grid;grid-auto-flow:column;grid-template-rows:minmax(0,1fr);grid-template-columns:none;grid-auto-columns:calc((100% - 4 * .5rem) / 5);gap:.5rem;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+html.scaled #hall #hg>.rels>.card{scroll-snap-align:start;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto}
+html.scaled #hall #hg .pic.hc{min-height:0;height:100%}
+html.scaled #hall #hg .pic.hc img{height:100%;max-height:none;width:100%;object-fit:cover}
+html.scaled #hall #hg{height:100%}
+
+/* ---------- Map: the island is the screen; the menu, the zone card and the progress bar stay small around it ---------- */
+html.scaled #explore .xl .tit{display:none}
+html.scaled #explore .xl{top:calc(var(--hh) + .6rem)!important;left:1.4rem!important;width:auto!important}
+html.scaled #explore .xm{display:grid;gap:.35rem;width:10.5rem}
+html.scaled #explore .xm button{min-height:2.3rem;padding:.2rem .7rem;font-size:.8rem;justify-content:flex-start}
+html.scaled #explore .xm button svg{width:1rem;height:1rem}
+html.scaled #site{width:16.5rem!important;max-height:calc(100% - var(--hh) - 5.6rem)!important;padding:.5rem .6rem!important}
+html.scaled #site .im{height:4.4rem!important;min-height:0!important}
+html.scaled #site h2{font-size:1.1rem!important;margin:.2rem 0 0!important}
+html.scaled #site .kind{font-size:.72rem;margin:0}
+html.scaled #site .orn,html.scaled #site hr.dl{display:none}
+html.scaled #site .scr>p:not(.kind){font-size:.72rem;line-height:1.25;margin:.2rem 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html.scaled #site h3{font-size:.85rem;margin:.25rem 0 .1rem}
+html.scaled #site .tiersl{font-size:.7rem;gap:.3rem}
+html.scaled #site .scr{gap:.15rem}
+html.scaled #site button.g,html.scaled #site button.b{min-height:2.3rem;font-size:.78rem;padding:.2rem .5rem}
+html.scaled #bar{height:auto!important;min-height:0!important;padding:.25rem .8rem!important;gap:.8rem!important;bottom:.35rem!important}
+html.scaled #bar>img{width:2.1rem!important;height:auto}
+html.scaled #bar h3{font-size:.75rem;margin:0}
+html.scaled #bar .pg>div:last-child{font-size:.65rem}
+html.scaled #bar .st b{font-size:.95rem}
+html.scaled #bar .st small{font-size:.62rem}
+html.scaled #hop{bottom:3.4rem!important;transform:scale(.88);transform-origin:50% 100%}
+html.scaled #site .acts{gap:.4rem;padding:.3rem .1rem .1rem}
+html.scaled #site .acts :is(.b,.g){min-height:2.7rem;padding:.2rem .4rem;gap:.3rem;font-size:.75rem;line-height:1.05}
+html.scaled #site .acts :is(.b,.g) small,html.scaled #site .acts :is(.b,.g) em{font-size:.62rem}
+html.scaled #explore .cl,html.scaled #explore .cr{transform:scale(.62);transform-origin:0 100%}
+html.scaled #explore .cr{transform-origin:100% 100%}
+html.scaled #bar{left:9.5rem!important;right:9.5rem!important}
+html.scaled #hop{bottom:3.7rem!important}
+html.scaled #bar .pg h3,html.scaled #bar .fbar>small,html.scaled #bar .fbar em{display:none}
+html.scaled #bar{padding:.3rem .9rem!important;bottom:.3rem!important}
+html.scaled #bar .pg{gap:.15rem}
+html.scaled #bar .pg .bar{height:.45rem}
+html.scaled #hop{bottom:3.3rem!important}
+html.scaled #site #sGo small{display:none}
+html.scaled #site .acts span{white-space:nowrap}
+html.scaled #site .acts svg{width:1.2rem;height:1.2rem;flex:none}
+/* the scan screen: the site's story in two lines */
+html.scaled #field .story p:not(:first-of-type),html.scaled #fTxt{display:none}

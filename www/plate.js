@@ -51,6 +51,7 @@ const MAP = {
   project(i) { const [x, y] = this.P.at[i]; return { x: this.X + x * this.s, y: this.Y + y * this.s }; },
   frame(dt) {
     this.t += dt; const e = 1 - Math.exp(-dt * 7); this.z += (this.zT - this.z) * e; this.x += (this.xT - this.x) * e; this.y += (this.yT - this.y) * e; this.place(); SEA.draw(dt);
+    if (SEA.lite && !this.still) { const n = performance.now(); if (n - (this.fxAt || 0) < 32) return; this.fxAt = n; }   // phones: the mist and the lights 30 times a second
     const c = this.fx, o = c.getContext('2d'), s = this.s, sand = this.wd.id === 'sands'; o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, c.width, c.height); if (this.still) return; SEA.birds(o);
     // drifting mist, low over the water
     if (!this.fog) { const f = this.fog = canvas(256), g = f.getContext('2d'), R = rng(3); for (let i = 0; i < 24; i++) { const x = 128 + (R() - .5) * 150, y = 128 + (R() - .5) * 50, q = 22 + R() * 44, k = g.createRadialGradient(x, y, 0, x, y, q); k.addColorStop(0, 'rgba(120,205,205,.12)'); k.addColorStop(1, 'rgba(170,225,230,0)'); g.fillStyle = k; g.fillRect(0, 0, 256, 256); } }
@@ -105,24 +106,51 @@ const SEA = {
     for (const n of all) { const i = this.pics[n] = new Image(); i.onload = () => { i.ok = true; this.key = ''; }; i.src = `img-712b0956/sea/${n}.webp`; } this.spots.sort((a, b) => a[2] - b[2]);
     const R = rng(8); this.gulls = Array.from({ length: 9 }, (_, i) => ({ c: this.spots.filter(p => /isle|arch|stones/.test(p[0]))[i * 2 % 20], r: 120 + R() * 150, v: (.16 + R() * .14) * (i % 2 ? 1 : -1), p: R() * 6 }));
   },
-  resize() { const k = this.k = Math.min(devicePixelRatio || 1, 2); this.el.width = Math.round(innerWidth * k); this.el.height = Math.round(innerHeight * k); this.key = ''; },
+  resize() { this.lite = document.documentElement.classList.contains('phone'); const k = this.k = Math.min(devicePixelRatio || 1, this.lite ? 1.5 : 2); this.el.width = Math.round(innerWidth * k); this.el.height = Math.round(innerHeight * k); this.key = ''; },
   pic(n, x, y, size, flip, a = 1, lift = 0) { const i = this.pics[n]; if (!i.ok) return; const w = i.width * size * this.s, h = i.height * size * this.s, X = this.ox + x * this.s, Y = this.oy + y * this.s + lift; if (X + w / 2 < 0 || X - w / 2 > innerWidth || Y + h / 2 < 0 || Y - h / 2 > innerHeight) return; const o = this.o; o.globalAlpha = a; if (flip) { o.save(); o.translate(X, 0); o.scale(-1, 1); o.drawImage(i, -w / 2, Y - h / 2, w, h); o.restore(); } else o.drawImage(i, X - w / 2, Y - h / 2, w, h); },
   // The opening view stays calm where text and panels sit; those places fill up as soon as the map is moved.
   veil(x, y) { x -= MAP.O.x; y -= MAP.O.y; const near = this.near; return near >= 1 || !MAP.wide() ? 1 : clamp(near + Math.min(clamp((x + (MAP.intro || y > -330 ? 1250 : 560)) / 200), clamp((MAP.intro ? 760 : 1000) - y, 0, 100) / 100)); },
   draw(dt) {
     const o = this.o, s = this.s = MAP.cs, still = MAP.still, k = this.k; this.ox = MAP.ox; this.oy = MAP.oy; this.t += dt; const t = still ? 0 : this.t;
-    const key = [this.ox | 0, this.oy | 0, s.toFixed(4), MAP.intro].join(); if (still && key === this.key) return; this.key = key; o.setTransform(k, 0, 0, k, 0, 0); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; const W = innerWidth, H = innerHeight;
+    if (this.lite) return this.drawLite(t, still);
+    const key = [this.ox | 0, this.oy | 0, s.toFixed(4), MAP.intro].join(); if (still && key === this.key) return; this.key = key; o.setTransform(k, 0, 0, k, 0, 0); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over';
     // water: the tile moves with the chart, and a second, slower layer keeps it alive
-    const T = this.pics.tile; o.fillStyle = '#04292f'; o.fillRect(0, 0, W, H); if (T.ok) { const lay = (z, dx, dy, a) => { const q = T.width * z * s, x0 = ((this.ox + dx) % q + q) % q - q, y0 = ((this.oy + dy) % q + q) % q - q; o.globalAlpha = a; for (let x = x0; x < W; x += q) for (let y = y0; y < H; y += q) o.drawImage(T, x, y, q + .6, q + .6); }; lay(1.25, 0, 0, 1); lay(1.9, t * 5, Math.sin(t * .2) * 9, .42); }
+    this.water(o, t);
     // lighter water around the island, open sea darker, mist at the edge of the chart
-    o.globalAlpha = 1; const R0 = 1500 * s; for (const I of ISLES) { const x = this.ox + I.x * s, y = this.oy + I.y * s; if (x + R0 < 0 || x - R0 > W) continue; const g = o.createRadialGradient(x, y, R0 * .2, x, y, R0); g.addColorStop(0, 'rgba(18,112,116,.55)'); g.addColorStop(.6, 'rgba(12,84,92,.30)'); g.addColorStop(1, 'rgba(8,60,68,0)'); o.fillStyle = g; o.fillRect(x - R0, y - R0, R0 * 2, R0 * 2); }
-    this.near = clamp((Math.hypot(MAP.x, MAP.y) - 20) / 160 + Math.abs(MAP.z - 1) * 5);
+    this.glow(o); this.near = clamp((Math.hypot(MAP.x, MAP.y) - 20) / 160 + Math.abs(MAP.z - 1) * 5);
+    this.moving(t, still, true); this.fades(o);
+  },
+  water(o, t) { const s = this.s, W = innerWidth, H = innerHeight; const T = this.pics.tile; o.fillStyle = '#04292f'; o.fillRect(0, 0, W, H); if (T.ok) { const lay = (z, dx, dy, a) => { const q = T.width * z * s, x0 = ((this.ox + dx) % q + q) % q - q, y0 = ((this.oy + dy) % q + q) % q - q; o.globalAlpha = a; for (let x = x0; x < W; x += q) for (let y = y0; y < H; y += q) o.drawImage(T, x, y, q + .6, q + .6); }; lay(1.25, 0, 0, 1); lay(1.9, t * 5, Math.sin(t * .2) * 9, .42); } },
+  glow(o) { const s = this.s, W = innerWidth; o.globalAlpha = 1; const R0 = 1500 * s; for (const I of ISLES) { const x = this.ox + I.x * s, y = this.oy + I.y * s; if (x + R0 < 0 || x - R0 > W) continue; const g = o.createRadialGradient(x, y, R0 * .2, x, y, R0); g.addColorStop(0, 'rgba(18,112,116,.55)'); g.addColorStop(.6, 'rgba(12,84,92,.30)'); g.addColorStop(1, 'rgba(8,60,68,0)'); o.fillStyle = g; o.fillRect(x - R0, y - R0, R0 * 2, R0 * 2); } },
+  // all = false: only what moves (whirlpools, floating debris, the serpent, the ships); the islets stay in the picture painted once.
+  moving(t, still, all) {
+    const s = this.s;
     for (const [x, y, w, v] of this.whirls) { const a = this.veil(x, y); if (a > .01) this.whirl(x, y, w, t * v * 6.283, a); }
-    for (const [n, x, y, z, f] of this.spots) { const a = this.veil(x, y); if (a > .01) this.pic(n, x, y, z, f, a, n === 'debris' ? Math.sin(t * 1.1 + x) * 2.4 * s : 0); }
+    for (const [n, x, y, z, f] of this.spots) { if (!all && n !== 'debris') continue; const a = this.veil(x, y); if (a > .01) this.pic(n, x, y, z, f, a, n === 'debris' ? Math.sin(t * 1.1 + x) * 2.4 * s : 0); }
     for (const [x, y, z, ph] of this.serpents) { const c = (t + ph + (still ? 6 : 0)) % 34, a = clamp(c / 3) * clamp((17 - c) / 3) * this.veil(x, y); if (a > .01) this.pic('serpent', x + c * 9, y, z, 0, a, (1 - a) * 14 * s + Math.sin(t * 1.3) * 2 * s); }
     for (const [n, x, y, L, z, v, ph] of this.ships) { const q = ((t * v / L + ph) % 1 + 1) % 1, [dx, dy] = this.dir[n], X = x + dx * q * L, Y = y + dy * q * L, a = clamp(q / .1) * clamp((1 - q) / .1) * this.veil(X, Y); if (a < .01) continue; this.wake(n, X, Y, z, a, dx, dy); this.pic(n, X, Y, z, 0, a, Math.sin(t * 1.2 + ph * 9) * 2.6 * s); }
-    const e = 620 * s, l = this.ox + CHART.l * s, r = this.ox + CHART.r * s, u = this.oy + CHART.u * s, d = this.oy + CHART.d * s, fade = (x0, y0, x1, y1, a, b, c, f) => { const m = o.createLinearGradient(x0, y0, x1, y1); m.addColorStop(0, 'rgba(3,24,29,.96)'); m.addColorStop(1, 'rgba(3,24,29,0)'); o.fillStyle = m; o.fillRect(a, b, c, f); }; o.globalAlpha = 1;
-    if (l + e > 0) fade(l, 0, l + e, 0, 0, 0, l + e, H); if (r - e < W) fade(r, 0, r - e, 0, r - e, 0, W - r + e, H); if (u + e > 0) fade(0, u, 0, u + e, 0, 0, W, u + e); if (d - e < H) fade(0, d, 0, d - e, 0, d - e, W, H - d + e);
+  },
+  islets() { for (const [n, x, y, z, f] of this.spots) { if (n === 'debris') continue; const a = this.veil(x, y); if (a > .01) this.pic(n, x, y, z, f, a, 0); } },
+  fades(o) { const s = this.s, W = innerWidth, H = innerHeight; const e = 620 * s, l = this.ox + CHART.l * s, r = this.ox + CHART.r * s, u = this.oy + CHART.u * s, d = this.oy + CHART.d * s, fade = (x0, y0, x1, y1, a, b, c, f) => { const m = o.createLinearGradient(x0, y0, x1, y1); m.addColorStop(0, 'rgba(3,24,29,.96)'); m.addColorStop(1, 'rgba(3,24,29,0)'); o.fillStyle = m; o.fillRect(a, b, c, f); }; o.globalAlpha = 1;
+    if (l + e > 0) fade(l, 0, l + e, 0, 0, 0, l + e, H); if (r - e < W) fade(r, 0, r - e, 0, r - e, 0, W - r + e, H); if (u + e > 0) fade(0, u, 0, u + e, 0, 0, W, u + e); if (d - e < H) fade(0, d, 0, d - e, 0, d - e, W, H - d + e); },
+  // Phones (fit.js marks them): what only changes when the chart moves (the water, the light around the islands, the islets and the mist
+  // at the chart's edge) is painted once for each position into a spare canvas. Every frame copies it and draws only what moves, at most
+  // 30 times a second while the chart stands still. Nearly the same picture for a fraction of the work: the second water layer no longer
+  // drifts, and a ship at the very edge of the chart is drawn over the mist instead of under it.
+  drawLite(t, still) {
+    const k = this.k, main = this.o, cw = this.el.width, ch = this.el.height; this.near = clamp((Math.hypot(MAP.x, MAP.y) - 20) / 160 + Math.abs(MAP.z - 1) * 5);
+    const key = [this.ox | 0, this.oy | 0, this.s.toFixed(4), MAP.intro, this.near.toFixed(3), cw, ch].join(), now = performance.now();
+    if (key !== this.liteKey) {
+      // painted off screen and turned into a plain picture, so each frame copies pixels instead of repeating the gradients
+      this.liteKey = key; const off = typeof OffscreenCanvas === 'function', c = off ? new OffscreenCanvas(cw, ch) : (this.cv = this.cv || document.createElement('canvas'));
+      if (!off && (c.width !== cw || c.height !== ch)) { c.width = cw; c.height = ch; }
+      const u = this.o = c.getContext('2d'); u.setTransform(k, 0, 0, k, 0, 0); u.globalAlpha = 1; u.globalCompositeOperation = 'source-over';
+      this.water(u, 0); this.glow(u); this.islets(); u.globalAlpha = 1; this.fades(u); this.o = main;
+      if (this.under && this.under.close) this.under.close(); this.under = off ? c.transferToImageBitmap() : c;
+    } else if (still ? this.liteAt : now - (this.liteAt || 0) < 32) return;
+    this.liteAt = now; const o = main;
+    o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; o.drawImage(this.under, 0, 0);
+    o.setTransform(k, 0, 0, k, 0, 0); this.moving(t, still, false);
   },
   whirl(x, y, w, a, al) { const i = this.pics.whirl, j = this.pics.whirl2, s = this.s, X = this.ox + x * s, Y = this.oy + y * s, r = w * s; if (!i.ok || !j.ok || X + r < 0 || X - r > innerWidth || Y + r < 0 || Y - r > innerHeight) return; const o = this.o; o.save(); o.globalAlpha = al * .92; o.translate(X, Y); o.scale(1, .5); o.save(); if (a < 0) o.scale(-1, 1); o.rotate(-Math.abs(a)); o.drawImage(i, -r, -r, r * 2, r * 2); o.restore(); o.drawImage(j, -r, -r, r * 2, r * 2); o.restore(); },
   wake(n, x, y, z, a, dx, dy) { const i = this.pics.wake; if (!i.ok) return; const o = this.o, s = this.s, X = this.ox + x * s, Y = this.oy + (y + 70 * z) * s, w = i.width * z * 1.5 * s, h = i.height * z * .8 * s; o.save(); o.globalAlpha = a * .8; o.translate(X, Y); o.rotate(Math.atan2(-dy, -dx)); o.drawImage(i, 40 * z * s, -h / 2, w, h); o.restore(); },
