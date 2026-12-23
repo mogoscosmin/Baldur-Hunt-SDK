@@ -1,0 +1,25 @@
+{
+  "name": "baldur-hunt-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Baldur Hunt: The Lost Relic - the Android and iOS apps (Capacitor). The game itself is in www/, built from the website source.",
+  "scripts": {
+    "sync": "cap sync",
+    "android": "cap sync android",
+    "ios": "cap sync ios",
+    "assets": "capacitor-assets generate --android --ios --iconBackgroundColor '#02171c' --iconBackgroundColorDark '#02171c' --splashBackgroundColor '#02171c' --splashBackgroundColorDark '#02171c'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/preferences": "^9.0.3",
+    "@capacitor/splash-screen": "^9.0.3",
+    "@capgo/native-purchases": "^9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.1"
+  }
+}

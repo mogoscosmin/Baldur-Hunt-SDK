@@ -1,0 +1,16 @@
+/* Phones and the Android and iOS apps. A phone held sideways gets the desktop layout on a larger virtual screen (fit.js), so most of what
+   follows only makes small text and small buttons easier to read and to tap there. --vz is how much the virtual screen is shrunk. */
+#turn{display:none}
+html.app.upright #turn,html.phone.upright.app #turn{display:grid;position:fixed;inset:0;z-index:999;place-content:center;justify-items:center;gap:1.2rem;background:#02171cf2;color:var(--gold,#e3b866);font:600 1.3rem/1.3 var(--head,serif);text-align:center;padding:2rem}
+#turn svg{width:5rem;height:5rem;animation:turnPh 2.4s ease-in-out infinite}
+@keyframes turnPh{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+html.app{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+html.app input,html.app textarea{-webkit-user-select:text;user-select:text}
+/* the app download panel (website) */
+#inf.getapp{max-width:34rem}
+#inf.getapp .stores{display:flex;flex-wrap:wrap;gap:.8rem;margin:1rem 0 .6rem}
+#inf.getapp .store{display:inline-flex;align-items:center;gap:.6rem;min-width:12rem;padding:.55rem 1rem;text-decoration:none;font:600 1.15rem/1.1 var(--head,serif)}
+#inf.getapp .store small{display:block;font:500 .78rem/1.1 var(--text,sans-serif);opacity:.85}
+#inf.getapp .store .ic{width:1.7rem;height:1.7rem}
+#inf.getapp .store.off{opacity:.55;cursor:default}
+#ct .odds{padding:0 .6rem}
