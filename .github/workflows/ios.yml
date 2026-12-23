@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26   # Apple Silicon, Xcode 26 (the SDK the App Store asks for)
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
