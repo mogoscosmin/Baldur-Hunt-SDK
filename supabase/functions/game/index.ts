@@ -1,4 +1,4 @@
-// Edge Function "game": the Baldur Hunt game server (server/edge.mjs). Devnet only. No key is kept in the code:
+// Edge Function "game": the Baldur Hunt game server (server/edge.mjs). Gem packs come from the app stores; the old Devnet payment code is switched off. No key is kept in the code:
 // the database key comes from the platform, and a payout signer exists only if the operator sets PAYOUT_SECRET_KEY in the function's secrets.
 import { makeEdge, makeSigner } from './edge.mjs';
 import CAT from './catalog.js';
