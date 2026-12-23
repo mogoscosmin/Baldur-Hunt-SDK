@@ -29,4 +29,4 @@ jobs:
           REF: ${{ inputs.target == 'production' && 'iguidesvljcpnidjbick' || 'juaavpyliwwhxvjxxmwe' }}
         run: |
           if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then echo "::error::Add the secret SUPABASE_ACCESS_TOKEN first (README, step C)."; exit 1; fi
-          supabase functions deploy game --project-ref "$REF" --no-verify-jwt --use-api
+          supabase functions deploy game --remote="$REF" --no-verify-jwt --use-api --yes
