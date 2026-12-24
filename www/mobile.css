@@ -168,14 +168,15 @@ html.scaled #field #fTip{display:none}
 html.scaled #field #fLine{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:34rem}
 
 /* ---------- top bar on phones (the mockups): Gems and Energy, each with a + that opens the shop; the scans live on the scan screen ---------- */
-html.scaled .hart .hl{background-image:url(img-54f46fac/bar/l2.webp)}
-html.scaled #hud #pScan{display:none}
-html.scaled #hud #bWal{left:calc(424*var(--u));width:calc(226*var(--u))}
-html.scaled #hud #pFree{left:calc(662*var(--u));width:calc(254*var(--u))}
-html.scaled #hud #bWal>span{left:calc(66*var(--u))}
-html.scaled #hud #pFree>span{left:calc(64*var(--u));top:calc(7*var(--u))}
-html.scaled #hud #pFree small{display:block}
-html.scaled #hud #pFree b{font-size:calc(25*var(--u));color:#f3b738}
+/* GDD v2.0: two pills, Gems and Energy, on every screen size (the Scans pill is gone) */
+.hart .hl{background-image:url(img-54f46fac/bar/l2.webp)}
+#hud #pScan{display:none}
+#hud #bWal{left:calc(424*var(--u));width:calc(226*var(--u))}
+#hud #pFree{left:calc(662*var(--u));width:calc(254*var(--u))}
+#hud #bWal>span{left:calc(66*var(--u))}
+#hud #pFree>span{left:calc(64*var(--u));top:calc(7*var(--u))}
+#hud #pFree small{display:block}
+#hud #pFree b{font-size:calc(25*var(--u));color:#f3b738}
 
 /* ======================================================================================================================================
    The user's phone mockups (24 Dec): the painted banner stays, smaller; under it the tabs, a featured strip and ONE row of cards with

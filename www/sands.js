@@ -142,16 +142,16 @@ const WORLDS = [
 // detector and its T2 upgrade, ten scan packs, a cloak, excavation and restoration kits. The founder's, development's and reserve's shares never count.
 // For another number of players every price moves in proportion (10,000 players: ten times these).
 const ECON = {
-  start: 100,                                   // a new player begins with this
-  freeScans: 10, scanSecs: 7,                   // free scans per day, seconds of detector power per scan
-  deepCost: 5, deepRange: 1.6,                  // a deep scan reads one level deeper and hears further
+  start: 0,                                     // GDD v2.0: Gems come only from purchases, so a new player begins with none
+  freeScans: 0, scanSecs: 7,                    // GDD v2.0: no Scans; a normal scan is free and powers the detector this many seconds
+  deepCost: 0, deepRange: 1.6,                  // a deep scan reads one level deeper and hears further (its price is energy.deep)
   digCost: 3, digHit: .4,                       // "Excavate" on the map: price of a blind dig, and how often it brings up a relic instead of scrap
   odds: [.70, .24, .06], perGround: 7, scrapGround: 14,   // chance of the shallow, middle and deep relic of a site; relics and pieces of scrap in each fresh patch of ground
-  energy: { max: 50, every: 6, dig: 5, cap: 99, kitEvery: 5 },   // energy: the most it refills to, minutes for one point, the cost of one excavation, the most it can hold (refills bought), a kit every this many levels
-  scrap: 10,                                    // pieces of scrap for one scan
+  energy: { max: 60, every: 12, dig: 5, deep: 2, cap: 120, kitEvery: 5, level: 5, refills: 3 },   // GDD v2.0 §4.1: natural cap, minutes per point, an excavation, the Deep Scan surcharge, the hard cap with refills, a kit every 5 levels, Energy per new level, paid refills a day
+  scrap: 0,                                     // scrap no longer turns into scans (GDD v2.0 §6.5)
   guide: { common: 15, uncommon: 55, rare: 170, epic: 390, legendary: 1500, mythic: 1150 },   // guide prices for a pristine piece. The game never pays them.
   setBonus: 1.5, keyBonus: 2,                   // guide price of a full site set, and of the key set of a map, against its pieces
-  solve: 290,                                   // paid once per map to whoever solves the inscription. At launch this has to come out of the game's own treasury.
+  solve: 0, solveGive: { kits: 2, restore: 2 }, keyRefund: 390,   // a solved inscription pays kits and restoration tools, never Gems; unused map keys were refunded at the price paid
   fee: .05,                                     // taken from every sale between players
   bulk: 3, bulkOff: .10,                        // this many different items in the cart take this much off
   stall: { n: 10, hours: 12, refresh: 45, markup: 1.15 },   // the trader in the market: 10 relics for 12 hours, a fresh set costs this much, prices this much above the guide

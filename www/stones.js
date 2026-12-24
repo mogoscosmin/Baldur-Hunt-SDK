@@ -57,16 +57,15 @@ const crownFx = key => hasCrown() ? CROWN.fx.reduce((a, [k, p]) => k === key ? a
 function crownSay() { if (crownN() < 3 || hasCrown() || S.claimed.triSaid) return; S.claimed.triSaid = 1; tell(t('crRdy')); setTimeout(() => { if (!hasCrown()) toast(t('crRdy')); }, 1200); }
 
 /* ---------- the clock of the free scans ---------- */
-Object.assign(TEXT.en, { frIn: '{n} free scans in', frHave: 'Free today: {a} of {n}', frNew: 'A new day: you have {n} free scans again.' }); 
+Object.assign(TEXT.en, { frIn: 'Energy {a} / {n}', frNext: '+1 in', frHave: 'Full in {t}', frFull: 'Energy full', frGone: 'Full: it waits for you.' }); 
 const dayLeft = () => (today() + 1) * 864e5 - Date.now(), hms = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), q = v => String(v).padStart(2, '0'); return `${q(s / 3600 | 0)}:${q((s / 60 | 0) % 60)}:${q(s % 60)}`; };
-// A strip that fills up over the day; every strip on the page is kept in step by dayTick().
-const freeStrip = (c = '') => `<span class="fbar ${c}" data-free><span>${ic('clock')}<em></em><b></b></span><i><u></u></i><small></small></span>`;
+// GDD v2.0: the strip shows Energy (no more free scans): how much there is, when the next point comes and when it is full. dayTick keeps every strip in step.
+const freeStrip = (c = '') => `<span class="fbar ${c}" data-free><span>${ic('bolt')}<em></em><b></b></span><i><u></u></i><small></small></span>`;
 let dayNow = today();
 function dayTick() {
-  const ms = dayLeft(), n = perk().scans, w = `${((1 - ms / 864e5) * 100).toFixed(2)}%`, T = hms(ms), put = (e, v) => { if (e.textContent !== v) e.textContent = v; };
-  for (const e of document.querySelectorAll('[data-free]')) { put(e.querySelector('em'), t('frIn', { n })); put(e.querySelector('b'), T); put(e.lastElementChild, t('frHave', { a: freeLeft(), n })); e.querySelector('u').style.width = w; }
+  const e = Math.floor(energyNow()), mx = EN().max, full = e >= mx, put = (q, v) => { if (q && q.textContent !== v) q.textContent = v; };
+  for (const q of document.querySelectorAll('[data-free]')) { put(q.querySelector('em'), t('frIn', { a: e, n: mx })); put(q.querySelector('b'), full ? '' : `${t('frNext')} ${hms(enNext())}`); put(q.lastElementChild, full ? t('frFull') : t('frHave', { t: hms(enFull()) })); q.querySelector('u').style.width = `${Math.min(100, e / mx * 100).toFixed(1)}%`; }
   const f = $('hFree'); if (f) { put(f, enTxt()); $('pFree').title = enTip(); }
-  const h = document.querySelector('#pScan u'); if (h) { h.style.width = w; $('pScan').title = `${t('frIn', { n })} ${T}`; }
-  if (today() !== dayNow) { dayNow = today(); hudPaint(); if (view === 'map') explorePaint(); if (view === 'field') { dashPaint(); if (!$('which').hidden) askScan(true); } toast(t('frNew', { n })); }
+  if (today() !== dayNow) { dayNow = today(); hudPaint(); if (view === 'map') explorePaint(); if (view === 'field') { dashPaint(); if (!$('which').hidden) askScan(true); } }
 }
 setInterval(dayTick, 1000);

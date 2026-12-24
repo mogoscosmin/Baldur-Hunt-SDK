@@ -1,0 +1,51 @@
+// GDD v2.0, Phase 1: Gems and Energy are the only currencies. These are the words of the new economy; they replace the older ones
+// that spoke of Scans, Map Keys, the Treasury Vault and Gems earned in play. Loaded after every file that brings words, before main.js.
+(() => {
+  const E = TEXT.en, set = (path, v) => { const k = path.split('.'), last = k.pop(); let o = E; for (const q of k) o = o[q] ||= {}; o[last] = v; };
+  const W = {
+    intro: 'Three spheres were buried on this island so that no single hand could hold the light. Scan the ground, trust your detector, dig with care, then keep what you find or trade it with other hunters.',
+    junkLine: 'Into the scrap bag. Scrap is a material for the workshop and for crafting.',
+    rankUp: 'New rank: {rank}. You get an excavation kit.',
+    lvUp: 'Level {n}! +{e} Energy.',
+    noScans: 'Not enough Energy for a deep scan. A normal scan is free.',
+    noEnergyDeep: 'A deep scan needs {n} Energy. A normal scan is free.',
+    scanHow: 'A scan powers your detector for {s} seconds and costs nothing. A deep scan costs {d} Energy, reads one level deeper and hears further, mythic relics included.',
+    scrapLine: 'Scrap is a material: the workshop and crafting use it.',
+    oddsInfo: '<b>Scan Area</b> is free: you search with the detector, and digging up what you find costs {c} Energy. <b>Excavate</b> digs blind for {c} Energy: {h} in 10 digs bring up a relic, the rest bring up scrap. When a relic comes up here it is the shallow one in {a}% of cases, the middle one in {b}% and a deep one in {d}%. Your detector: {n}.',
+    sText: 'Energy refills, tools, bundles and cosmetics for your hunt. Gems come in packs from the app stores.',
+    abThrift: 'Thrift: that excavation cost 1 Energy less.',
+    'stn.lock': 'This map is still closed. Find {n} more relics on {m}.',
+    'wh.have': 'A normal scan is free. A deep scan costs {d} Energy. You have {n} Energy.',
+    'wh.free': 'free',
+    'wh.costE': '+{n} Energy',
+    'flowSteps.1.1': 'You spend them on Energy refills, detectors, cosmetics and repairs.',
+    'goods.starter.1': 'Excavation kits, restoration tools and 30 Energy. Once per account.',
+    'goods.exped.1': 'Excavation kits, restoration tools and 60 Energy in one pack.',
+    'goods.expl.1': 'The T2 upgrade, excavation kits, 60 Energy and the Explorer Cloak.',
+    'goods.energy30': ['Energy +30', 'Refills 30 Energy now. Up to 3 refills a day; Energy can hold at most 120.'],
+    'goods.energy60': ['Energy +60', 'Refills 60 Energy now. Up to 3 refills a day; Energy can hold at most 120.'],
+    'me.gift': 'Each new level brings +5 Energy, and every fifth level an excavation kit.',
+    'me.gifts': 'A new rank also brings an excavation kit.',
+    'about.faq.1.0.1': 'No. The game is free to play: scanning is free, and excavating uses Energy, which comes back by itself. Gem packs are sold inside the Android and iOS apps.',
+    'about.faq.1.3.1': 'Paying never changes the odds of a dig. Energy refills give more digs in a day, and the T2 and T3 detectors bring up middle and deep relics more often; they will also be craftable for free. The odds are shown before you dig.',
+    'abil.thrift.1': '{v}% chance an excavation costs 1 Energy less',
+    'abil.smelt.1': '+{n} piece{s} of scrap from every scrap find',
+    'abil.deepOff.1': 'a deep scan costs {n} Energy less',
+    'bst.does.deep3': 'Deep scans cost no extra Energy',
+    'inf.boosts.deep3.0': 'A deep scan costs no extra Energy',
+    'inf.scanDo': 'A scan powers your detector for {s} seconds and costs nothing. A deep scan costs {d} Energy, reads one layer deeper and hears {f}% further.',
+    'inf.scrapDo': 'Old iron from the ground: a material for the workshop and for crafting.',
+    'ins.rew': 'Completion rewards',
+    iRewKits: '2 kits, 2 tools',
+    iRewTools: '2 Restoration tools',
+    iPaid: 'Inscription solved: +2 excavation kits and +2 restoration tools.',
+    refillLimit: 'You have used today\'s 3 Energy refills. Energy keeps coming back by itself.',
+    energyFull: 'Energy can hold at most 120. There is room for {n} more.',
+    refLeft: 'Energy refills left today: {n} of 3.',
+    'cats.boosters': 'Energy',
+    demoL: 'Demo: your progress stays in this browser. Sign in, or play in the app, to keep it on every device. Gems come in packs inside the apps.',
+    ecoNote: 'The game now uses only Gems and Energy. Your {s} leftover scans became {s} Energy{k}.',
+    ecoKeys: ', and your unused map keys were refunded: +{g} Gems'
+  };
+  for (const [k, v] of Object.entries(W)) set(k, v);
+})();
