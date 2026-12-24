@@ -15,11 +15,12 @@ Object.assign(TEXT.en, { forge: {
 TEXT.en.forgeN = 'Forge';
 const FG = LS.forge = { sel: '', prec: false, last: '' };
 // 4% of what the three pieces are worth when whole (at least 10); two and a half times that for precision. The server reckons the same (core.mjs).
-const forgeFee = (w, k, prec) => Math.max(10, Math.round(WORLDS[w].relics[k].made.reduce((a, q) => a + worth(w, q, 100), 0) * .04 * (prec ? PREC_FEE : 1)));
+// GDD v2.0 §6.6: the standard recipe is free; precision forging costs Gems (2.5 times 4% of what the three pieces are worth whole).
+const forgeFee = (w, k, prec) => prec ? Math.max(10, Math.round(WORLDS[w].relics[k].made.reduce((a, q) => a + worth(w, q, 100), 0) * .04 * PREC_FEE)) : 0;
 async function forge(w, k, prec) {
   if (SV.on) return SV.forge(w, k, prec);
   const r = WORLDS[w].relics[k]; if (!r.made || r.made.some(q => !copies(q, w).length)) return null;
-  const fee = forgeFee(w, k, prec); if (!await Wallet.pay(fee, 'forge')) return 0;
+  const fee = forgeFee(w, k, prec); if (fee && !await Wallet.pay(fee, 'forge')) return 0;
   const cs = r.made.map(q => Math.max(...copies(q, w))); r.made.forEach((q, i) => takeAt(w, q, cs[i]));
   const c = prec ? 100 : Math.round(cs.reduce((a, b) => a + b, 0) / cs.length); give(w, k, c); S.stat.forged = (S.stat.forged || 0) + 1; const up = gain(XP.set); save(); return { c, fee, up };
 }
