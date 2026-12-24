@@ -284,7 +284,7 @@ Shared.onChange(news => { if (view === 'hall') openHall(); if (view === 'field' 
 
 // Phones: a row of cards that slides sideways, one screenful at a time, with arrows at its ends and a dot for each screenful.
 function stripRow(box, cards, per) {
-  box.innerHTML = `<div class="sw">${cards}</div><button class="sarr l" aria-label="‹">${ic('left')}</button><button class="sarr r" aria-label="›">${ic('right')}</button><div class="sdots"></div>`;
+  box.dataset.per = per; box.innerHTML = `<div class="sw">${cards}</div><button class="sarr l" aria-label="‹">${ic('left')}</button><button class="sarr r" aria-label="›">${ic('right')}</button><div class="sdots"></div>`;
   const sw = box.firstElementChild, dots = box.querySelector('.sdots'), n = () => Math.max(1, Math.ceil(sw.children.length / per));
   const at = () => Math.round(sw.scrollLeft / Math.max(1, sw.clientWidth));
   const paint = () => { const k = n(), i = Math.min(at(), k - 1); if (dots.childElementCount !== k) dots.innerHTML = k > 1 ? Array.from({ length: k }, (_, j) => `<button data-sp="${j}" aria-label="${j + 1}"></button>`).join('') : '';

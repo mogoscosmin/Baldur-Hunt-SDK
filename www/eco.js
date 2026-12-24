@@ -9,6 +9,10 @@
     lvUp: 'Level {n}! +{e} Energy.',
     noScans: 'Not enough Energy for this scan.',
     noEnergyDeep: 'A deep scan needs {n} Energy.',
+    'goods.glowP': ['Pathfinder Glow', 'A warm gold light for the detector. Earned on the seventh day of the journey.'],
+    'goods.glowM': ['Mirror Glow', 'A silver light for the detector. Earned by finishing The Secret of the Black Mirror.'],
+    'goods.glowS': ['Buried Sun Glow', 'An amber light for the detector. Earned by finishing The Secret of the Buried Sun.'],
+    'goods.glowL': ['Moonlit Glow', 'A pale blue light for the detector. Earned by finishing The Secret of the Moonlit Lake.'],
     sCapsP: 'Energy • Tools • Gems', getGems: 'Get Gems', getEn: 'Restore Energy',
     catSub: { gems: '{n} packs', boosters: '{n} refills left today', bundles: '{n} bundles', tools: '{n} items', cosmetics: '{n} items' },
     iRewKitsS: 'Kits, tools', iZoneS: 'Secret zone', iEntryS: 'Lore entry',   // the short labels of the reward tiles on phones

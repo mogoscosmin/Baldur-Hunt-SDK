@@ -68,3 +68,13 @@
 @media(min-width:1241px){.crt{top:calc(max(0px,var(--hh) - var(--hs,0px)) + 1rem)}}
 
 #bStone>span{top:calc(84.5*var(--u));font-size:calc(19.5*var(--u));letter-spacing:-.03em}
+@media(min-width:1101px){
+/* Quests (GDD v2.0 §8): a live button beside the Energy counter, in the bar's own colours; the badge counts quests ready to claim */
+#hud #bQuest{position:absolute;left:calc(935*var(--u));top:calc(56*var(--u));height:calc(68*var(--u));width:calc(168*var(--u));min-height:0;min-width:0;padding:0 calc(14*var(--u)) 0 calc(10*var(--u));display:flex;align-items:center;gap:calc(8*var(--u));border-radius:calc(10*var(--u));border:calc(2.5*var(--u)) solid #b8862e;background:linear-gradient(180deg,#0d3a3c,#06201f);box-shadow:inset 0 0 calc(10*var(--u)) rgba(0,0,0,.6),0 calc(2*var(--u)) calc(6*var(--u)) rgba(0,0,0,.5);font:700 calc(21*var(--u))/1 var(--head);color:#f6ead0;text-shadow:0 1px 2px #000;white-space:nowrap}
+#hud #bQuest .ic{width:calc(36*var(--u));height:calc(36*var(--u));flex:none;color:#f3b738}
+#hud #bQuest:hover,#hud #bQuest[aria-current=page]{border-color:#f1c56b;color:#ffd54a;box-shadow:inset 0 0 calc(10*var(--u)) rgba(0,0,0,.5),0 0 calc(12*var(--u)) rgba(255,190,70,.45)}
+#hud #bQuest em{position:absolute;right:calc(-9*var(--u));top:calc(-11*var(--u));min-width:calc(28*var(--u));height:calc(28*var(--u));padding:0 calc(6*var(--u));display:grid;place-items:center;border-radius:calc(14*var(--u));background:radial-gradient(#ffe7a0,#f4ac2c 60%,#d88a1a);color:#2a1700;font:800 calc(17*var(--u))/1 var(--text);font-style:normal;box-shadow:0 0 calc(9*var(--u)) rgba(255,180,60,.75)}
+#hud #bQuest em[hidden]{display:none}
+}
+/* below the painted bar: the Quests button is an ordinary round button like the bell */
+@media(max-width:1100px){#hud #bQuest{position:relative;display:grid;place-items:center;width:2.8rem;height:2.8rem;padding:0;flex:none;border-radius:50%;border:1.5px solid #b8862e;background:#06201f;color:#f3b738}#hud #bQuest>span{display:none}#hud #bQuest .ic{width:1.5rem;height:1.5rem}#hud #bQuest em{position:absolute;right:-.3rem;top:-.3rem;min-width:1.1rem;height:1.1rem;border-radius:.6rem;display:grid;place-items:center;background:#f4ac2c;color:#2a1700;font:800 .7rem/1 var(--text);font-style:normal}#hud #bQuest em[hidden]{display:none}}
