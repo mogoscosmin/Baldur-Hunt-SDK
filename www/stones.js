@@ -47,7 +47,7 @@ const stoneTx = (w, i) => STONES[w][i][S.lang], stoneRel = (w, i) => WORLDS[w].r
 
 /* ---------- The Trinity Crown: the reward for the three spheres ---------- */
 // One power for each sphere (land, sea, sky) and one for the fourth point.
-const CROWN = { fx: [['hand', .1], ['range', .1], ['secs', .1], ['luck', .1]], pic: 'img-54f46fac/rel/tricrown.webp', en: ['The Trinity Crown', 'Three golden spheres for the land, the sea and the sky, and a fourth point that nobody has explained. It is forged only from the hidden relics of the Black Mirror, the Buried Sun and the Moonlit Lake, and answers only to the one who brought all three together.'] };
+const CROWN = { fx: [['hand', .1], ['range', .1], ['secs', .1], ['luck', .1]], pic: 'img-0a3abbc8/rel/tricrown.webp', en: ['The Trinity Crown', 'Three golden spheres for the land, the sea and the sky, and a fourth point that nobody has explained. It is forged only from the hidden relics of the Black Mirror, the Buried Sun and the Moonlit Lake, and answers only to the one who brought all three together.'] };
 Object.assign(TEXT.en, { crFrom: 'Made from', crWhy: ['land', 'sea', 'sky', 'the fourth point'], crDo: 'It works all the time once you have it, in every zone and with every detector. It does not wear down.', crNo: 'It cannot be sold: it belongs to whoever completed the set.', crHow: 'Bring back the hidden relics of the Black Mirror, the Buried Sun and the Moonlit Lake, then claim it here: {l}.', crRdy: 'The Trinity Set is complete. The Trinity Crown is waiting for you under Mythics.', crGot: 'The crown is yours. You find it in your bag.' });
 
 TEXT.en.trinRL = CROWN.en[1]; 

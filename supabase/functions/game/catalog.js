@@ -251,7 +251,7 @@ relics:[{k:0,s:0,d:1,r:'common',m:'iron',key:0,st:0,f:1,c:'',v:0,ab:null,kind:'t
 keys:[8,17,29],
 keySet:[8,17,29]}],
 econ:{start:0,
-energy:{max:60,every:12,dig:5,deep:2,cap:120,kitEvery:5,level:5,refills:3},
+energy:{max:60,every:12,scan:1,dig:5,deep:5,cap:120,kitEvery:5,level:5,refills:3},
 freeScans:0,
 scanSecs:7,
 deepCost:0,

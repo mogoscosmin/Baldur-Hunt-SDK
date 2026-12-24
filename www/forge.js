@@ -31,7 +31,7 @@ const forgeAvg = o => Math.round(o.need.reduce((a, x) => a + x.c, 0) / 3);
 function openForge(sel) {
   back = 'forge'; const F = t('forge'), L = forgeRows(); if (sel) { FG.sel = sel; if (sel !== FG.last) FG.last = ''; }
   let o = L.find(x => x.id === FG.sel); if (!o) { o = L.find(x => x.ok) || L.find(x => x.got) || L[0]; FG.sel = o.id; }
-  const fee = forgeFee(o.w, o.k, FG.prec), coin = '<img class="coin" src="img-54f46fac/gem.webp" alt="">', name = (w, k) => relTx(k, w)[0], wn = w => WORLDS[w].name[S.lang];
+  const fee = forgeFee(o.w, o.k, FG.prec), coin = '<img class="coin" src="img-0a3abbc8/gem.webp" alt="">', name = (w, k) => relTx(k, w)[0], wn = w => WORLDS[w].name[S.lang];
   const row = x => `<button class="fx-row ${x.id === o.id ? 'on' : ''} ${x.ok ? 'ok' : ''}" data-fsel="${x.id}" data-tip="rel.${x.id}"><span class="tile cut" style="--q:${hue.legendary}">${cutPic(x.w, x.k, true)}</span>
     <span class="fx-nm"><b>${name(x.w, x.k)}</b><small>${ic('star4')}${wn(x.w)}</small></span>${x.ok ? `<em class="fx-st ok">${ic('check')}${F.ready}</em>` : `<em class="fx-st"><i class="ring" style="--p:${x.got / 3}"></i>${x.got}/3</em>`}</button>`;
   const r = o.r, poor = funds() < fee, made = FG.last === o.id;

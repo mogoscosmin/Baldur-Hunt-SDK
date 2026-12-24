@@ -70,7 +70,7 @@ let SITES = [
 ];
 
 // site, depth (1 to 3), rarity, metal, drawing, inscription piece?, [name, story].
-// p: painted relic (picture in img-54f46fac/). v: guide price when it differs from its rarity. key: one of the three spheres. st: also part of that set. col: collection it is known under.
+// p: painted relic (picture in img-0a3abbc8/). v: guide price when it differs from its rarity. key: one of the three spheres. st: also part of that set. col: collection it is known under.
 let RELICS = [
   { s: 0, d: 1, r: 'common', m: 'bronze', k: 'coinRaven', en: ['Raven Penny', 'Struck off-centre, so the raven has lost its tail.'] },
   { s: 0, d: 2, r: 'uncommon', m: 'bronze', k: 'key', f: 1, en: ['Barrow Key', 'It fits no door on the island. Perhaps the door is below.'] },

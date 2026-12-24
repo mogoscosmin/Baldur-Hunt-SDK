@@ -25,7 +25,7 @@
     "SystemBars": {
       "hidden": true,
       "style": "DARK",
-      "insetsHandling": "native",
+      "insetsHandling": "disable",
       "initialViewportFitValueHint": "auto"
     }
   }

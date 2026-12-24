@@ -147,7 +147,7 @@ const ECON = {
   deepCost: 0, deepRange: 1.6,                  // a deep scan reads one level deeper and hears further (its price is energy.deep)
   digCost: 3, digHit: .4,                       // "Excavate" on the map: price of a blind dig, and how often it brings up a relic instead of scrap
   odds: [.70, .24, .06], perGround: 7, scrapGround: 14,   // chance of the shallow, middle and deep relic of a site; relics and pieces of scrap in each fresh patch of ground
-  energy: { max: 60, every: 12, dig: 5, deep: 2, cap: 120, kitEvery: 5, level: 5, refills: 3 },   // GDD v2.0 §4.1: natural cap, minutes per point, an excavation, the Deep Scan surcharge, the hard cap with refills, a kit every 5 levels, Energy per new level, paid refills a day
+  energy: { max: 60, every: 12, scan: 1, dig: 5, deep: 5, cap: 120, kitEvery: 5, level: 5, refills: 3 },   // GDD v2.0 §4.1 with the founder's change of 24 Dec 2026: natural cap, minutes per point, a scan, an excavation, the Deep Scan surcharge, the hard cap with refills, a kit every 5 levels, Energy per new level, paid refills a day
   scrap: 0,                                     // scrap no longer turns into scans (GDD v2.0 §6.5)
   guide: { common: 15, uncommon: 55, rare: 170, epic: 390, legendary: 1500, mythic: 1150 },   // guide prices for a pristine piece. The game never pays them.
   setBonus: 1.5, keyBonus: 2,                   // guide price of a full site set, and of the key set of a map, against its pieces

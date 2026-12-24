@@ -1,6 +1,8 @@
 package com.baldurhunt.game;
 
+import android.os.Build;
 import android.os.Bundle;
+import android.view.WindowManager;
 import android.webkit.WebSettings;
 import androidx.activity.EdgeToEdge;
 import androidx.core.view.WindowCompat;
@@ -17,6 +19,12 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        // The game is drawn beside the camera cut-out too, so no dark strip is left at the side of the screen.
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = Build.VERSION.SDK_INT >= 30 ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
         // Dark, not white, around the game: the strip next to the camera cut-out is painted like the sea.
         getWindow().getDecorView().setBackgroundColor(0xFF02171C);
         getBridge().getWebView().setBackgroundColor(0xFF02171C);

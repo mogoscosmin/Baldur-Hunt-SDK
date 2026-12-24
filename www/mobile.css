@@ -70,26 +70,6 @@ html.scaled .page .hero{min-height:0!important;height:auto}
 html.scaled .page .hero>div:not(.tit):not(.btns){display:flex;align-items:center;gap:.8rem;min-width:0;flex:1 1 auto}
 
 /* ---------- Shop: the categories on top, the goods turn sideways with a swipe, the cart on the right ---------- */
-html.scaled #shop>.w{grid-template-rows:auto minmax(0,1fr)}
-html.scaled #shop .hero,html.scaled #shop .shp>.side,html.scaled #shop .eyeh,html.scaled #shop .ft4,html.scaled #shop .shp>.stack>.tools,html.scaled #shop .shp>.stack>p.q2{display:none}
-html.scaled #shop .ctabs{display:flex;gap:.4rem;flex-wrap:nowrap}
-html.scaled #shop .ctabs button{flex:1 1 0;min-width:0;min-height:2.4rem;padding:.2rem .4rem;font-size:.8rem;white-space:nowrap}
-html.scaled #shop .shp{grid-template-columns:minmax(0,1fr) 18.5rem;gap:.7rem;min-height:0;height:100%;align-items:stretch}
-html.scaled #shop .shp>.stack{min-height:0;grid-template-rows:minmax(0,1fr)}
-html.scaled #shop .shp>.stack{grid-column:1;grid-row:1;order:0}
-html.scaled #shop .shp>#ct{grid-column:2;grid-row:1;order:0;width:auto}
-html.scaled #shop #sg{min-height:0;height:100%}
-html.scaled .snapx,html.scaled #shop #sg>div{display:grid!important;grid-auto-flow:column;grid-template-rows:repeat(2,minmax(0,1fr));grid-template-columns:none!important;grid-auto-columns:calc((100% - 3 * .5rem) / 4);gap:.5rem;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
-html.scaled .snapx::-webkit-scrollbar,html.scaled #shop #sg>div::-webkit-scrollbar{display:none}
-html.scaled #shop #sg .card{scroll-snap-align:start;min-height:0;padding:.45rem .5rem .5rem;display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;gap:.2rem;overflow:hidden}
-html.scaled #shop #sg .card .pic{min-height:0;display:grid;place-items:center}
-html.scaled #shop #sg .card .pic img{max-height:100%;max-width:100%;object-fit:contain}
-html.scaled #shop #sg .card h3{font-size:.82rem;line-height:1.1;margin:0}
-html.scaled #shop #sg .card p{font-size:.68rem;line-height:1.2;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-html.scaled #shop #sg .card button.s,html.scaled #shop #sg .card button.g{min-height:2rem;font-size:.75rem;padding:.2rem .5rem}
-html.scaled #shop #ct{overflow-y:auto;overscroll-behavior:contain;padding:.7rem .75rem;position:relative;top:0;max-height:none;scrollbar-width:thin}
-html.scaled #shop #ct h2{font-size:1rem}
-html.scaled #shop #ct .q2{font-size:.72rem}
 
 /* ---------- Market: the tabs on top, filters in a narrow column, the lots and the trader's stall scroll inside ---------- */
 html.scaled #market>.w{grid-template-rows:auto minmax(0,1fr)}
@@ -169,7 +149,7 @@ html.scaled #field #fLine{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-o
 
 /* ---------- top bar on phones (the mockups): Gems and Energy, each with a + that opens the shop; the scans live on the scan screen ---------- */
 /* GDD v2.0: two pills, Gems and Energy, on every screen size (the Scans pill is gone) */
-.hart .hl{background-image:url(img-54f46fac/bar/l2.webp)}
+.hart .hl{background-image:url(img-0a3abbc8/bar/l2.webp)}
 #hud #pScan{display:none}
 #hud #bWal{left:calc(424*var(--u));width:calc(226*var(--u))}
 #hud #pFree{left:calc(662*var(--u));width:calc(254*var(--u))}
@@ -389,7 +369,7 @@ html.scaled #market .mk2>.stack>.note,html.scaled #market .mk2>.stack>.q2{displa
 html.scaled #market #kn{display:none}
 html.scaled #market #kg{overflow:hidden;grid-template-rows:auto auto minmax(0,1fr);gap:.3rem;align-content:stretch}
 html.scaled #market #kg>.stall{display:block;margin:0;padding:.45rem .7rem .5rem;position:relative;overflow:hidden;min-height:0}
-html.scaled #market #kg>.stall::after{content:'';position:absolute;inset:0 0 0 auto;width:46%;background:url(img-54f46fac/ruins.webp) 60% 40%/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);opacity:.8;pointer-events:none}
+html.scaled #market #kg>.stall::after{content:'';position:absolute;inset:0 0 0 auto;width:46%;background:url(img-0a3abbc8/ruins.webp) 60% 40%/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);opacity:.8;pointer-events:none}
 html.scaled #market #kg>.stall>.stg{display:none}
 html.scaled #market .sth{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;margin:0;max-width:62%}
 html.scaled #market .sth h2{font-size:1.05rem}
@@ -431,12 +411,12 @@ html.scaled #market .mtabs button{min-width:8.5rem;justify-content:center}
 
 /* ---------- Workshop and Forge (mockups 5 and 6): the painted room fits the screen height, its blurred edges fill the sides ---------- */
 html.scaled #work,html.scaled #forge{position:relative;isolation:isolate;overflow:hidden}
-html.scaled #work::before,html.scaled #forge::before{content:'';position:absolute;inset:-2rem;z-index:-1;background:#04191d url(img-54f46fac/work/room.webp) center/cover;filter:blur(14px) brightness(.55)}
-html.scaled #forge::before{background-image:url(img-54f46fac/forge/room.webp)}
+html.scaled #work::before,html.scaled #forge::before{content:'';position:absolute;inset:0;z-index:-1;background:#04191d url(img-0a3abbc8/work/room.webp) center/cover;filter:blur(14px) brightness(.55);transform:scale(1.08)}
+html.scaled #forge::before{background-image:url(img-0a3abbc8/forge/room.webp)}
 html.scaled #work>.w,html.scaled #forge>.w{display:grid!important;place-items:center;height:calc(100dvh - var(--hh));padding:0}
 html.scaled #work .wkx,html.scaled #forge .fgx{width:min(100%,calc((100dvh - var(--hh)) * 1672 / 941));zoom:1;box-shadow:0 0 1.2rem .6rem rgba(2,14,16,.55)}
 html.scaled #work .wkx{aspect-ratio:1672/692;background-size:100% auto;background-position:0 0;width:min(100%,calc((100dvh - var(--hh)) * 1672 / 692))}
-html.scaled #forge .fgx{aspect-ratio:1672/842;background-size:100% auto;background-position:0 0;width:min(100%,calc((100dvh - var(--hh)) * 1672 / 842))}
+html.scaled #forge .fgx{aspect-ratio:1672/832;background-size:100% auto;background-position:0 0;width:min(100%,calc((100dvh - var(--hh)) * 1672 / 832))}
 html.scaled #forge .fgx .fx-foot{display:none}
 html.scaled #work .wkx .wx-socks{display:none}
 html.scaled #work .wkx .wx-bench,html.scaled #forge .fgx .fx-det,html.scaled #work .wkx .wx-list{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
@@ -550,3 +530,93 @@ html.scaled #me #mSlot .opts>li>span:nth-child(2) b{display:block;font-size:.8re
 html.scaled #me #mSlot .opts>li>.dact{grid-column:2;display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;justify-content:flex-start}
 html.scaled #me #mSlot .opts>li>.dact button{min-height:1.6rem;padding:0 .5rem;font-size:.64rem}
 html.scaled #me #mSlot .opts>li>.dact .is{font-size:.66rem}
+
+/* the scan panel's shadow was drawn again every time the needle moved; on phones a plain shadow behind it is enough */
+html.scaled #dash{filter:none!important}
+html.scaled #field .fh img,html.scaled #field #loot,html.scaled #field #boosts{filter:none!important}
+
+/* the rooms reach both screen edges: a wider copy of the painted room (its side walls continued) lies behind the room, exactly over it */
+html.scaled #work .wkx,html.scaled #forge .fgx{background:transparent;box-shadow:none;isolation:isolate}
+html.scaled #work .wkx::before,html.scaled #forge .fgx::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw - 2px);width:calc(100vw + 4px);background:url(img-0a3abbc8/work/wide.webp) center top/auto 100% no-repeat;pointer-events:none}
+html.scaled #forge .fgx::before{background-image:url(img-0a3abbc8/forge/wide.webp)}
+html.scaled #work>.w,html.scaled #forge>.w{overflow:visible}
+/* the forging options keep only their names, which may take two lines */
+html.scaled #forge .fx-mode button{min-height:calc(var(--u)*46);padding:calc(var(--u)*4) calc(var(--u)*8);gap:calc(var(--u)*7)}
+html.scaled #forge .fx-mode button>span{font-size:0;line-height:0}
+html.scaled #forge .fx-mode b{white-space:normal;line-height:1.1}
+/* the recipe list shows all six recipes without the line under its title */
+html.scaled #forge .fx-list .fx-sub{display:none}
+html.scaled #forge .fx-det{gap:calc(var(--u)*5)}
+html.scaled #forge .fx-head{grid-template-columns:calc(var(--u)*92) minmax(0,1fr);gap:calc(var(--u)*12)}
+html.scaled #forge .fx-head .tile{width:calc(var(--u)*92);height:calc(var(--u)*90)}
+html.scaled #forge .fx-head h3{margin-bottom:calc(var(--u)*4)}
+html.scaled #forge .fx-head .fx-ln{margin:0}
+/* Inscriptions: the island switch has its own row between the banner and the selected inscription; its arrows stay inside it */
+html.scaled #stone .hero.big{height:auto;min-height:8.4rem}
+html.scaled #stone .insw{margin-top:.3rem}
+html.scaled #stone .insm{min-height:1.8rem;margin:0 auto .55rem;align-items:center}
+html.scaled #stone .insw>.har{top:.15rem;height:1.5rem;min-height:0;padding:0;display:grid;place-items:center}
+html.scaled #stone .insc{margin-top:0}
+html.scaled #stone aside .rw3 .tile{width:auto;padding:.15rem .1rem;letter-spacing:0}
+html.scaled #stone .insm{width:26rem;max-width:calc(100% - 1rem);padding:0 2.2rem;white-space:nowrap;justify-content:center}
+html.scaled #stone .insm>*{white-space:nowrap}
+html.scaled #stone .insw>.har.left{left:calc(50% - 13rem + .25rem)}
+html.scaled #stone .insw>.har.right{right:calc(50% - 13rem + .25rem)}
+html.scaled #stone aside .rw3 .tile img{max-width:100%;width:auto;object-fit:contain;justify-self:center}
+html.scaled #stone .tools select{min-width:9.6rem;flex:none}
+/* small phones (360 dp tall): the banners keep their buttons in view, the featured set its progress */
+html.scaled[data-fs=l] .hero.big .txt{-webkit-line-clamp:1!important;line-clamp:1;margin:.1rem 0 .25rem!important}
+html.scaled[data-fs=l] .hero.big{height:auto!important;min-height:7.6rem}
+html.scaled[data-fs=l] #museum .fset div>p:not(.eye):not([style]){-webkit-line-clamp:1}
+html.scaled[data-fs=l] #museum .fset{max-height:none}
+html.scaled aside td:first-child{word-break:normal;overflow-wrap:normal;hyphens:manual;min-width:5.4rem}
+html.scaled #museum .fset>:last-child{overflow:hidden}
+html.scaled #museum .fset>:last-child :is(h4,b,.eye,p:first-child){letter-spacing:.02em;white-space:nowrap}
+html.scaled #stone .tools select{min-width:8.2rem;flex:0 1 auto}
+html.scaled #stone .tools :is(input,.srch){min-width:0}
+
+/* ---------- Shop, in the style of the other screens: banner, category tabs, one row of cards, the cart beside ---------- */
+html.scaled #shop .split{grid-template-columns:minmax(0,1fr) 19.5rem;gap:.7rem}
+html.scaled #shop .split>.stack{grid-template-rows:auto auto minmax(0,1fr);gap:.45rem;overflow:hidden}
+html.scaled #shop .hero.big{height:8.3rem}
+html.scaled #shop .hero.big>.bgp{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+html.scaled #shop .hero.big .tit{width:52%}
+html.scaled #shop .hero.big h1{font-size:2rem;white-space:nowrap}
+html.scaled #shop .hero.big .txt{-webkit-line-clamp:2;margin:.15rem 0 .3rem}
+html.scaled #shop .tabs5{grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem}
+html.scaled #shop .tabs5 button{justify-content:flex-start;gap:.4rem;min-height:2.6rem;padding:.2rem .5rem;text-align:left}
+html.scaled #shop .tabs5 button>span{display:grid;min-width:0;line-height:1.1}
+html.scaled #shop .tabs5 b,html.scaled #shop .tabs5 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.scaled #shop .srow{position:relative;min-height:0;padding:0 1.9rem 1rem}
+html.scaled #shop .srow>.sw{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4 * .5rem) / 5);gap:.5rem;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+html.scaled #shop .srow>.sw::-webkit-scrollbar{display:none}
+html.scaled #shop .srow .card{scroll-snap-align:start;min-height:0;height:100%;padding:.45rem .45rem .5rem;display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;gap:.22rem;overflow:hidden;text-align:center}
+html.scaled #shop .srow .card .pic{min-height:0;height:100%;display:grid;place-items:center;border-radius:.3rem;overflow:hidden;background:radial-gradient(closest-side,rgba(80,200,210,.18),transparent 85%)}
+html.scaled #shop .srow .card .pic :is(img,canvas){max-height:100%;max-width:100%;object-fit:contain}
+html.scaled #shop .srow .card h3{font-size:.84rem;line-height:1.1;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.scaled #shop .srow .card p{font-size:.64rem;line-height:1.2;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+html.scaled #shop .srow .card button.s{min-height:1.9rem;font-size:.78rem;padding:.15rem .4rem;width:100%}
+html.scaled #shop .srow .card .badge{font-size:.55rem}
+html.scaled #shop .srow>.sarr{position:absolute;top:calc(50% - .5rem);transform:translateY(-50%);width:1.7rem;height:2.6rem;min-width:0;min-height:0;padding:0;border:0;background:none;color:#f1c56b;display:grid;place-items:center}
+html.scaled #shop .srow>.sarr svg{width:1.6rem;height:1.6rem}
+html.scaled #shop .srow>.sarr:disabled{opacity:.3}
+html.scaled #shop .srow>.sarr.l{left:0}
+html.scaled #shop .srow>.sarr.r{right:0}
+html.scaled #shop .srow>.sdots{position:absolute;left:0;right:0;bottom:.1rem;display:flex;justify-content:center;gap:.4rem}
+html.scaled #shop .srow>.sdots>button{width:.55rem;height:.55rem;min-width:0;min-height:0;padding:0;border-radius:50%;border:1px solid #8a6a2c;background:#173235}
+html.scaled #shop .srow>.sdots>[aria-current]{background:#f1c56b;transform:rotate(45deg);border-radius:1px}
+html.scaled #shop #ct{overflow-y:auto;overscroll-behavior:contain;padding:.7rem .75rem;position:relative;top:0;max-height:none;scrollbar-width:thin;min-height:0}
+html.scaled #shop #ct h2{font-size:1rem}
+html.scaled #shop #ct .q2{font-size:.72rem}
+html.scaled #shop .hero.big .tit{justify-items:start;text-align:left;gap:0;width:46%}
+html.scaled #shop .hero.big .txt{-webkit-line-clamp:2;max-width:22rem}
+html.scaled #shop .hero.big{height:auto;min-height:8rem;padding-bottom:.1rem}
+html.scaled #shop .srow .card{grid-template-columns:minmax(0,1fr)}
+html.scaled #shop .srow .card .pic{width:100%;aspect-ratio:auto}
+html.scaled #shop .srow .card .pic>img{width:100%;height:100%;object-fit:contain}
+html.scaled #shop .srow .card .pic>canvas{width:100%;height:auto;max-height:100%}
+html.scaled #shop .srow .card .pic .in0,html.scaled #shop .srow .card .pic>span{width:100%;height:100%;display:grid;place-items:center}
+html.scaled #shop .srow .card .pic svg{width:46%;height:46%;max-width:4rem;color:#7fe6ee;filter:drop-shadow(0 0 .5rem rgba(90,220,230,.55))}
+html.scaled #shop .srow .card p{max-height:2.4em}
+/* in the apps the game is drawn under the camera cut-out too: the pictures reach the edge, the buttons and texts keep clear of the camera */
+html.app.scaled .page>.w{padding-left:max(2rem,env(safe-area-inset-left,0px));padding-right:max(.9rem,env(safe-area-inset-right,0px))}
