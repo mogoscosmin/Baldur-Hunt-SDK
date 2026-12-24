@@ -22,9 +22,4 @@
     b.click(); if (!pager) return;
     requestAnimationFrame(() => { const g = grid.querySelector(':scope > :not(.pager)') || grid; g.classList.remove('swiped', 'back'); void g.offsetWidth; g.classList.add('swiped'); g.classList.toggle('back', !next); });
   }, { passive: true });
-  // Inscriptions on a phone: Archive Index switches between the inscription and the archive of fragments instead of scrolling down to it.
-  addEventListener('click', e => {
-    const b = H.classList.contains('scaled') && e.target.closest('#stone [data-a=idx]'); if (!b) return; const pg = document.getElementById('stone'), on = !pg.classList.contains('arch');
-    pg.classList.toggle('arch', on); b.setAttribute('aria-pressed', on);
-  }, true);
 })();

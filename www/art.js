@@ -98,10 +98,10 @@ function blur(src, w, r) {
 }
 const relicCache = {};
 // Painted relics come from one picture with transparent cells, in this order.
-// The second picture (img-712b0956/cuts2.webp) holds the pieces painted later, in its own order; PAINT gives each piece its picture and cell.
+// The second picture (img-54f46fac/cuts2.webp) holds the pieces painted later, in its own order; PAINT gives each piece its picture and cell.
 const PAINT = Object.fromEntries([...'pioneer worldroot tidering chart oracle starfrag sunkenking navastro tradecoins inscroll armillary orb ember verdant aether sunward sigil token drownseal core guardian hourglass phoenix skyblade trident tricrown'.split(' ').map((k, i) => [k, [0, i]]),
   ...'coinRaven key axe moon hammer arrow buckle coinSun bell pin king vane weight crampon ferryPenny oarRing tollTally boatBrooch farLantern shepHorn sprig wolfTorc herdCup lambDisc spearhead appArmring shortScale emberHelm stormBlade tideWhistle keeperRing tideObol serpentArmlet lightHeart pearlPin reedSceptre weedHelm undertowRing drownedCrown nail shoe chain slag jHook jRivet jBlank jTongue jRim jLadle jPeg jShard jBlob jSpoon jStub jHandle jClapper jLeaf harp eye mistletoe sunDawn twilightHorn sunNoon starHeart sunDusk firstFlame sunBoat auroraLantern oracleSight tideCompass nightSky lastScales moonFrost'.split(' ').map((k, i) => [k, [1, i]])]), PICS = {};
-const loadPics = () => Promise.all([['cuts', 'img-712b0956/cuts.webp'], ['cuts2', 'img-712b0956/cuts2.webp'], ['bg', 'img-712b0956/rel/bg.webp'], ['baldur', 'relic.webp'], ['coil', 'img-712b0956/scan/coil.webp']].map(([k, src]) => new Promise(ok => { const i = new Image(); i.onload = () => { PICS[k] = i; ok(); }; i.onerror = ok; i.src = src; })));
+const loadPics = () => Promise.all([['cuts', 'img-54f46fac/cuts.webp'], ['cuts2', 'img-54f46fac/cuts2.webp'], ['bg', 'img-54f46fac/rel/bg.webp'], ['baldur', 'relic.webp'], ['coil', 'img-54f46fac/scan/coil.webp']].map(([k, src]) => new Promise(ok => { const i = new Image(); i.onload = () => { PICS[k] = i; ok(); }; i.onerror = ok; i.src = src; })));
 function relicArt(kind, metal, S = 256) {
   const id = kind + metal + S; if (relicCache[id]) return relicCache[id];
   const out = canvas(S), o = out.getContext('2d');

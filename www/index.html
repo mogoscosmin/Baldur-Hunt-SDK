@@ -6,20 +6,20 @@
 <script src="fit.js?v=fcb33d6e"></script>
 <title>Baldur Hunt: The Lost Relic</title>
 <meta name="description" content="Scan ancient sites, dig up lost relics, restore them and trade them with other players. A free treasure hunt in your browser.">
-<meta name="version" content="bef1486e44" data-at="2026-12-23T21:29:44.856Z">
+<meta name="version" content="d7258af5e6" data-at="2026-12-24T07:51:59.765Z">
 <meta name="theme-color" content="#02171c">
 <meta property="og:type" content="website"><meta property="og:title" content="Baldur Hunt: The Lost Relic"><meta property="og:description" content="Scan ancient sites, dig up lost relics, restore them and trade them with other players. A free treasure hunt in your browser."><meta property="og:image" content="https://baldur-hunt.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://baldur-hunt.com/">
-<link rel="icon" href="img-712b0956/mark.webp">
+<link rel="icon" href="img-54f46fac/mark.webp">
 <link rel="stylesheet" href="fonts.css?v=2ca8768e">
-<link rel="stylesheet" href="look.css?v=e243a24d">
-<link rel="stylesheet" href="home.css?v=b6681da5">
-<link rel="stylesheet" href="pit.css?v=2bb1fcf7">
-<link rel="stylesheet" href="me.css?v=d03903ea">
+<link rel="stylesheet" href="look.css?v=f3624015">
+<link rel="stylesheet" href="home.css?v=0e337277">
+<link rel="stylesheet" href="pit.css?v=8d1a5d0d">
+<link rel="stylesheet" href="me.css?v=a36b14ee">
 <link rel="stylesheet" href="account.css?v=de64a676">
-<link rel="stylesheet" href="bar.css?v=076123f9">
+<link rel="stylesheet" href="bar.css?v=f29a1415">
 <link rel="stylesheet" href="phone.css?v=e833bf99">
-<link rel="stylesheet" href="mobile.css?v=e158189c">
+<link rel="stylesheet" href="mobile.css?v=f8e34f35">
 </head>
 <body>
 <canvas id="sea"></canvas><div id="isle"></div><canvas id="fx"></canvas>
@@ -41,7 +41,7 @@
 <div id="pop" class="fr" hidden></div>
 <section id="field" hidden>
   <canvas id="ground" tabindex="0"></canvas>
-  <div class="top"><div class="fh"><img src="img-712b0956/scan/banner.webp" alt=""><div><h2 id="fName"></h2><p id="fLine"></p><p id="fTip"></p><p id="fFree"></p></div></div><div class="side3"><button id="bSwap"></button><button class="b" id="bLeave"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round"><path d="M13 4H5v16h8M10 12h11M17.500 8.500L21 12l-3.500 3.500"/></svg><span data-t="leave">Leave the site</span></button></div></div>
+  <div class="top"><div class="fh"><img src="img-54f46fac/scan/banner.webp" alt=""><div><h2 id="fName"></h2><p id="fLine"></p><p id="fTip"></p><p id="fFree"></p></div></div><div class="side3"><button id="bSwap"></button><button class="b" id="bLeave"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round"><path d="M13 4H5v16h8M10 12h11M17.500 8.500L21 12l-3.500 3.500"/></svg><span data-t="leave">Leave the site</span></button></div></div>
   <aside id="loot"></aside>
   <div id="which" hidden></div>
   <aside id="boosts" aria-label="Boosters"></aside>
@@ -53,9 +53,9 @@
 <section id="pit" class="over" hidden><i class="sky"></i><i class="bk"></i><i class="lp"></i><div class="box">
   <header><div class="br"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 0l2.600 18.600L34 14l-4.600 7.400L48 24l-18.600 2.600L34 34l-7.400-4.600L24 48l-2.600-18.600L14 34l4.600-7.400L0 24l18.600-2.600L14 14l7.400 4.600z"/></svg><b>Baldur</b><i>Hunt</i></div><h2><span data-t="pitTitle">Excavation site</span></h2><p data-t="pitSub">Carefully uncover what lies beneath the earth.</p></header>
   <div id="digw"><canvas id="soil"></canvas><canvas id="dig" tabindex="0"></canvas><i class="pfr"></i></div>
-  <div class="ins"><img src="img-712b0956/pit/emblem.webp" alt=""><div><h3 data-t="pitHow">Excavation instructions</h3><p id="pTip" role="status"></p></div></div>
-  <div class="tools"><button id="tShovel"><img src="img-712b0956/pit/ishovel.webp" alt=""><span data-t="shovel">Shovel</span></button><button id="tBrush"><img src="img-712b0956/pit/ibrush.webp" alt=""><span data-t="brush">Brush</span></button></div>
-  <div id="cond"><div class="c1"><img src="img-712b0956/pit/shield.webp" alt=""><span><span data-t="condition">Condition</span>: <b id="cVal"></b></span><span id="cNum"></span></div><i class="cb"><b id="cBar"></b></i><div class="c2"><span data-t="freed">Uncovered</span><i><b id="fBar"></b></i><span id="fNum"></span></div></div>
+  <div class="ins"><img src="img-54f46fac/pit/emblem.webp" alt=""><div><h3 data-t="pitHow">Excavation instructions</h3><p id="pTip" role="status"></p></div></div>
+  <div class="tools"><button id="tShovel"><img src="img-54f46fac/pit/ishovel.webp" alt=""><span data-t="shovel">Shovel</span></button><button id="tBrush"><img src="img-54f46fac/pit/ibrush.webp" alt=""><span data-t="brush">Brush</span></button></div>
+  <div id="cond"><div class="c1"><img src="img-54f46fac/pit/shield.webp" alt=""><span><span data-t="condition">Condition</span>: <b id="cVal"></b></span><span id="cNum"></span></div><i class="cb"><b id="cBar"></b></i><div class="c2"><span data-t="freed">Uncovered</span><i><b id="fBar"></b></i><span id="fNum"></span></div></div>
   <div class="ends"><button id="bLift" hidden><span data-t="liftNow">Lift the relic</span></button><p id="lCond" hidden></p><button id="bFill"><span data-t="giveUp">Fill the hole</span></button><button id="tKit" class="b" hidden><span></span></button></div>
 </div></section>
 <section id="reveal" class="over" hidden><div class="box" id="rBox"></div></section>
@@ -64,38 +64,38 @@
 <div id="wait"><span data-t="loading">Raising the island</span></div>
 <div id="turn" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="20" y="6" width="24" height="40" rx="4"/><path d="M8 40a24 24 0 0 0 24 18M56 24A24 24 0 0 0 32 6"/><path d="M28 58l4 0 -2 -4M36 6l-4 0 2 4"/></svg><span data-t="turnPhone">Turn your phone sideways to play</span></div>
 
-<script src="data.js?v=9a9ec501"></script>
+<script src="data.js?v=495ead53"></script>
 <script src="sands.js?v=0b7d0c1b"></script>
-<script src="words.js?v=661ef1df"></script>
-<script src="icons.js?v=67ea2908"></script>
-<script src="art.js?v=0008b289"></script>
+<script src="words.js?v=51f5930d"></script>
+<script src="icons.js?v=0ea23ce0"></script>
+<script src="art.js?v=9ab2627e"></script>
 <script src="more.js?v=2b1aa4ab"></script>
-<script src="plate.js?v=22a49402"></script>
+<script src="plate.js?v=3f691abd"></script>
 <script src="config.js?v=27dffd63"></script>
 <script src="supabase.js?v=4ec3b7e8"></script>
 <script src="shared.js?v=447e16e4"></script>
-<script src="game.js?v=057c25cc"></script>
+<script src="game.js?v=197051ab"></script>
 <script src="digdata.js?v=adb1b00d"></script>
 <script src="dig.js?v=0bb5ed0f"></script>
-<script src="pit.js?v=655b3055"></script>
-<script src="scan.js?v=61fa8795"></script>
-<script src="style.js?v=6d9a6043"></script>
-<script src="stones.js?v=67245534"></script>
-<script src="boost.js?v=ae6a3d4e"></script>
-<script src="views.js?v=60cd5e75"></script>
-<script src="pages.js?v=f37eb751"></script>
-<script src="store.js?v=fcdeb63a"></script>
-<script src="shop.js?v=5794d2b2"></script>
-<script src="me.js?v=4f5df00b"></script>
-<script src="work.js?v=26c3b8ea"></script>
-<script src="forge.js?v=b67713a5"></script>
+<script src="pit.js?v=80d7abec"></script>
+<script src="scan.js?v=0d817079"></script>
+<script src="style.js?v=65a7e8f5"></script>
+<script src="stones.js?v=3369ff95"></script>
+<script src="boost.js?v=b9d80274"></script>
+<script src="views.js?v=28ef0637"></script>
+<script src="pages.js?v=59a178d0"></script>
+<script src="store.js?v=3f4d3b5b"></script>
+<script src="shop.js?v=4f5d3f6c"></script>
+<script src="me.js?v=f3430f4e"></script>
+<script src="work.js?v=2808c94f"></script>
+<script src="forge.js?v=0e23fa2b"></script>
 <script src="info.js?v=031b0ee9"></script>
-<script src="home.js?v=17bcb81e"></script>
+<script src="home.js?v=a5b60e55"></script>
 <script src="chain.js?v=0253fb20"></script>
 <script src="account.js?v=7d663a4b"></script>
 <script src="srv.js?v=14180279"></script>
 <script src="main.js?v=675f7d16"></script>
 <script src="native.js?v=bc5ed42a"></script>
-<script src="swipe.js?v=ef0cc505"></script>
+<script src="swipe.js?v=e955fc4d"></script>
 </body>
 </html>

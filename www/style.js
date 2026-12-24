@@ -7,7 +7,7 @@ const LOOKS = { glow: 'wear', skin: 'skin', trail: 'trail', cape: 'cape', banner
 const SKINS = { skinOb: ['#2a2f3a', 1, '#5c6370', 0], skinSi: ['#93a0ae', 1, '', .75], skinRo: ['#f08c78', .8, '', .35], skinEm: ['#10b45c', .78, '', .1], skinSa: ['#2f6ff0', .8, '', .15], skinRu: ['#ffb21e', .95, '', .55] };
 // colours, drift up (negative) or down, size, shape
 const TRAILS = { trFire: [['255,176,72', '255,96,40'], -34, 2.6, 'dot'], trFrost: [['225,246,255', '150,214,255'], 20, 4.4, 'flake'], trLeaf: [['150,214,92', '226,170,64', '196,96,48'], 14, 5.2, 'leaf'], trRune: [['255,208,110', '255,236,180'], -12, 6, 'rune'], trStar: [['196,160,255', '130,235,255', '255,240,200'], -4, 4.6, 'star'] };
-const BANNERS = { banV: 'img-712b0956/vault.webp', banA: 'img-712b0956/archive.webp', banS: 'img-712b0956/home/lhero.webp', banD: 'img-712b0956/home/h2hero.webp' }, BANNER_AR = { banV: '2280/1200', banA: '4656/1032', banS: '4096/808', banD: '2440/1212' };
+const BANNERS = { banV: 'img-54f46fac/vault.webp', banA: 'img-54f46fac/archive.webp', banS: 'img-54f46fac/home/lhero.webp', banD: 'img-54f46fac/home/h2hero.webp' }, BANNER_AR = { banV: '2280/1200', banA: '4656/1032', banS: '4096/808', banD: '2440/1212' };
 GOODS.push(
   ...[['glowF', '150,222,255', 240], ['glowS', '255,216,96', 240], ['glowR', '255,76,92', 240], ['glowA', '150,240,220', 560]].map(([id, glow, p]) => ({ id, cat: 'cosmetics', kind: 'glow', p, glow, give: { cos: id }, one: 1 })),
   ...[['skinOb', 490], ['skinSi', 370], ['skinRo', 370], ['skinEm', 410], ['skinSa', 410], ['skinRu', 670]].map(([id, p]) => ({ id, cat: 'cosmetics', kind: 'skin', p, give: { cos: id }, one: 1 })),
@@ -50,7 +50,7 @@ function puffDraw(o, dt) {
 }
 
 /* ---------- pictures of cosmetics ---------- */
-const cosPic = id => { const g = GOODS.find(q => q.id === id); return g.pic ? `<img src="img-712b0956/shop/${g.pic}.webp" alt="" loading="lazy">` : g.img ? `<img src="${g.img}" alt="" loading="lazy">` : `<canvas data-cos="${id}" width="480" height="300"></canvas>`; };
+const cosPic = id => { const g = GOODS.find(q => q.id === id); return g.pic ? `<img src="img-54f46fac/shop/${g.pic}.webp" alt="" loading="lazy">` : g.img ? `<img src="${g.img}" alt="" loading="lazy">` : `<canvas data-cos="${id}" width="480" height="300"></canvas>`; };
 function paintCos(c) {
   const id = c.dataset.cos, g = GOODS.find(q => q.id === id), o = c.getContext('2d'), w = c.width, h = c.height; if (PICS.bg) { const z = Math.max(w / PICS.bg.width, h / PICS.bg.height); o.drawImage(PICS.bg, (w - PICS.bg.width * z) / 2, (h - PICS.bg.height * z) / 2, PICS.bg.width * z, PICS.bg.height * z); }
   const was = [S.wear, S.skin, F.t], x = w * .44, y = h * .42, r = h * .25; F.t = 1.4; S.wear = g.kind === 'glow' ? id : ''; S.skin = g.kind === 'skin' ? id : '';

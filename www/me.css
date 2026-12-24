@@ -1,7 +1,7 @@
 /* The player's profile and the progression block */
 #bMe{position:relative}#bMe em{position:absolute;right:-.25rem;bottom:-.1rem;min-width:1.35rem;padding:.12rem .25rem;border-radius:1rem;background:linear-gradient(#ffe2a0,#d08f34);color:#1c1005;font:700 .82rem/1 var(--head);text-align:center;box-shadow:0 0 0 2px #04161b}
 .lnk{padding:0;border:0;background:none;color:#ffd98c;text-decoration:underline;text-underline-offset:.2em;font:inherit;cursor:pointer}
-.mtop{display:grid;grid-template-columns:auto minmax(18rem,1fr) auto;gap:1.8rem;align-items:center;padding:1.5rem 2rem;overflow:hidden}.mbg{position:absolute;inset:10px;z-index:-1;background:linear-gradient(90deg,rgba(2,24,29,.55),rgba(2,24,29,.2) 45%,rgba(2,24,29,.8)),url(img-712b0956/home/civ1.webp) 50%/cover}
+.mtop{display:grid;grid-template-columns:auto minmax(18rem,1fr) auto;gap:1.8rem;align-items:center;padding:1.5rem 2rem;overflow:hidden}.mbg{position:absolute;inset:10px;z-index:-1;background:linear-gradient(90deg,rgba(2,24,29,.55),rgba(2,24,29,.2) 45%,rgba(2,24,29,.8)),url(img-54f46fac/home/civ1.webp) 50%/cover}
 .mrk{position:relative;width:9.5rem;display:grid;place-items:center}.mrk img{width:100%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.7))}.mrk b{position:absolute;bottom:-.3rem;min-width:3rem;padding:.25rem .7rem;border-radius:2rem;text-align:center;font:700 1.35rem/1 var(--head);color:#1c1005;background:linear-gradient(#ffe8b0,#d2923a);box-shadow:0 0 0 2px #04161b,0 4px 10px rgba(0,0,0,.6)}
 .mwho{display:grid;gap:.45rem;max-width:40rem}.mnick{width:100%;padding:.1rem 0;border:0;border-bottom:1px dashed rgba(236,204,140,.35);background:none;font:700 2.3rem/1.15 var(--title);color:#fbe9c4;text-shadow:0 2px 6px #000}.mnick::placeholder{color:#b9a988}.mnick:focus{outline:0;border-bottom-color:#ffd77a}.mr{font:600 1.15rem/1.2 var(--head);color:#f0ca82;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}.mr i{width:.4rem;height:.4rem;rotate:45deg;background:#d9ab5c}
 .mbigs{margin:0;display:grid;grid-template-columns:repeat(4,minmax(6.6rem,auto));gap:.8rem}.mbigs div{display:grid;justify-items:center;gap:.2rem;padding:.8rem .6rem;text-align:center;background:rgba(1,16,20,.72);box-shadow:inset 0 0 0 1px rgba(214,166,88,.4)}.mbigs .ic{width:1.6rem;height:1.6rem;color:#f4bf60}.mbigs dd{margin:0;font:700 1.75rem/1 var(--head);color:#fff0cf}.mbigs dt{font-size:.98rem;line-height:1.15;color:#cfd8cf;max-width:7.5rem}
@@ -102,7 +102,7 @@
 
 /* ---------- the workshop as the painted room (wide screens) ----------
    Everything is placed in the picture's own pixels: --u is one of them, the picture being 1672 × 941. */
-.wkx{position:relative;container-type:inline-size;width:100%;aspect-ratio:1672/941;margin:0;background:#04191d url(img-712b0956/work/room.webp) 0 0/100% 100% no-repeat}
+.wkx{position:relative;container-type:inline-size;width:100%;aspect-ratio:1672/941;margin:0;background:#04191d url(img-54f46fac/work/room.webp) 0 0/100% 100% no-repeat}
 .wkx{--u:calc(100cqw/1672)}
 .wkx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wkx .wx-cnt{position:absolute;left:calc(var(--u)*476);top:calc(var(--u)*240);width:calc(var(--u)*25);height:calc(var(--u)*25);display:grid;place-items:center;border-radius:50%;background:#0a2a2e;font:600 calc(var(--u)*15)/1 var(--head);color:#f3e2bd}
@@ -182,7 +182,7 @@
 /* ---------- the Forge (forge.js): its own page. On a wide screen it is the painted forge itself, everything placed in the picture's pixels
    (1672 × 941, --u is one of them); on a narrow one the same pieces stack in panels. ---------- */
 #forge.wfull>.w{max-width:none;padding:0 0 calc(2.4rem + var(--bb));zoom:1;gap:0}#forge.wfull>.rim{display:none}
-.fgx{position:relative;container-type:inline-size;width:100%;aspect-ratio:1672/941;margin:0;background:#120806 url(img-712b0956/forge/room.webp) 0 0/100% 100% no-repeat;--u:calc(100cqw/1672)}
+.fgx{position:relative;container-type:inline-size;width:100%;aspect-ratio:1672/941;margin:0;background:#120806 url(img-54f46fac/forge/room.webp) 0 0/100% 100% no-repeat;--u:calc(100cqw/1672)}
 .fgx::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:calc(var(--u)*34);background:linear-gradient(transparent,#031d22);pointer-events:none}
 .fgx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .fgx .fx-list{position:absolute;left:calc(var(--u)*124);top:calc(var(--u)*236);width:calc(var(--u)*386);height:calc(var(--u)*526)}
@@ -267,7 +267,7 @@
 /* narrow screens: the same pieces in panels, the anvil as a picture between the recipes and the detail */
 .fgn{--u:1px;display:grid;gap:1.2rem}
 .fgn .fx-rows{grid-auto-rows:calc(var(--u)*66);overflow:visible}
-.fgn .fx-mid{position:relative;width:min(100%,32rem);margin:0 auto;aspect-ratio:605/640;background:url(img-712b0956/forge/stage.webp) 0 0/100% 100% no-repeat;border-radius:.4rem;box-shadow:inset 0 0 0 1px rgba(214,172,96,.45)}
+.fgn .fx-mid{position:relative;width:min(100%,32rem);margin:0 auto;aspect-ratio:605/640;background:url(img-54f46fac/forge/stage.webp) 0 0/100% 100% no-repeat;border-radius:.4rem;box-shadow:inset 0 0 0 1px rgba(214,172,96,.45)}
 .fgn .fx-mid{--u:.9px}
 #forge .fx-foot:not(.fgx .fx-foot){margin:1rem auto 0;max-width:60rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:1rem;color:#d7e0da}
 @media(min-width:760px) and (max-width:1099px){.fgn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgn .fx-mid{grid-column:1/-1;width:min(100%,26rem)}}

@@ -103,49 +103,19 @@ html.scaled #market #kn{font-size:.95rem!important;min-width:0!important}
 html.scaled #market #kg{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:grid;gap:.6rem;align-content:start}
 
 /* ---------- Mythics ---------- */
-html.scaled #hall .hero h1,html.scaled #hall .hero .caps{display:none}
 html.scaled #hall .trin{padding:.45rem .7rem;gap:.7rem;grid-template-columns:3.4rem minmax(0,1fr) 12rem auto}
 html.scaled #hall .trin .em img{width:3.4rem;height:3.4rem}
 html.scaled #hall .trin h2{font-size:1rem;margin:0}
 html.scaled #hall .trin p{font-size:.72rem;margin:0}
 html.scaled #hall .trin .rw img{width:2.6rem;height:2.6rem}
-html.scaled #hall #hg{min-height:0;overflow:hidden;align-content:start}
 
 /* ---------- Inscriptions: the stone and its fragments in one screen ---------- */
-html.scaled #stone>.w{grid-template-rows:auto minmax(0,1fr)}
-html.scaled #stone .hero>.bgp,html.scaled #stone .hero .tit{display:none}
-html.scaled #stone .hero{justify-content:flex-end}
-html.scaled #stone .split>.stack{grid-template-rows:minmax(0,1fr);overflow:hidden}
 /* the inscription or, after Archive Index, the archive of fragments: one at a time, like two tabs */
-html.scaled #stone:not(.arch) .split>.stack>.tools,html.scaled #stone:not(.arch) #ig,html.scaled #stone.arch .insw{display:none}
-html.scaled #stone.arch .split>.stack{grid-template-rows:auto minmax(0,1fr)}
-html.scaled #stone.arch #ig{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-html.scaled #stone .hero [data-a=idx][aria-pressed=true]{filter:brightness(1.25)}
-html.scaled #stone .insw{min-height:0}
 
 /* ---------- Profile: three screens side by side, a swipe goes from one to the next ---------- */
-html.scaled #me>.w{display:grid;grid-template-columns:repeat(3,96%);grid-template-rows:auto minmax(0,1fr);grid-auto-flow:column;column-gap:.8rem;row-gap:.5rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
-html.scaled #me>.w::-webkit-scrollbar{display:none}
-html.scaled #me .mtop{grid-column:1;grid-row:1;scroll-snap-align:start;padding:.5rem .8rem;min-height:0}
-html.scaled #me .mgr{grid-column:1;grid-row:2;min-height:0;overflow-y:auto;scrollbar-width:thin}
-html.scaled #me #mBag{grid-column:2;grid-row:1/3;scroll-snap-align:start;overflow-y:auto;min-height:0;scrollbar-width:thin}
-html.scaled #me #mProg{grid-column:3;grid-row:1/3;scroll-snap-align:start;overflow-y:auto;min-height:0;scrollbar-width:thin}
-html.scaled #me .mtop .mbg{display:none}
-html.scaled #me .mtop{display:grid;grid-template-columns:4.2rem minmax(0,1fr) minmax(0,1.4fr);gap:.8rem;align-items:center}
-html.scaled #me .mtop .mrk{width:4.2rem;grid-column:1;grid-row:1}
-html.scaled #me .mtop .mrk img{width:4.2rem;height:auto}
-html.scaled #me .mtop .mrk b{font-size:.85rem;min-width:1.8rem;padding:.12rem .4rem;bottom:-.2rem}
-html.scaled #me .mtop .mwho{grid-column:2;grid-row:1;gap:.2rem}
-html.scaled #me .mtop .mbigs{grid-column:3;grid-row:1}
-html.scaled #me .mtop .mbigs dd,html.scaled #me .mtop .mbigs b{font-size:1.1rem}
-html.scaled #me .mtop .mnick{font-size:1.2rem;padding:.1rem .3rem;min-height:0}
-html.scaled #me .mtop .mbigs{grid-column:auto;margin:0;gap:.4rem}
-html.scaled #me .mtop .mbigs>div{padding:.3rem}
 
 /* ---------- Workshop and Forge: their painted bench is fitted to the screen's height ---------- */
 html.scaled #work>.w,html.scaled #forge>.w{display:block;padding:0}
-html.scaled #work .wkx{zoom:.69}
-html.scaled #forge .fgx{zoom:.64}
 html.scaled #work #wTal{display:none}
 
 html.scaled #hp .hd>div>h2,html.scaled #hp .hd>div>.tags,html.scaled #hp .hd>div>p{grid-column:2}
@@ -153,12 +123,7 @@ html.scaled #hp .hd>div>.tags{display:flex;flex-wrap:wrap;gap:.25rem}
 html.scaled #hp .hd>div>p{margin:0;font-size:.75rem}
 html.scaled #hp .ft{display:grid;gap:.5rem}
 html.scaled #hp .rib{display:none}
-/* the mythic relics: one row of tall cards, swiped sideways */
-html.scaled #hall #hg>.rels{display:grid;grid-auto-flow:column;grid-template-rows:minmax(0,1fr);grid-template-columns:none;grid-auto-columns:calc((100% - 4 * .5rem) / 5);gap:.5rem;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
-html.scaled #hall #hg>.rels>.card{scroll-snap-align:start;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto}
-html.scaled #hall #hg .pic.hc{min-height:0;height:100%}
-html.scaled #hall #hg .pic.hc img{height:100%;max-height:none;width:100%;object-fit:cover}
-html.scaled #hall #hg{height:100%}
+
 
 /* ---------- Map: the island is the screen; the menu, the zone card and the progress bar stay small around it ---------- */
 html.scaled #explore .xl .tit{display:none}
@@ -199,4 +164,388 @@ html.scaled #site #sGo small{display:none}
 html.scaled #site .acts span{white-space:nowrap}
 html.scaled #site .acts svg{width:1.2rem;height:1.2rem;flex:none}
 /* the scan screen: the site's story in two lines */
-html.scaled #field .story p:not(:first-of-type),html.scaled #fTxt{display:none}
+html.scaled #field #fTip{display:none}
+html.scaled #field #fLine{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:34rem}
+
+/* ---------- top bar on phones (the mockups): Gems and Energy, each with a + that opens the shop; the scans live on the scan screen ---------- */
+html.scaled .hart .hl{background-image:url(img-54f46fac/bar/l2.webp)}
+html.scaled #hud #pScan{display:none}
+html.scaled #hud #bWal{left:calc(424*var(--u));width:calc(226*var(--u))}
+html.scaled #hud #pFree{left:calc(662*var(--u));width:calc(254*var(--u))}
+html.scaled #hud #bWal>span{left:calc(66*var(--u))}
+html.scaled #hud #pFree>span{left:calc(64*var(--u));top:calc(7*var(--u))}
+html.scaled #hud #pFree small{display:block}
+html.scaled #hud #pFree b{font-size:calc(25*var(--u));color:#f3b738}
+
+/* ======================================================================================================================================
+   The user's phone mockups (24 Dec): the painted banner stays, smaller; under it the tabs, a featured strip and ONE row of cards with
+   arrows at its sides (and dots where there are pages); the details fill the right column from top to bottom. Nothing scrolls the page.
+   ====================================================================================================================================== */
+/* a painted banner, compact: title block on the left, the painting fading in on the right */
+html.scaled .page .hero.big{display:block;position:relative;height:10.6rem;min-height:0!important;overflow:hidden;padding:0}
+html.scaled .page .hero.big>.bgp{display:block!important;position:absolute;inset:0 0 0 auto!important;width:64%!important;height:100%!important;aspect-ratio:auto!important;background-size:cover!important;background-position:50% 45%!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+html.scaled .page .hero.big .tit{display:block;position:relative;z-index:1;width:42%}
+html.scaled .page .hero.big .eye{display:block;margin:0;font-size:.58rem;letter-spacing:.2em}
+html.scaled .page .hero.big h1{display:block;margin:.05rem 0 0;font-size:2.15rem;line-height:1}
+html.scaled .page .hero.big h1 small{display:block;font-size:.5em}
+html.scaled .page .hero.big .glow{display:none}
+html.scaled .page .hero.big .caps{margin:.15rem 0 0;font:600 .7rem/1.2 Cinzel,serif;letter-spacing:.24em;color:#efe3c6;white-space:normal;text-transform:uppercase}
+html.scaled .page .hero.big .txt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:.25rem 0 .4rem;font-size:.68rem;line-height:1.3;max-width:24rem}
+html.scaled .page .hero.big .btns{position:relative;z-index:1;display:flex;gap:.45rem}
+html.scaled .page .hero.big .btns button{min-height:2.1rem;padding:.2rem .8rem;font-size:.78rem}
+
+/* one row of cards, the pager's arrows at its sides, its numbers as dots under it */
+html.scaled .page .row1{position:relative;padding:0 2rem}
+html.scaled .page .row1>.rels{grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:minmax(0,1fr);height:100%;gap:.45rem}
+html.scaled .page .row1>.pager{position:absolute;inset:0;margin:0;pointer-events:none;display:block}
+html.scaled .page .row1>.pager>button:first-child,html.scaled .page .row1>.pager>button:last-child{pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);min-width:0;width:1.7rem;height:2.6rem;padding:0;border:0;background:none;color:#f1c56b;filter:drop-shadow(0 1px 2px #000)}
+html.scaled .page .row1>.pager>button:first-child{left:0}
+html.scaled .page .row1>.pager>button:last-child{right:0}
+html.scaled .page .row1>.pager>button:first-child svg,html.scaled .page .row1>.pager>button:last-child svg{width:1.6rem;height:1.6rem}
+html.scaled .page .row1>.pager>:not(:first-child):not(:last-child){display:none}
+html.scaled .page .row1.dots>.pager>:not(:first-child):not(:last-child){display:inline-block;pointer-events:auto;position:relative;top:calc(100% + .2rem);width:.55rem;height:.55rem;min-width:0;min-height:0;padding:0;margin:0 .18rem;border-radius:50%;font-size:0;border:1px solid #8a6a2c;background:#1a2a2a;vertical-align:top}
+html.scaled .page .row1.dots>.pager>[aria-current]{background:#f1c56b!important;transform:rotate(45deg);border-radius:1px!important}
+html.scaled .page .row1.dots>.pager{text-align:center}
+html.scaled .page .row1.dots>.pager>.pgx{width:auto!important;height:auto!important;border:0!important;background:none!important;font-size:.6rem!important;color:#8a6a2c}
+
+/* ---------- Museum (mockup 1) ---------- */
+html.scaled #museum .split{grid-template-columns:minmax(0,1fr) 21.5rem;gap:.65rem}
+html.scaled #museum .split>.stack{grid-template-rows:auto auto auto auto minmax(0,1fr);gap:.4rem}
+html.scaled #museum .tabs4 button{min-height:2.35rem}
+html.scaled #museum .fset{display:grid!important;grid-template-columns:4.6rem minmax(0,12.5rem) minmax(0,1fr) 6.2rem;gap:.55rem;padding:.4rem .6rem;align-items:center}
+html.scaled #museum .fset .em img{width:4.6rem;height:auto}
+html.scaled #museum .fset h2{font-size:.95rem;margin:0;line-height:1.1}
+html.scaled #museum .fset .eye{font-size:.55rem!important;margin:0}
+html.scaled #museum .fset div>p:not(.eye):not([style]){font-size:.62rem;line-height:1.25;margin:.15rem 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html.scaled #museum .fset p[style]{font-size:.68rem;margin:.2rem 0 .15rem!important}
+html.scaled #museum .fset .in5{gap:.3rem}
+html.scaled #museum .fset .rc{padding:.2rem .15rem .25rem}
+html.scaled #museum .fset .rc .pic img{max-height:2.7rem}
+html.scaled #museum .fset .rc h3{font-size:.6rem!important;min-height:0}
+html.scaled #museum .fset .q{font-size:.55rem!important}
+html.scaled #museum .fset>:last-child{font-size:.62rem}
+html.scaled #museum .fset>:last-child img{max-height:2.6rem}
+html.scaled #museum .tools .sech{display:flex;font-size:.9rem;white-space:nowrap;margin:0;gap:.3rem;align-items:center}
+html.scaled #museum #mg{overflow:visible;min-height:0}
+html.scaled #museum #mg .rc{padding:.25rem;display:grid;place-items:center}
+html.scaled #museum #mg .rc .pic{width:100%;height:100%;display:grid;place-items:center}
+html.scaled #museum #mg .rc .pic img{max-height:100%;max-width:100%}
+html.scaled #museum #mg .rc :is(h3,.q,.se,.tag2,.rk){display:none}
+html.scaled #museum #mg:not(:has(>.rels)){overflow-y:auto;padding:0;scrollbar-width:thin}
+html.scaled #museum .fset>*{grid-row:1!important;min-width:0}
+html.scaled #museum .fset>.em{grid-column:1!important}
+html.scaled #museum .fset>div:nth-child(2){grid-column:2!important}
+html.scaled #museum .fset>.in5{grid-column:3!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html.scaled #museum .fset>:last-child{grid-column:4!important;text-align:center;align-self:stretch;display:grid;align-content:center;gap:.1rem;padding:0!important;min-height:0}
+html.scaled #museum .fset .in5 .rc{min-height:0;height:auto}
+html.scaled #museum .fset .in5 .rc .pic{height:2.8rem}
+html.scaled #museum .hero.big{height:9.3rem}
+html.scaled #museum .hero.big h1{font-size:1.95rem}
+html.scaled #museum .fset{grid-template-columns:3.6rem minmax(0,11.5rem) minmax(0,1fr) 6.4rem;padding:.3rem .55rem;max-height:6.6rem;overflow:hidden}
+html.scaled #museum .fset .em{margin:0!important;width:3.6rem!important}
+html.scaled #museum .fset .em img{width:3.6rem}
+html.scaled #museum .fset div>p:not(.eye):not([style]){-webkit-line-clamp:2}
+html.scaled #museum .fset .bar{height:.35rem}
+html.scaled #museum .fset .in5 .rc .pic{height:2.3rem}
+html.scaled #museum .fset .in5 .rc{padding:.15rem .1rem .2rem;gap:0}
+html.scaled #museum .fset .rwd{gap:0!important}
+html.scaled #museum .fset .rwd .badge{font-size:.55rem;padding:.05rem .4rem;justify-self:center}
+html.scaled #museum .fset .rwd .pic img{max-height:2.1rem}
+html.scaled #museum .fset .rwd>span:nth-of-type(3),html.scaled #museum .fset .rwd>span:last-child{display:none}
+html.scaled #museum .fset .rwd b{font-size:.75rem;line-height:1.05}
+html.scaled #museum .tools{min-height:0}
+html.scaled #museum .tools .in{min-height:1.9rem}
+html.scaled #museum .hero.big .txt{-webkit-line-clamp:2;max-width:22rem}
+html.scaled #museum .fset div>p:not(.eye):not([style]){display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+html.scaled #museum #mg .rc{position:relative;display:block;padding:0;overflow:hidden}
+html.scaled #museum #mg .rc .pic{position:absolute;inset:.3rem;width:auto;height:auto}
+html.scaled #museum #mg .rc .pic img,html.scaled #museum #mg .rc .pic canvas{width:100%;height:100%;max-height:none;object-fit:cover;border-radius:.3rem}
+html.scaled #museum .fset>div:nth-child(2)>p:nth-of-type(2){display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;margin:.1rem 0!important}
+html.scaled #museum .fset>div:nth-child(2)>p:nth-of-type(3){margin:.15rem 0 .1rem!important}
+html.scaled #museum #mg>.rels{align-items:center}
+html.scaled #museum #mg .rc{aspect-ratio:.9;height:auto;max-height:100%}
+html.scaled #museum #mg .rc .pic{position:absolute!important;inset:.3rem!important;aspect-ratio:auto!important;margin:0!important}
+
+/* ---------- Mythics (mockup 2) ---------- */
+.hst{display:none}
+html.scaled #hall .trin,html.scaled #hall .tools{display:none}
+html.scaled #hall .split{grid-template-columns:minmax(0,1fr) 21.5rem;gap:.65rem}
+html.scaled #hall .split>.stack{grid-template-rows:auto auto minmax(0,1fr);gap:.45rem}
+html.scaled #hall .hero.big>div{display:block}
+html.scaled #hall .hero.big h1 small{display:none}
+html.scaled #hall .hero.big{height:10rem}
+html.scaled #hall .hst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+html.scaled #hall .hst button{display:flex;align-items:center;gap:.5rem;min-height:2.5rem;padding:.2rem .6rem;text-align:left;border:1px solid #9b7a35;border-radius:.4rem;background:linear-gradient(#0c2a2c,#06191b);color:#f1e4c4}
+html.scaled #hall .hst button:first-child{background:linear-gradient(#3a2a0c,#1d1505);border-color:#e0b25a}
+html.scaled #hall .hst svg{width:1.3rem;height:1.3rem;color:#f1c56b;flex:none}
+html.scaled #hall .hst span{display:grid;line-height:1.1}
+html.scaled #hall .hst b{font:700 .8rem Cinzel,serif;color:#f6e7c4}
+html.scaled #hall .hst small{font-size:.68rem;color:#d9c9a2}
+html.scaled #hall #hDay{color:#f1c56b;font-weight:700}
+html.scaled #hall #hg{min-height:0;padding-bottom:1rem}
+html.scaled #hall #hg>.rels>.card{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto;padding:.3rem .3rem .4rem}
+html.scaled #hall #hg .pic.hc{min-height:0;height:100%}
+html.scaled #hall #hg .pic.hc img{height:100%;max-height:none;width:100%;object-fit:cover;border-radius:.3rem}
+html.scaled #hall #hg .card h3{font-size:.85rem;margin:.15rem 0 0;line-height:1.1}
+html.scaled #hall #hg .card .q,html.scaled #hall #hg .card .se{font-size:.68rem}
+html.scaled #hall .hero.big .tit{width:44%;justify-items:start;text-align:left;display:block}
+html.scaled #hall .hero.big h1{font-size:2.3rem;text-align:left}
+html.scaled #hall .hero.big .caps{font-size:.66rem}
+html.scaled #hall .hero.big .txt{-webkit-line-clamp:2}
+html.scaled #hall #hg.row1>.rels{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:minmax(0,1fr);height:100%;gap:.5rem;align-items:stretch}
+html.scaled #hall #hg .rc{display:grid;grid-template-rows:minmax(0,1fr) auto;padding:.3rem;min-height:0;height:100%}
+html.scaled #hall #hg .rc .pic.hc,html.scaled #hall #hg .rc .pic{aspect-ratio:auto!important;height:100%;width:100%;min-height:0}
+html.scaled #hall #hg .rc .badge{font-size:.6rem;left:.5rem;top:.45rem}
+html.scaled #hall #hg .rc h3{font-size:.78rem;margin:.2rem 0 0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.scaled #hall #hg .rc>:not(.pic):not(h3):not(.badge):not(.fav){display:none}
+html.scaled .page .row1.dots{padding-bottom:1rem}
+html.scaled .page .row1.dots>.pager>:not(:first-child):not(:last-child){top:calc(100% - .8rem)}
+html.scaled #hall #hg{padding-bottom:1rem}
+
+/* ---------- Inscriptions (mockup 3) ---------- */
+html.scaled #stone>.w{grid-template-rows:auto minmax(0,1fr);gap:.35rem}
+html.scaled #stone .hero.big{height:8.4rem}
+html.scaled #stone .hero.big>.bgp{width:62%!important}
+html.scaled #stone .hero.big .tit{width:46%}
+html.scaled #stone .hero.big h1{font-size:1.75rem;white-space:nowrap}
+html.scaled #stone .hero.big .txt{-webkit-line-clamp:2;margin:.15rem 0 .3rem}
+html.scaled #stone .split{grid-template-columns:minmax(0,1fr) 17.5rem;gap:.55rem}
+html.scaled #stone .split>.stack{grid-template-rows:auto auto minmax(0,1fr);gap:.35rem;overflow:hidden;min-height:0}
+html.scaled #stone .insw{display:block;position:relative;gap:0}
+html.scaled #stone .insm{display:flex;flex-wrap:nowrap;width:22rem;margin:0 auto .3rem;min-height:1.7rem;padding:0 2rem;gap:.7rem;border:1px solid #9b7a35;border-radius:.4rem;background:linear-gradient(#0c2a2c,#06191b)}
+html.scaled #stone .insm b{font-size:.85rem}
+html.scaled #stone .insm small{font-size:.62rem}
+html.scaled #stone .insm span button{width:.45rem;height:.45rem}
+html.scaled #stone .insw>.har{top:.1rem;translate:0 0;width:1.5rem;height:1.5rem;z-index:4}
+html.scaled #stone .insw>.har .ic{width:1rem;height:1rem}
+html.scaled #stone .insw>.har.left{left:calc(50% - 11rem + .2rem)}
+html.scaled #stone .insw>.har.right{right:calc(50% - 11rem + .2rem)}
+html.scaled #stone .insc{grid-template-columns:5.6rem minmax(0,1fr) 6.8rem minmax(0,14rem)!important;grid-template-rows:auto auto;gap:.3rem .6rem;padding:.45rem .6rem .5rem;align-items:start!important}
+html.scaled #stone .insc>.rl{grid-column:1;grid-row:1;width:5.6rem}
+html.scaled #stone .insc>div:nth-child(2){grid-column:2;grid-row:1;min-width:0}
+html.scaled #stone .insc>.stn{display:block!important;grid-column:3!important;grid-row:1/3!important;align-self:center}
+html.scaled #stone .insc>.fg{grid-column:4!important;grid-row:1!important}
+html.scaled #stone .insc>.trl{grid-column:1/3!important;grid-row:2!important;padding:.25rem .55rem;margin:0}
+html.scaled #stone .insc>#iAct{grid-column:4!important;grid-row:2!important;gap:.4rem!important;justify-content:stretch!important;align-self:end}
+html.scaled #stone .insc>#iAct button{flex:1;min-height:1.8rem;padding:.1rem .4rem;font-size:.72rem}
+html.scaled #stone .insc .eye{font-size:.5rem;margin:0}
+html.scaled #stone .insc h2{font-size:1.05rem;margin:.05rem 0}
+html.scaled #stone .insc .meta{margin:.15rem 0;gap:.2rem .6rem;font-size:.66rem}
+html.scaled #stone .insc .meta .badge{font-size:.58rem;padding:.05rem .4rem}
+html.scaled #stone .insc>div:nth-child(2)>p:last-child{font-size:.64rem;line-height:1.25;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html.scaled #stone .insc .trl h4{font-size:.55rem;margin:0}
+html.scaled #stone .insc .trl p{font-size:.72rem;margin:.05rem 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.scaled #stone .insc .fg>p:first-child{font-size:.7rem!important;gap:.4rem!important}
+html.scaled #stone .insc .fg>div:nth-child(2){margin-top:.15rem!important;gap:.4rem!important}
+html.scaled #stone .insc .fg .note{font-size:.65rem}
+html.scaled #stone .insc .frs{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:.25rem;margin-top:.25rem}
+html.scaled #stone .insc .frs .tile{aspect-ratio:1;min-height:0;height:auto;padding:0}
+html.scaled #stone .insc .frs .ic{width:.75rem;height:.75rem}
+html.scaled #stone .split>.stack>.tools{display:flex;min-height:0}
+html.scaled #stone #ig{min-height:0}
+html.scaled #stone #ig.row1>.rels{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr);height:100%}
+html.scaled #stone #ig .rc{position:relative;display:block;padding:0;overflow:hidden;min-height:0;height:100%}
+html.scaled #stone #ig .rc>:not(.pic):not(.badge){display:none}
+html.scaled #stone #ig .rc .pic{position:absolute;inset:.25rem;width:auto;height:auto;aspect-ratio:auto}
+html.scaled #stone #ig .rc .pic :is(img,canvas){width:100%;height:100%;object-fit:cover;max-height:none}
+html.scaled #stone #ig .rc .badge{position:absolute;z-index:2;left:50%;translate:-50% 0;top:.2rem;font-size:.5rem;padding:0 .35rem}
+html.scaled #stone aside{gap:.45rem}
+html.scaled #stone aside>section:nth-child(3){display:none}
+html.scaled #stone aside .pan{padding:.45rem .6rem}
+html.scaled #stone aside .pan h2{font-size:.85rem;margin:0}
+html.scaled #stone aside .pan>img{margin:.3rem 0 .2rem!important;max-height:3.6rem;object-fit:cover}
+html.scaled #stone aside .pan>p{font-size:.62rem;line-height:1.3;margin:0}
+html.scaled #stone aside .rw3{gap:.35rem;margin-top:.3rem}
+html.scaled #stone aside .rw3 .tile{min-height:0;padding:.2rem;font-size:.6rem;line-height:1.1}
+html.scaled #stone aside .rw3 .tile img{max-height:1.8rem}
+html.scaled #stone .insc{grid-template-columns:5.4rem minmax(0,1fr) 8.6rem minmax(0,15rem)!important}
+html.scaled #stone .insc>.stn img{width:100%;max-height:8.4rem;object-fit:contain}
+html.scaled #stone .insc>#iAct{display:flex;flex-wrap:nowrap}
+html.scaled #stone .insc>#iAct button{min-width:0;white-space:nowrap;gap:.3rem;font-size:.66rem}
+html.scaled #stone .insc>#iAct button .ic{width:.8rem;height:.8rem}
+html.scaled #stone .tools .sech{display:flex;font-size:.85rem;white-space:nowrap;gap:.35rem;margin:0}
+html.scaled #stone .tools .sech .ic{width:1rem;height:1rem}
+html.scaled #stone aside .pan{padding:.45rem .7rem}
+html.scaled #stone aside .rw3 .tile{font-size:.52rem;overflow:hidden}
+html.scaled #stone .insm span{display:flex;gap:.25rem}
+html.scaled #stone .insc{grid-template-columns:5.4rem minmax(0,1.15fr) minmax(0,.75fr) minmax(0,1.1fr)!important}
+html.scaled #stone .insc>.trl{align-self:end}
+html.scaled #stone aside .fr.pan{padding:.45rem .8rem .55rem}
+html.scaled #stone aside .fr.pan>img{width:calc(100% + .2rem)!important}
+html.scaled #stone .insc .frs .tile{aspect-ratio:auto!important;height:2.25rem!important}
+html.scaled #stone .insc .frs .tile :is(img,canvas){height:100%;width:auto;max-width:100%;object-fit:contain}
+html.scaled #stone .insc>.stn img{max-height:7rem}
+html.scaled #hall #hg .rc{grid-template-rows:minmax(0,1fr) auto auto}
+html.scaled #hall #hg .rc>.se{display:flex!important;justify-content:center;gap:.2rem;font-size:.6rem!important;color:#e7b65a;white-space:nowrap;overflow:hidden}
+html.scaled #hall #hg .rc>.se svg{width:.65rem;height:.65rem;flex:none}
+html.scaled #hall #hg .rc>.hz{display:block!important;position:absolute;right:.45rem;top:.4rem;z-index:2;width:1.3rem;height:1.3rem}
+html.scaled .page .row1.dots>.pager>.pgx{display:none!important}
+
+/* ---------- Market (mockup 4) ---------- */
+html.scaled #market .mk2{grid-template-columns:12.5rem minmax(0,1fr);gap:.55rem}
+html.scaled #market .mk2>.stack{grid-template-rows:auto minmax(0,1fr);gap:.35rem}
+html.scaled #market .mk2>.stack>.note,html.scaled #market .mk2>.stack>.q2{display:none}
+html.scaled #market #kn{display:none}
+html.scaled #market #kg{overflow:hidden;grid-template-rows:auto auto minmax(0,1fr);gap:.3rem;align-content:stretch}
+html.scaled #market #kg>.stall{display:block;margin:0;padding:.45rem .7rem .5rem;position:relative;overflow:hidden;min-height:0}
+html.scaled #market #kg>.stall::after{content:'';position:absolute;inset:0 0 0 auto;width:46%;background:url(img-54f46fac/ruins.webp) 60% 40%/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);opacity:.8;pointer-events:none}
+html.scaled #market #kg>.stall>.stg{display:none}
+html.scaled #market .sth{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;margin:0;max-width:62%}
+html.scaled #market .sth h2{font-size:1.05rem}
+html.scaled #market .sth h2 .ic{width:1.1rem;height:1.1rem}
+html.scaled #market .sth .q2{font-size:.62rem;line-height:1.3;margin:.1rem 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.scaled #market .stt{gap:.6rem}
+html.scaled #market .stt small{font-size:.55rem}
+html.scaled #market .stt b{font-size:.95rem}
+html.scaled #market .stt button{min-height:1.8rem;padding:.1rem .7rem;font-size:.7rem}
+html.scaled #market .msrc{display:flex;gap:.4rem}
+html.scaled #market .msrc button{display:flex;align-items:center;gap:.35rem;min-height:1.6rem;padding:.1rem .75rem;font:600 .72rem var(--head);border:1px solid #9b7a35;border-radius:.35rem;background:linear-gradient(#0c2a2c,#06191b);color:#e8d9b4}
+html.scaled #market .msrc button[aria-pressed=true]{background:linear-gradient(#e8b85c,#b98a33);color:#2a1804;border-color:#f3cf7c}
+html.scaled #market .msrc .ic{width:.85rem;height:.85rem}
+html.scaled #market .msrc em{font-style:normal;opacity:.75}
+html.scaled #market .mrow{min-height:0;padding:0 1.8rem}
+html.scaled #market .mrow>.lots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr);height:100%;gap:.45rem}
+html.scaled #market .mrow>.lots>.none{grid-column:1/-1;align-self:center;text-align:center}
+html.scaled #market .mrow>.stg{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 4*.45rem)/5);grid-template-rows:minmax(0,1fr);height:100%;gap:.45rem;padding:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+html.scaled #market .mrow>.stg::-webkit-scrollbar{display:none}
+html.scaled #market .mrow .stc{scroll-snap-align:start;padding:.35rem .35rem .4rem;gap:.12rem;font-size:.7rem;min-height:0;height:100%;grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto;align-content:stretch}
+html.scaled #market .mrow .stc .lp{height:auto;min-height:0}
+html.scaled #market .mrow .stc .lp .pic{height:100%;width:auto;aspect-ratio:1}
+html.scaled #market .mrow .stc h3{font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.scaled #market .mrow .stc .co{font-size:.58rem;white-space:nowrap;overflow:hidden}
+html.scaled #market .mrow .stc .pr{font-size:.66rem;margin:0}
+html.scaled #market .mrow .stc .pr b{font-size:.78rem}
+html.scaled #market .mrow .stc .s{min-height:1.55rem;font-size:.66rem;padding:0 .3rem}
+html.scaled #market .mrow .stc .need{top:1.4rem;right:.3rem;font-size:.5rem;padding:.05rem .25rem}
+html.scaled #market .mrow .stc .badge{font-size:.52rem}
+html.scaled #market .mrow .stc .ctag{font-size:.56rem}
+html.scaled #market .side .wbox .tst,html.scaled #market .side .wbox i{display:none}
+html.scaled #market .side .wbox{padding:.2rem .1rem .4rem}
+html.scaled #market .side h4{white-space:nowrap;font-size:.75rem;gap:.35rem}
+html.scaled #market .side h4 button{font-size:.62rem}
+html.scaled #market #kg>.stall::after{width:40%}
+html.scaled #market .sth{max-width:58%}
+html.scaled #market .sth h2{padding-left:.4rem}
+html.scaled #market .mtabs button{min-width:8.5rem;justify-content:center}
+
+/* ---------- Workshop and Forge (mockups 5 and 6): the painted room fits the screen height, its blurred edges fill the sides ---------- */
+html.scaled #work,html.scaled #forge{position:relative;isolation:isolate;overflow:hidden}
+html.scaled #work::before,html.scaled #forge::before{content:'';position:absolute;inset:-2rem;z-index:-1;background:#04191d url(img-54f46fac/work/room.webp) center/cover;filter:blur(14px) brightness(.55)}
+html.scaled #forge::before{background-image:url(img-54f46fac/forge/room.webp)}
+html.scaled #work>.w,html.scaled #forge>.w{display:grid!important;place-items:center;height:calc(100dvh - var(--hh));padding:0}
+html.scaled #work .wkx,html.scaled #forge .fgx{width:min(100%,calc((100dvh - var(--hh)) * 1672 / 941));zoom:1;box-shadow:0 0 1.2rem .6rem rgba(2,14,16,.55)}
+html.scaled #work .wkx{aspect-ratio:1672/692;background-size:100% auto;background-position:0 0;width:min(100%,calc((100dvh - var(--hh)) * 1672 / 692))}
+html.scaled #forge .fgx{aspect-ratio:1672/842;background-size:100% auto;background-position:0 0;width:min(100%,calc((100dvh - var(--hh)) * 1672 / 842))}
+html.scaled #forge .fgx .fx-foot{display:none}
+html.scaled #work .wkx .wx-socks{display:none}
+html.scaled #work .wkx .wx-bench,html.scaled #forge .fgx .fx-det,html.scaled #work .wkx .wx-list{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+html.scaled #work .wkx .wx-bench{height:calc(var(--u)*428)}
+html.scaled #forge .fgx .fx-det{height:calc(var(--u)*548)}
+html.scaled #work .wkx>.wx-go{position:absolute;z-index:3;left:calc(var(--u)*650);top:calc(var(--u)*612);width:calc(var(--u)*372);height:calc(var(--u)*58);margin:0}
+html.scaled #forge .fgx>.fx-go{position:absolute;z-index:3;left:calc(var(--u)*650);top:calc(var(--u)*748);width:calc(var(--u)*380);height:calc(var(--u)*60);margin:0}
+
+/* ---------- Profile (mockup 8): one screen, a tab bar at the bottom ---------- */
+.mtal,.mpm,.mnav{display:none}
+html.scaled #me>.w{display:grid;grid-template-columns:13rem minmax(0,1fr) 5.4rem 19rem;grid-template-rows:auto minmax(0,1fr) auto auto;gap:.4rem .5rem;height:100%;overflow:hidden;padding-bottom:.3rem}
+html.scaled #me>.w>*{display:none;min-height:0;margin:0}
+html.scaled #me .mnav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;grid-row:4;grid-column:1/-1}
+html.scaled #me .mnav button{display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:1.9rem;padding:0 .3rem;font:600 .72rem var(--head);border:1px solid #9b7a35;border-radius:.35rem;background:linear-gradient(#0c2a2c,#06191b);color:#e8d9b4;white-space:nowrap}
+html.scaled #me .mnav button[aria-pressed=true]{background:linear-gradient(#f0c46a,#b98a33);color:#2a1804;border-color:#f3cf7c}
+html.scaled #me .mnav .ic{width:.9rem;height:.9rem}
+/* overview */
+html.scaled #me[data-pv=ov] .mtop{display:grid;grid-row:1;grid-column:1/-1;grid-template-columns:3.6rem minmax(0,1fr) minmax(0,1.25fr);gap:.7rem;align-items:center;padding:.35rem .7rem}
+html.scaled #me .mtop .mbg{display:none}
+html.scaled #me .mtop .mrk{width:3.6rem;grid-column:1;grid-row:1}
+html.scaled #me .mtop .mrk img{width:3.6rem;height:auto}
+html.scaled #me .mtop .mrk b{font-size:.75rem;min-width:1.6rem;padding:.1rem .35rem;bottom:-.2rem}
+html.scaled #me .mtop .mwho{grid-column:2;grid-row:1;gap:.1rem}
+html.scaled #me .mtop .mwho .eye{font-size:.55rem;margin:0}
+html.scaled #me .mtop .mnick{font-size:1rem;padding:0 .3rem;min-height:0}
+html.scaled #me .mtop .mr{font-size:.72rem;margin:0}
+html.scaled #me .mtop .q2{font-size:.6rem;margin:0}
+html.scaled #me .mtop .mbigs{grid-column:3;grid-row:1;margin:0;gap:.35rem}
+html.scaled #me .mtop .mbigs>div{padding:.2rem}
+html.scaled #me .mtop .mbigs dd{font-size:1rem}
+html.scaled #me .mtop .mbigs dt{font-size:.58rem}
+html.scaled #me .mtop .mbigs .ic{width:.9rem;height:.9rem}
+html.scaled #me:is([data-pv=ov],[data-pv=gear]) :is(.mgr,.meq,.doll){display:contents}
+html.scaled #me .meq>.q2,html.scaled #me .meq>.talrow,html.scaled #me .meq>#mSlot{display:none}
+html.scaled #me .meq>h2{grid-row:2;grid-column:1;align-self:start;z-index:1;margin:.45rem .7rem 0;font-size:.85rem}
+html.scaled #me .doll>div:first-child{grid-row:2;grid-column:1;display:grid;align-content:start;gap:.3rem;padding:2.1rem .5rem .5rem;border:1px solid #8a6a2c;border-radius:.5rem;background:linear-gradient(#0b2427e6,#041416e6);box-shadow:inset 0 0 0 1px #00000080;overflow-y:auto;scrollbar-width:none}
+html.scaled #me .doll>.fig{grid-row:2;grid-column:2;min-height:0;height:100%;width:100%;margin:0}
+html.scaled #me .doll>.fig>img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:50% 100%}
+html.scaled #me .doll>div:last-child{grid-row:2;grid-column:3;display:grid;align-content:start;gap:.3rem;overflow-y:auto;scrollbar-width:none}
+html.scaled #me .doll>div:first-child .eqs{min-height:2.6rem;padding:.2rem .4rem;gap:.45rem}
+html.scaled #me .doll>div:first-child .eqs .tile{width:2.1rem;height:2.1rem}
+html.scaled #me .doll .eqs small{font-size:.58rem}
+html.scaled #me .doll .eqs b{font-size:.72rem}
+html.scaled #me .doll>div:last-child .eqs{display:grid;justify-items:center;text-align:center;padding:.25rem .2rem;gap:.1rem;min-height:0}
+html.scaled #me .doll>div:last-child .eqs .tile{width:2.4rem;height:2.4rem}
+html.scaled #me .doll>div:last-child .eqs b{display:none}
+html.scaled #me[data-pv=ov] .meff{display:block;grid-row:2;grid-column:4;overflow-y:auto;scrollbar-width:none;padding:.45rem .7rem}
+html.scaled #me .meff h2{font-size:.85rem;margin:0 0 .2rem!important}
+html.scaled #me .meff .eff li{font-size:.66rem;padding:.12rem 0;min-height:0}
+html.scaled #me[data-pv=ov] .meq>.talrow:not(.lk){display:grid;grid-row:3;grid-column:1/3;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:.4rem;align-items:center;padding:.35rem .6rem;border:1px solid #8a6a2c;border-radius:.5rem;background:linear-gradient(#0b2427e6,#041416e6);margin:0}
+html.scaled #me .talrow h3{font-size:.8rem;margin:0}
+html.scaled #me .talrow .eqs{min-height:2.4rem;padding:.15rem .35rem;gap:.35rem}
+html.scaled #me .talrow .eqs .tile{width:1.9rem;height:1.9rem}
+html.scaled #me .talrow .eqs b{font-size:.66rem}
+html.scaled #me .talrow .eqs small{font-size:.55rem}
+html.scaled #me[data-pv=ov] .mpm{display:block;grid-row:3;grid-column:3/5;padding:.3rem .6rem}
+html.scaled #me .mpm h2{font-size:.8rem;margin:0}
+html.scaled #me .mpm ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0;list-style:none;position:relative}
+html.scaled #me .mpm li{display:grid;justify-items:center;text-align:center;line-height:1.1;position:relative}
+html.scaled #me .mpm li img{width:2rem;height:2rem;object-fit:contain}
+html.scaled #me .mpm li:not(.now):not(.was) img{filter:grayscale(1) brightness(.7)}
+html.scaled #me .mpm b{font:600 .66rem var(--head);color:#f1e4c4}
+html.scaled #me .mpm span{font-size:.56rem;color:#b9c6be}
+html.scaled #me .mpm em{font-style:normal;font-size:.52rem;padding:0 .3rem;border-radius:.2rem;background:#e9b75a;color:#2a1804}
+/* gear */
+html.scaled #me[data-pv=gear] .meq>#mSlot{display:block;grid-row:2/4;grid-column:4;overflow-y:auto;scrollbar-width:none;padding:.4rem .6rem;border:1px solid #8a6a2c;border-radius:.5rem;background:linear-gradient(#0b2427e6,#041416e6)}
+html.scaled #me[data-pv=gear] .meq>.talrow.lk{display:grid;grid-row:3;grid-column:1/4;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:0}
+/* the other tabs fill the screen above the tab bar */
+html.scaled #me:is([data-pv=bag],[data-pv=tal],[data-pv=prog],[data-pv=stats],[data-pv=set])>.w{grid-template-rows:minmax(0,1fr) auto}
+html.scaled #me:is([data-pv=bag],[data-pv=tal],[data-pv=prog],[data-pv=stats],[data-pv=set]) .mnav{grid-row:2}
+html.scaled #me[data-pv=bag] #mBag,html.scaled #me[data-pv=tal] #mTal,html.scaled #me[data-pv=prog] #mProg{display:block;grid-row:1;grid-column:1/-1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:.5rem .8rem}
+html.scaled #me[data-pv=stats] .mgr{display:block;grid-row:1;grid-column:1/-1;overflow-y:auto;scrollbar-width:thin}
+html.scaled #me[data-pv=stats] .mgr>.meq{display:none}
+html.scaled #me[data-pv=stats] .meff{display:block;padding:.5rem .9rem}
+html.scaled #me[data-pv=stats] .meff .eff{columns:2;column-gap:2rem}
+html.scaled #me[data-pv=set]>.w{grid-template-rows:auto auto minmax(0,1fr) auto}
+html.scaled #me[data-pv=set] .mset{display:block;grid-row:1;grid-column:1/-1}
+html.scaled #me[data-pv=set] .sacc{display:block;grid-row:2;grid-column:1/-1}
+html.scaled #me[data-pv=set] .mnav{grid-row:4}
+html.scaled #me .mtal .tsk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.4rem 0;padding:0;list-style:none}
+html.scaled #me .mtal .tsk li{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:.5rem;align-items:center;padding:.35rem .5rem;border:1px solid #8a6a2c;border-radius:.4rem;background:#06191bcc}
+html.scaled #me .mtal .tsk .tile{width:2.6rem;height:2.6rem}
+html.scaled #me .mtal .tsk b{font-size:.78rem}
+html.scaled #me .mtal .tsk p{font-size:.62rem;margin:0}
+html.scaled #me .mtal .tsk button{min-height:1.7rem;padding:0 .5rem;font-size:.66rem}
+html.scaled #me .mtal h3{font-size:.85rem;margin:.4rem 0 .3rem}
+html.scaled #me .mtal .bgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+html.scaled #me .doll>.fig{position:relative!important;left:auto;bottom:auto;translate:none;width:auto!important;height:100%!important;max-width:100%;aspect-ratio:1360/1049;justify-self:center;align-self:end;margin:0!important}
+html.scaled #me .doll>.fig>img{width:100%;height:100%;max-width:none;object-fit:fill}
+html.scaled #me .doll>div:not(.fig){margin-top:0!important;align-self:stretch}
+html.scaled #me>.w{grid-template-columns:13rem minmax(0,1fr) 6.2rem 19rem}
+html.scaled #me .doll>div:last-child .eqs>span:last-child{display:block;text-align:center}
+html.scaled #me .doll>div:last-child .eqs small{display:block;font-size:.56rem;white-space:normal;line-height:1.1}
+html.scaled #me .doll>div:last-child{padding-top:1.4rem}
+html.scaled #me .meq>h2{position:relative;z-index:2}
+html.scaled #me .doll>div:last-child .eqs{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center}
+html.scaled #me .doll>div:last-child .eqs small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:5.4rem}
+html.scaled #me[data-pv=ov] .meq>.talrow:not(.lk){display:flex!important;gap:.5rem}
+html.scaled #me[data-pv=ov] .meq>.talrow:not(.lk)>h3{flex:none;margin-right:.3rem}
+html.scaled #me[data-pv=ov] .meq>.talrow:not(.lk)>.eqs{flex:1;min-width:0}
+html.scaled #me:not([data-pv=ov]):not([data-pv=stats]) .meff{display:none}
+html.scaled #me[data-pv=gear]>.w{grid-template-rows:0 minmax(0,1fr) auto auto}
+html.scaled #me[data-pv=gear] .meq>.talrow.lk .eqs{min-height:2.4rem;padding:.15rem .4rem}
+html.scaled #me[data-pv=gear]>.w{grid-template-columns:13rem minmax(0,1fr) 6.2rem 24rem}
+html.scaled #me #mSlot h3{font-size:.9rem;margin:0 0 .3rem}
+html.scaled #me #mSlot .opts{display:grid;gap:.35rem;margin:0;padding:0}
+html.scaled #me #mSlot .opts>li{display:grid!important;grid-template-columns:3rem minmax(0,1fr)!important;grid-template-rows:auto auto;gap:.15rem .5rem;padding:.35rem .45rem;align-items:start}
+html.scaled #me #mSlot .opts>li>.tile{grid-row:1/3;width:3rem;height:3rem}
+html.scaled #me #mSlot .opts>li>span:nth-child(2){font-size:.62rem;line-height:1.25}
+html.scaled #me #mSlot .opts>li>span:nth-child(2) b{display:block;font-size:.8rem}
+html.scaled #me #mSlot .opts>li>.dact{grid-column:2;display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;justify-content:flex-start}
+html.scaled #me #mSlot .opts>li>.dact button{min-height:1.6rem;padding:0 .5rem;font-size:.64rem}
+html.scaled #me #mSlot .opts>li>.dact .is{font-size:.66rem}
