@@ -16,7 +16,9 @@
   const ui2 = (() => { const q = location.search.match(/[?&]ui=([12])\b/); try { if (q) localStorage.setItem('bh.ui', q[1]); const v = q ? q[1] : localStorage.getItem('bh.ui'); if (v) return v === '2'; } catch (e) { if (q) return q[1] === '2'; } const c = window.BALDUR_SITE; return !!(c && c.ui === 2); })();
   window.APP = app; window.UI2 = ui2; if (app) H.classList.add('app'); if (ui2) H.classList.add('ui2'); H.classList.toggle('touch', touch);
   // switching layouts from the game's settings: remembered on this device, then the page starts again in the other layout
-  window.setLayout = v => { try { localStorage.setItem('bh.ui', v ? '2' : '1'); } catch (e) { } location.replace(location.pathname + location.search.replace(/([?&])ui=[12]\b&?/, '$1').replace(/[?&]$/, '') + location.hash); };
+  // A replace to the same address that differs only by its #part does not reload the page (the game's address keeps #play), so without
+  // ?ui= in the address the page is reloaded instead (Phase C fix: Settings > Layout seemed to do nothing until the app was restarted).
+  window.setLayout = v => { try { localStorage.setItem('bh.ui', v ? '2' : '1'); } catch (e) { } const q = location.search.replace(/([?&])ui=[12]\b&?/, '$1').replace(/[?&]$/, ''); if (q !== location.search) location.replace(location.pathname + q + location.hash); else location.reload(); };
   const TALL = 480, WIDE = 1101;           // old layout: the virtual screen is at least this tall and this wide, so the desktop layout always applies
   const mode = (w, h) => h < 420 || w < 760 ? 'compact' : w >= 1100 && h >= 600 ? 'expanded' : 'regular';
   function fit() {
