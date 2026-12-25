@@ -1,0 +1,293 @@
+/* Baldur Hunt Classic Enhanced (ui 3, Phase D): the classic layout at the real size of the screen.
+   fit.js answers the classic layout's own size tests for its virtual screen (at least 1101 × 480) and sets --ce = real width / virtual
+   width; the root size below keeps the classic proportions in rem, while text, touch targets and proportions are adapted per component
+   further down. Nothing here applies to the classic (ui 1) or the new (ui 2) layout. */
+html.ce.scaled{font-size:calc(12px * var(--ce) * var(--ce-up, 1))}
+/* the header: the new header built from the classic bar's own parts (crest, medal, painted icons), so it can fold at narrow widths;
+   the painted one-picture bar of the classic layout would need 7 px labels on a phone */
+html.ce{--hh:calc(var(--hdr) + var(--sa-t))}
+html.ce #nav:not(.hb-nav){display:none}
+
+/* ---------- Type and touch scale (real px) ----------
+   12 px is the floor (fit.js raises anything smaller); 13–14 px for text that is read; 15–16 px for titles in panels; 48 px for every
+   control a thumb uses. The classic proportions stay in rem; only these sizes are set in px. */
+html.ce{--ce-t1:12px;--ce-t2:13px;--ce-t3:14px;--ce-h3:15px;--ce-h2:17px;--ce-hit:48px}
+
+/* ---------- Map ----------
+   Classic composition: tabs on the left, the island in the middle, the zone panel on the right, the island switcher and the progress
+   bar at the foot. The panel is given a width its text fits in (the classic one is 16 % of the screen, 111 px on a 667 px phone). */
+html.ce.scaled #explore .xm{width:auto;gap:6px}
+html.ce.scaled #explore .xm button{min-height:var(--ce-hit);height:var(--ce-hit);padding:0 12px;font-size:var(--ce-t2);gap:8px;white-space:nowrap}
+html.ce.scaled #explore .xm button svg{width:20px;height:20px}
+@media (max-width:760px){html.ce.scaled #explore .xm button{width:var(--ce-hit);padding:0;justify-content:center}html.ce.scaled #explore .xm button>span{display:none}}
+html.ce.scaled #site{width:clamp(220px,31vw,300px)!important;max-height:calc(100dvh - var(--hh) - 16px)!important;padding:10px 12px!important;overflow-y:auto;overscroll-behavior:contain}
+html.ce.scaled #site .im{height:clamp(44px,12vh,72px)!important}
+html.ce.scaled #site h2{font-size:var(--ce-h2)!important;line-height:1.15}
+html.ce.scaled #site .kind{font-size:var(--ce-t1)}
+html.ce.scaled #site .scr>p:not(.kind){font-size:var(--ce-t2);line-height:1.35;-webkit-line-clamp:2}
+html.ce.scaled #site h3{font-size:var(--ce-t2);margin:6px 0 2px}
+html.ce.scaled #site .tiersl{font-size:var(--ce-t1);gap:4px 10px}
+html.ce.scaled #site .rews{gap:6px}
+html.ce.scaled #site .rews .tile{width:34px;height:34px}
+html.ce.scaled #site .rews .tile .pic{width:26px;height:26px}
+html.ce.scaled #site #sI{min-width:32px;min-height:32px}
+html.ce.scaled #site .acts{gap:6px;padding:6px 0 0;position:sticky;bottom:0}
+html.ce.scaled #site .acts :is(.b,.g){min-height:var(--ce-hit);padding:4px 8px;font-size:var(--ce-t2);line-height:1.1;gap:6px}
+html.ce.scaled #site .acts :is(.b,.g) :is(small,em){font-size:var(--ce-t1)}
+html.ce.scaled #hop{gap:8px;padding:4px 6px;transform:none}
+html.ce.scaled #hop .hm{min-width:0;padding:0 4px}
+html.ce.scaled #hop b{font-size:var(--ce-t3)}
+html.ce.scaled #hop small{font-size:var(--ce-t1)}
+html.ce.scaled #hop .har{width:var(--ce-hit);height:var(--ce-hit);min-width:var(--ce-hit)}
+html.ce.scaled #bar{padding:4px 12px!important}
+html.ce.scaled #bar .pg>div:last-child,html.ce.scaled #bar .st small{font-size:var(--ce-t1)}
+html.ce.scaled #bar .st b{font-size:var(--ce-t3)}
+/* the island switcher stays centred in the space the panels leave, above the progress bar */
+html.ce.scaled.picked #hop{left:calc((100vw - clamp(220px,31vw,300px)) / 2)}
+html.ce.scaled #hop{bottom:44px!important}
+html.ce.scaled #site{height:auto!important;bottom:auto!important}
+
+/* ---------- Scan ----------
+   The dashboard keeps its painted frame at its own proportions (never stretched); its parts sit in one row inside it, so every
+   button can be 48 px tall: dial · readings · Scan · Deep scan · Excavate. The buttons are drawn in the frame's own gold and teal. */
+html.ce.scaled #field #dash{width:min(97vw,720px,calc(40dvh * 1905 / 452));aspect-ratio:1905/452;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;column-gap:clamp(6px,1.4cqw,12px);padding:0 4.6%;box-sizing:border-box;bottom:max(2px,var(--sa-b))}
+html.ce.scaled #field #dash>*{position:relative!important;left:auto!important;top:auto!important;margin:0!important}
+html.ce.scaled #field #dial{grid-column:1;width:auto;height:min(64px,11cqw);aspect-ratio:270/150}
+html.ce.scaled #field #dash .rd{grid-column:2;width:auto!important;min-width:0}
+html.ce.scaled #field #dash dl{gap:2px 8px}
+html.ce.scaled #field #dash dt{gap:4px;font-size:var(--ce-t1)!important}
+html.ce.scaled #field #dash dt .ic{width:14px;height:14px}
+html.ce.scaled #field #dash dd{font-size:var(--ce-t2)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ce.scaled #field #dash #bars{margin-top:4px}
+html.ce.scaled #field :is(#bScan,#bDeep,#bDig){width:auto!important;height:var(--ce-hit)!important;min-height:var(--ce-hit);padding:0 clamp(8px,1.6cqw,14px)!important;gap:6px;border-radius:8px;
+  background-image:none!important;font:700 var(--ce-t2)/1.1 var(--head)!important;letter-spacing:.02em;white-space:nowrap;
+  box-shadow:inset 0 0 0 1.5px #c99a45,inset 0 1px 0 rgba(255,236,180,.35),0 2px 6px rgba(0,0,0,.45)}
+html.ce.scaled #field #bScan{grid-column:3;background:linear-gradient(#f3cf7c,#c08a34)!important;color:#2a1804!important}
+html.ce.scaled #field #bDeep{grid-column:4;background:linear-gradient(#0f4d55,#06303a)!important;color:#f8e3b0!important}
+html.ce.scaled #field #bDig{grid-column:5;background:linear-gradient(#11615e,#07393c)!important;color:#f8e3b0!important}
+html.ce.scaled #field #bDig.hot{box-shadow:inset 0 0 0 1.5px #7fe3d6,0 0 12px rgba(60,235,215,.5)}
+html.ce.scaled #field :is(#bScan,#bDeep,#bDig)>span{display:grid;text-align:left;line-height:1.1}
+html.ce.scaled #field :is(#bScan,#bDeep,#bDig) :is(small,em){font:600 var(--ce-t1)/1.1 var(--text)!important;opacity:.9}
+html.ce.scaled #field :is(#bScan,#bDeep,#bDig) .ic{width:18px;height:18px}
+@media (max-width:620px){html.ce.scaled #field :is(#bScan,#bDeep,#bDig) .ic{display:none}html.ce.scaled #field #dial{height:min(52px,10cqw)}}
+/* the rewards column and the zone's story: names readable, the column wide enough for them */
+html.ce.scaled #field #loot{width:clamp(150px,22vw,220px)!important}
+html.ce.scaled #field #loot li{font-size:var(--ce-t1)}
+html.ce.scaled #field #loot li b{font-size:var(--ce-t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ce.scaled #field #fLine{font-size:var(--ce-t2);line-height:1.35;max-width:min(560px,calc(100vw - clamp(150px,22vw,220px) - 160px));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.ce.scaled #field #fName{font-size:var(--ce-h2)}
+html.ce.scaled #field #bLeave{min-height:var(--ce-hit);min-width:var(--ce-hit);font-size:var(--ce-t2)}
+/* the scan choice: two cards side by side, readable, fitting the screen */
+html.ce.scaled #which{width:min(560px,calc(100vw - 24px))!important;max-height:calc(100dvh - 16px);overflow:auto;padding:12px!important}
+html.ce.scaled #which .whh h3{font-size:var(--ce-h3)}
+html.ce.scaled #which .whh p{font-size:var(--ce-t2)}
+html.ce.scaled #which .wh{min-height:var(--ce-hit);padding:10px!important;font-size:var(--ce-t2)}
+html.ce.scaled #which .wh b{font-size:var(--ce-t3)}
+html.ce.scaled #which #wX{min-width:var(--ce-hit);min-height:var(--ce-hit)}
+/* the Energy line (scan screen, map bar): its words and the refill timer side by side, never on top of each other */
+html.ce.scaled .fbar{min-width:0;width:max-content;max-width:100%}
+html.ce.scaled .fbar>span{gap:8px;font-size:var(--ce-t2)}
+html.ce.scaled .fbar b{font-size:var(--ce-t2)}
+html.ce.scaled .fbar small{font-size:var(--ce-t1)}
+html.ce.scaled .fbar .ic{width:14px!important;height:14px!important}
+html.ce.scaled .fbar>i{height:6px}
+
+/* ---------- Excavation ----------
+   The soil, the grid and the tools' reach are unchanged (dig.js works on its own 132 × 90 grid); only the side column is made wide
+   enough for its controls: Shovel and Brush one above the other at 48 px (their plates keep their own shape), condition and progress
+   readable, Lift and Fill at 48 px. On tall screens (tablets) the dig area grows to use the height. */
+html.ce.scaled #pit .box{grid-template-columns:minmax(0,1fr) clamp(168px,26vw,250px)!important;column-gap:clamp(10px,1.8vw,18px)!important}
+html.ce.scaled #pit .ins{padding:8px 10px!important}
+html.ce.scaled #pit .ins h3{font-size:var(--ce-t2)!important;margin:0 0 4px!important}
+html.ce.scaled #pit .ins p{font-size:var(--ce-t1)!important;line-height:1.35!important}
+html.ce.scaled #pit .tools{display:grid!important;grid-template-columns:1fr!important;gap:6px!important}
+html.ce.scaled #pit .tools button{width:100%!important;height:var(--ce-hit)!important;min-height:var(--ce-hit)!important;aspect-ratio:auto!important;background-size:100% 100%!important;font-size:var(--ce-t2)!important;gap:8px}
+html.ce.scaled #pit .tools button img{height:24px!important;width:auto!important}
+html.ce.scaled #pit #cond{font-size:var(--ce-t1)}
+html.ce.scaled #pit #cond .c1,html.ce.scaled #pit #cond .c2{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:var(--ce-t1)!important}
+html.ce.scaled #pit #cond :is(#cNum,#fNum){margin-left:auto;font-size:var(--ce-t2)!important}
+html.ce.scaled #pit .ends button,html.ce.scaled #pit #bLift{min-height:var(--ce-hit)!important;height:var(--ce-hit)!important;aspect-ratio:auto!important;background-size:100% 100%!important;font-size:var(--ce-t2)!important}
+@media (max-height:430px){html.ce.scaled #pit .ins h3{display:none}html.ce.scaled #pit .ins p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  html.ce.scaled #pit .box{row-gap:6px!important}html.ce.scaled #pit #cond{gap:2px!important}}
+@media (max-height:340px){html.ce.scaled #pit .ins{display:none!important}}
+@media (min-height:600px){html.ce.scaled #pit #digw{height:min(calc(100dvh - 150px),calc((100vw - clamp(168px,26vw,250px) - 90px) * 90 / 132))!important;width:auto!important;aspect-ratio:132/90}}
+
+/* ---------- Reward ----------
+   Phones held sideways have no height for the classic column (picture, words, buttons): the relic and its light go on the left and
+   the words and the next steps on the right (reveal2.js), Keep and Sell always on screen at 48 px. */
+html.ce #reveal{padding:var(--sa-t) var(--sa-r) var(--sa-b) var(--sa-l)}
+
+/* ---------- Pages: banner, tabs, filters, detail column (Museum, Inscriptions, Mythics, Market, Shop, Quests) ----------
+   The painted banner stays (the classic phone design); its words get real sizes and it takes at most a fifth of the screen. The
+   detail column is widened to a width its text fits in; tabs and filters are 48 px. */
+html.ce.scaled .page .hero.big{height:clamp(64px,21dvh,128px)!important}
+html.ce.scaled .page .hero.big .tit{width:48%}
+html.ce.scaled .page .hero.big .eye{font-size:var(--ce-t1)!important;letter-spacing:.16em}
+html.ce.scaled .page .hero.big h1{font-size:clamp(20px,3.2vw,30px)!important;line-height:1.05}
+html.ce.scaled .page .hero.big h1 small{font-size:var(--ce-t2)!important}
+html.ce.scaled .page .hero.big .caps{font-size:var(--ce-t1)!important;letter-spacing:.14em}
+html.ce.scaled .page .hero.big .txt{font-size:var(--ce-t2)!important;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-height:400px){html.ce.scaled .page .hero.big :is(.txt,.eye){display:none!important}}
+html.ce.scaled .page .hero .btns button{min-height:var(--ce-hit);padding:0 14px;font-size:var(--ce-t2)}
+html.ce.scaled .page .hero .caps{font-size:var(--ce-h3)}
+html.ce.scaled .page .tabs4>button{min-height:var(--ce-hit);padding:4px 10px;gap:8px}
+html.ce.scaled .page .tabs4>button b{font-size:var(--ce-t2)!important}
+html.ce.scaled .page .tabs4>button small{font-size:var(--ce-t1)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ce.scaled .page .tabs4>button .ic{width:20px;height:20px;flex:none}
+html.ce.scaled .page .tools .in{min-height:var(--ce-hit);font-size:var(--ce-t2)}
+html.ce.scaled .page .tools .vt button{min-width:var(--ce-hit);min-height:var(--ce-hit)}
+html.ce.scaled .page .split{grid-template-columns:minmax(0,1fr) clamp(210px,29vw,300px)!important}
+html.ce.scaled .page .split>aside{font-size:var(--ce-t2)}
+html.ce.scaled .page .split>aside :is(p,li,dd,td){font-size:var(--ce-t2)!important;line-height:1.35}
+html.ce.scaled .page .split>aside :is(dt,th,small,.lh){font-size:var(--ce-t1)!important}
+html.ce.scaled .page .split>aside h2{font-size:var(--ce-h2)!important;line-height:1.15}
+html.ce.scaled .page .split>aside :is(h3,h4){font-size:var(--ce-t2)!important}
+html.ce.scaled .page .split>aside .tag2{font-size:var(--ce-t1)!important;padding:2px 8px}
+html.ce.scaled .page .split>aside button{min-height:var(--ce-hit)}
+html.ce.scaled :is(#museum,#hall) .split>aside .hd{grid-template-columns:64px minmax(0,1fr)!important;gap:8px 10px}
+html.ce.scaled :is(#museum,#hall) .split>aside .hd .pic{width:64px!important;height:64px!important}
+html.ce.scaled :is(#museum,#hall) .split>aside .mt td{padding:3px 0}
+html.ce.scaled .page .card :is(.nm,b){font-size:var(--ce-t1)}
+@media (max-width:700px){html.ce.scaled .page .tools .vt{display:none}
+  html.ce.scaled .page .tools .seek{flex:1 1 90px}
+  html.ce.scaled .page .tools .sel{flex:1 1 64px}
+  html.ce.scaled .page .tools select.in{font-size:var(--ce-t1);padding-inline:6px 18px}}
+
+/* ---------- Workshop and Forge: the painted room stays, its two panels become real panels ----------
+   They sit where the room has its panels, a little wider (28 % of the picture each, clear of the stage in the middle), opaque so the
+   painted frames under them do not show beside them, with text at 12–14 px that scrolls inside the panel. The main button is 48 px. */
+html.ce.scaled :is(#work .wkx .wx-list,#work .wkx .wx-bench,#forge .fgx .fx-list,#forge .fgx .fx-det){box-sizing:border-box;padding:8px!important;border-radius:6px;
+  background:linear-gradient(180deg,rgba(7,30,33,.96),rgba(3,17,19,.97));box-shadow:inset 0 0 0 1px rgba(214,166,88,.75),0 4px 14px rgba(0,0,0,.55);overflow-y:auto!important;overscroll-behavior:contain;font-size:var(--ce-t1)!important}
+html.ce.scaled #work .wkx .wx-list{left:calc(var(--u)*52)!important;width:calc(var(--u)*476)!important;top:calc(var(--u)*214)!important;height:calc(var(--u)*468)!important}
+html.ce.scaled #work .wkx .wx-bench{left:calc(var(--u)*1100)!important;width:calc(var(--u)*520)!important;top:calc(var(--u)*214)!important;height:calc(var(--u)*468)!important}
+html.ce.scaled #work .wkx .wx-cnt{display:none}
+html.ce.scaled #work .wkx .wx-list .wi{min-height:var(--ce-hit);font-size:var(--ce-t1)}
+html.ce.scaled #work .wkx .wx-list .nm{font-size:var(--ce-t1)!important}
+html.ce.scaled #work .wkx .wx-bench :is(h3){font-size:var(--ce-t3)!important;line-height:1.15}
+html.ce.scaled #work .wkx .wx-bench :is(p,span,small,b,em){font-size:var(--ce-t1)!important}
+html.ce.scaled #work .wkx .wx-bench .wx-head{grid-template-columns:44px minmax(0,1fr)!important;gap:8px!important}
+html.ce.scaled #work .wkx .wx-bench .wx-head .tile{width:44px!important;height:44px!important}
+html.ce.scaled #work .wkx .wx-bench .wx-val{display:grid!important;grid-template-columns:1fr auto 1fr;gap:4px!important}
+html.ce.scaled #work .wkx .wx-bench .wx-mode{display:grid!important;grid-template-columns:1fr!important;gap:6px!important}
+html.ce.scaled #work .wkx .wx-bench .wx-mode button{min-height:var(--ce-hit)!important;padding:4px 8px!important}
+html.ce.scaled #work .wkx .wx-bench .wx-odd{gap:4px!important}
+html.ce.scaled #work .wkx .wx-bench .wx-kit{min-height:var(--ce-hit)!important}
+html.ce.scaled #work .wkx>.wx-go,html.ce.scaled #forge .fgx>.fx-go{height:var(--ce-hit)!important;font-size:var(--ce-t2)!important;top:auto!important;bottom:6px}
+html.ce.scaled #forge .fgx .fx-list{left:calc(var(--u)*52)!important;width:calc(var(--u)*476)!important;top:calc(var(--u)*214)!important;height:calc(var(--u)*590)!important}
+html.ce.scaled #forge .fgx .fx-det{left:calc(var(--u)*1100)!important;width:calc(var(--u)*520)!important;top:calc(var(--u)*214)!important;height:calc(var(--u)*590)!important}
+html.ce.scaled #forge .fgx .fx-t{font-size:var(--ce-t2)!important;gap:6px!important}
+html.ce.scaled #forge .fgx .fx-t .ic{width:16px!important;height:16px!important}
+html.ce.scaled #forge .fgx .fx-rows{grid-auto-rows:auto!important;gap:6px!important}
+html.ce.scaled #forge .fgx .fx-row{grid-template-columns:36px minmax(0,1fr)!important;grid-template-rows:auto auto;min-height:var(--ce-hit);padding:4px 6px!important;column-gap:6px!important}
+html.ce.scaled #forge .fgx .fx-row .tile{width:36px!important;height:36px!important;grid-row:1/3}
+html.ce.scaled #forge .fgx .fx-row .fx-st{grid-column:2}
+html.ce.scaled #forge .fgx :is(.fx-nm b){font-size:var(--ce-t1)!important}
+html.ce.scaled #forge .fgx :is(.fx-nm small,.fx-st){font-size:var(--ce-t1)!important}
+html.ce.scaled #forge .fgx .fx-det :is(p,li,span,small,em){font-size:var(--ce-t1)!important}
+html.ce.scaled #forge .fgx .fx-head{grid-template-columns:44px minmax(0,1fr)!important;gap:8px!important}
+html.ce.scaled #forge .fgx .fx-head .tile{width:44px!important;height:44px!important}
+html.ce.scaled #forge .fgx .fx-head h3{font-size:var(--ce-t3)!important}
+html.ce.scaled #forge .fgx .fx-mode{display:grid!important;grid-template-columns:1fr!important;gap:6px!important}
+html.ce.scaled #forge .fgx .fx-mode button{min-height:var(--ce-hit)!important}
+html.ce.scaled #forge .fgx .fx-mode button>span{font-size:var(--ce-t1)!important;line-height:1.2!important}
+/* the four steps above the room: readable when there is room for them, out of the way on small phones */
+html.ce.scaled :is(#work,#forge) :is(.wx-steps,.fx-steps,.steps) :is(b,span,small){font-size:var(--ce-t1)!important}
+
+/* ---------- Quests, Shop, Market: cards and side panels at real sizes ---------- */
+html.ce.scaled #quests .qc{padding:10px!important;gap:6px!important}
+html.ce.scaled #quests .qc .qk{font-size:var(--ce-t1)!important}
+html.ce.scaled #quests .qc h3{font-size:var(--ce-t3)!important;line-height:1.2}
+html.ce.scaled #quests .qc :is(.ql,.qt li){font-size:var(--ce-t1)!important;line-height:1.3}
+html.ce.scaled #quests .qc .qr{font-size:var(--ce-t1)!important}
+html.ce.scaled #quests .qc button{min-height:var(--ce-hit)!important;font-size:var(--ce-t2)!important}
+html.ce.scaled #quests .qside :is(p,li,span,b,.qline){font-size:var(--ce-t2)!important}
+html.ce.scaled #quests .qside h2{font-size:var(--ce-h3)!important}
+html.ce.scaled #quests .qtabs>button{min-height:var(--ce-hit)}
+html.ce.scaled #shop .crt :is(p,li,span,b,small,div){font-size:var(--ce-t2)!important}
+html.ce.scaled #shop .crt h2,html.ce.scaled #shop .crt h2 *{font-size:var(--ce-h3)!important}
+html.ce.scaled #shop .crt button{min-height:var(--ce-hit)!important;font-size:var(--ce-t3)!important}
+html.ce.scaled #shop .srow .card :is(b,.nm){font-size:var(--ce-t2)!important}
+html.ce.scaled #shop .srow .card :is(p,small,span){font-size:var(--ce-t1)!important}
+html.ce.scaled #shop .srow .card button{min-height:var(--ce-hit)!important}
+html.ce.scaled #market .mk2>aside :is(label,summary,span,p){font-size:var(--ce-t2)!important}
+html.ce.scaled #market .mk2 label.ck,html.ce.scaled #market .mk2 summary{min-height:44px}
+html.ce.scaled #market .lot :is(.need){font-size:var(--ce-t1)!important}
+html.ce.scaled #market .lot button{min-height:var(--ce-hit)!important}
+html.ce.scaled .srow[data-per="2"]>.sw{grid-auto-columns:calc((100% - 8px) / 2)!important}
+html.ce.scaled .srow[data-per="3"]>.sw{grid-auto-columns:calc((100% - 16px) / 3)!important}
+html.ce.scaled .srow>.sw{gap:8px!important}
+html.ce.scaled .srow .sarr{min-width:36px;min-height:var(--ce-hit)}
+html.ce:not(.scaled) #field :is(#bScan,#bDeep,#bDig,#bLeave){min-height:48px}
+
+/* ---------- Touch targets found by the Phase D measurement (48 px; 44 px only where a row of small tiles must fit) ---------- */
+html.ce #marks .mk{min-width:var(--ce-hit);min-height:var(--ce-hit)}
+html.ce.scaled #site #sI{min-width:44px;min-height:44px}
+html.ce.scaled #site .rews .tile{width:44px!important;height:44px!important}
+html.ce.scaled .page .tabs4>button,html.ce.scaled .page .mtabs button,html.ce.scaled .page .qtabs>button{height:auto!important;min-height:var(--ce-hit)!important}
+html.ce.scaled .page .tools :is(input.in,select.in){height:auto!important;min-height:var(--ce-hit)!important}
+html.ce.scaled .page .pager button{min-width:40px!important;min-height:var(--ce-hit)!important}
+html.ce.scaled .page :is(.arr,.sarr){min-width:36px!important;min-height:var(--ce-hit)!important}
+html.ce.scaled .page .har{min-width:var(--ce-hit)!important;min-height:var(--ce-hit)!important}
+html.ce.scaled #stone .insm span button[data-ins]{position:relative;width:var(--ce-hit)!important;height:var(--ce-hit)!important;min-width:0;padding:0;margin:0 -12px;border:0!important;background:none!important;box-shadow:none!important}
+html.ce.scaled #stone .insm span button[data-ins]::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;translate:-50% -50%;border-radius:50%;background:rgba(240,200,120,.35)}
+html.ce.scaled #stone .insm span button[data-ins].on::before{background:#f0c46a;box-shadow:0 0 6px #f0c46a}
+html.ce.scaled #stone :is(.b,.g){min-height:var(--ce-hit)!important}
+html.ce.scaled #market .mtabs button,html.ce.scaled #market :is(.ob,.lot .s,.mk2 h4 button){min-height:var(--ce-hit)!important}
+html.ce.scaled #market .ob{min-width:var(--ce-hit)!important}
+html.ce.scaled #market .ck input{width:20px;height:20px}
+html.ce.scaled #market .msrc button,html.ce.scaled #market [data-src]{min-height:var(--ce-hit)!important}
+html.ce.scaled #shop .hz,html.ce.scaled #market .hz{min-width:var(--ce-hit)!important;min-height:var(--ce-hit)!important}
+html.ce.scaled #me :is(.eqs,.mnav button,.mset button){min-height:var(--ce-hit)!important}
+html.ce.scaled #quests .qc .qrr{min-width:var(--ce-hit);min-height:var(--ce-hit)}
+html.ce.scaled .srow .sdots button{position:relative;width:24px!important;height:24px!important;min-width:0;padding:0;background:none!important;border:0!important;box-shadow:none!important}
+html.ce.scaled .srow .sdots button::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;translate:-50% -50%;border-radius:50%;background:rgba(240,200,120,.35)}
+html.ce.scaled .srow .sdots button[aria-current]::before{background:#f0c46a}
+html.ce.scaled #market .mk2 h4 button{min-width:64px!important;padding:0 8px!important;white-space:nowrap}
+
+/* ---------- Second pass after the Phase D measurement ---------- */
+/* Page banners keep their buttons inside them; on phones held sideways the left column scrolls instead of squeezing its parts */
+html.ce.scaled .page .hero.big{height:auto!important;min-height:clamp(64px,21dvh,128px)}
+@media (max-height:440px){
+  html.ce.scaled .page .split>.stack:not(aside){overflow-y:auto!important;overscroll-behavior:contain;grid-template-rows:none!important;grid-auto-rows:max-content;align-content:start!important;scrollbar-width:thin;padding-right:2px}
+  html.ce.scaled .page .split>.stack:not(aside)>:last-child{height:clamp(200px,calc(100dvh - var(--hh) - 24px),380px);min-height:0}
+  html.ce.scaled #museum .split>.stack>.fset{height:auto!important;min-height:0;max-height:none!important}
+}
+/* Tabs: under 760 px wide the icons go, so the names and counts fit */
+@media (max-width:760px){
+  html.ce.scaled .page .tabs4>button>.ic,html.ce.scaled .page .tabs4>button>svg{display:none}
+  html.ce.scaled .page .tabs4>button{padding:0 6px!important;justify-content:center;text-align:center}
+}
+/* Filters keep readable widths and scroll sideways when they do not fit */
+html.ce.scaled .page .tools{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+html.ce.scaled .page .tools::-webkit-scrollbar{display:none}
+html.ce.scaled .page .tools .sel{flex:none;min-width:104px}
+html.ce.scaled .page .tools .seek{flex:1 0 120px}
+/* Inscriptions: the island name sits between its arrows, the four dots side by side */
+html.ce.scaled #stone .insw>.insm{min-width:176px}
+html.ce.scaled #stone .insw>.har.left{left:calc(50% - 88px - 50px)!important}
+html.ce.scaled #stone .insw>.har.right{right:calc(50% - 88px - 50px)!important}
+html.ce.scaled #stone .insm span button[data-ins]{width:40px!important;margin:0!important}
+/* Market: the lot cards keep their picture and a two-line name; the trader's panel scrolls under its stall */
+html.ce.scaled #market #kg{overflow-y:auto!important;grid-template-rows:max-content max-content max-content!important;align-content:start!important}
+html.ce.scaled #market .mrow{height:clamp(236px,64dvh,320px);flex:none}
+html.ce.scaled #market .mrow .stc{grid-template-rows:auto minmax(72px,1fr) auto auto auto auto auto}
+html.ce.scaled #market .mrow .stc h3{white-space:normal!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.15}
+html.ce.scaled #market .mrow .stc .need{top:24px!important}
+html.ce.scaled #market .mrow .stc .s{min-height:40px!important}
+/* Mythics: the set name under a card may take two lines */
+html.ce.scaled #hall .card :is(.set,.st,small){white-space:normal;text-overflow:clip}
+/* Inscriptions: island name, its count and the dots stacked, nothing on top of each other */
+html.ce.scaled #stone .insm{display:grid!important;justify-items:center;row-gap:0;height:auto!important}
+html.ce.scaled #stone .insm>*{position:static!important;translate:none!important;transform:none!important;margin:0!important}
+html.ce.scaled #stone .insm>span{display:flex!important;width:auto!important}
+html.ce.scaled #stone .insm>span>button{flex:none}
+/* Featured set on narrow phones: the five pieces show their pictures; names and states are in the detail column */
+@media (max-width:760px){
+  html.ce.scaled #museum .fset .in5 .card>:is(h3,.q){display:none}
+  html.ce.scaled #market .mrow>.stg{grid-auto-columns:calc((100% - 2*.45rem)/3)!important}
+}
+@media (min-width:761px) and (max-width:960px){html.ce.scaled #market .mrow>.stg{grid-auto-columns:calc((100% - 3*.45rem)/4)!important}}
+html.ce.scaled #market .mk2{grid-template-columns:clamp(124px,20vw,190px) minmax(0,1fr)!important}
+html.ce.scaled #market .mrow .stc .need{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 12px)}
+/* Until the classic size rules are answered for this screen (window load), only the loading screen is drawn, so nothing jumps under it */
+html.ce:not(.cev) body>:not(#wait){visibility:hidden!important}

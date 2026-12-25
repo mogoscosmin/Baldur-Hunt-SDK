@@ -149,14 +149,14 @@ html.scaled #field #fLine{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-o
 
 /* ---------- top bar on phones (the mockups): Gems and Energy, each with a + that opens the shop; the scans live on the scan screen ---------- */
 /* GDD v2.0: two pills, Gems and Energy, on every screen size (the Scans pill is gone) */
-:where(html:not(.ui2)) .hart .hl{background-image:url(img-c22ee04e/bar/l2.webp)}
-:where(html:not(.ui2)) #hud #pScan{display:none}
-:where(html:not(.ui2)) #hud #bWal{left:calc(424*var(--u));width:calc(226*var(--u))}
-:where(html:not(.ui2)) #hud #pFree{left:calc(662*var(--u));width:calc(254*var(--u))}
-:where(html:not(.ui2)) #hud #bWal>span{left:calc(66*var(--u))}
-:where(html:not(.ui2)) #hud #pFree>span{left:calc(64*var(--u));top:calc(7*var(--u))}
-:where(html:not(.ui2)) #hud #pFree small{display:block}
-:where(html:not(.ui2)) #hud #pFree b{font-size:calc(25*var(--u));color:#f3b738}
+:where(html:not(.ui2):not(.ce)) .hart .hl{background-image:url(img-c22ee04e/bar/l2.webp)}
+:where(html:not(.ui2):not(.ce)) #hud #pScan{display:none}
+:where(html:not(.ui2):not(.ce)) #hud #bWal{left:calc(424*var(--u));width:calc(226*var(--u))}
+:where(html:not(.ui2):not(.ce)) #hud #pFree{left:calc(662*var(--u));width:calc(254*var(--u))}
+:where(html:not(.ui2):not(.ce)) #hud #bWal>span{left:calc(66*var(--u))}
+:where(html:not(.ui2):not(.ce)) #hud #pFree>span{left:calc(64*var(--u));top:calc(7*var(--u))}
+:where(html:not(.ui2):not(.ce)) #hud #pFree small{display:block}
+:where(html:not(.ui2):not(.ce)) #hud #pFree b{font-size:calc(25*var(--u));color:#f3b738}
 
 /* ======================================================================================================================================
    The user's phone mockups (24 Dec): the painted banner stays, smaller; under it the tabs, a featured strip and ONE row of cards with

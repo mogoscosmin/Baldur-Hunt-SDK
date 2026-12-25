@@ -63,7 +63,7 @@ function openWork(to) {
   <aside class="mpan wbench" id="wBench">${bench()}</aside></section>
   <section class="fr pan" id="wTal"><h2>${ic('spark')}${m.tal}</h2><p class="q2">${m.talL.replace('{d}', DIM)}</p><ul class="socks">${[0, 1, 2].map(sock).join('')}</ul><h3 style="margin:1.2rem 0 .6rem">${m.ready} (${whole.length})</h3>${whole.length ? `<div class="bgrid">${whole.map(q => `<button class="bi tl" data-tip="rel.${q.w}.${q.k}.100" data-tal="${q.w}.${q.k}" style="--q:${hue[WORLDS[q.w].relics[q.k].r]}"><span class="tile">${picSlot(q.w, q.k)}</span><span class="nm">${relTx(q.k, q.w)[0]}</span><span class="tx">${talText(q.w, q.k)}</span></button>`).join('')}</div>` : `<p class="none">${m.noWhole}</p>`}</section>`);
   if (big && !(big.k in PAINT)) $('bPic').append(bigArt(big.k, big.m)); swirl(!!o);
-  fillPics(el); if (to === 'tal') $('wTal').scrollIntoView({ block: 'start' }); else if (to && innerWidth < 1100) $('wBench').scrollIntoView({ block: 'nearest' });
+  fillPics(el); if (to === 'tal') $('wTal').scrollIntoView({ block: 'start' }); else if (to && vW() < 1100) $('wBench').scrollIntoView({ block: 'nearest' });
   wireWork(el, o, open);
 }
 

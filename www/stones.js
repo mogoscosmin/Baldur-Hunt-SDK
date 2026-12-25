@@ -66,7 +66,7 @@ function dayTick() {
   const e = Math.floor(energyNow()), mx = EN().max, full = e >= mx, put = (q, v) => { if (q && q.textContent !== v) q.textContent = v; };
   for (const q of document.querySelectorAll('[data-free]')) { put(q.querySelector('em'), t('frIn', { a: e, n: mx })); put(q.querySelector('b'), full ? '' : `${t('frNext')} ${hms(enNext())}`); put(q.lastElementChild, full ? t('frFull') : t('frHave', { t: hms(enFull()) })); q.querySelector('u').style.width = `${Math.min(100, e / mx * 100).toFixed(1)}%`; }
   const f = $('hFree'); if (f) { put(f, enTxt()); $('pFree').title = enTip(); }
-  if (window.UI2) HDR.tick();
+  if (window.UI2 || window.UIV === 3) HDR.tick();
   if (today() !== dayNow) { dayNow = today(); hudPaint(); if (view === 'map') explorePaint(); if (view === 'field') { dashPaint(); if (!$('which').hidden) askScan(true); } }
 }
 setInterval(dayTick, 1000);

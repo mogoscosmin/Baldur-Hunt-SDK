@@ -11,7 +11,7 @@ window.BALDUR_SITE = {
   // Where the apps are. Empty until they are published: the website then shows "Coming soon".
   stores: { android: '', ios: '' },
   // What is open. Gem packs are sold only inside the apps (Google Play, App Store); everything else costs Gems.
-  ui: 2,   // layout: the test builds start in the new one (Phase B); Settings switches back to the classic one
+  ui: 3,   // layout: the test builds start in Classic Enhanced (Phase D); Settings offers Classic and New as well
   flags: { shop: true, market: true, rewards: false, paidScans: true, luckBoosters: true },
   operator: '', address: '', regno: '', country: '', contact: ''   // who runs the site (name or company, postal address, registration number, country, email), shown on the legal page
 };

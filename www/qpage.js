@@ -72,7 +72,7 @@ function openQuests(tab) {
       <div class="qline"><span>${t('qEnergyWeek')}</span><b>${num(V.ew)} / ${num(V.caps.weekEnergy)}</b></div>${bar(V.caps.weekEnergy ? V.ew / V.caps.weekEnergy : 0)}
       <div class="qline"><span>${t('qResetD')}</span><b id="qResD">${qLeft(V.next - Date.now())}</b></div><div class="qline"><span>${t('qResetW')}</span><b id="qResW">${qLeft(V.nextW - Date.now())}</b></div></section>
       <section class="fr pan qside"><h2>${ic('info')}${t('qRules')}</h2><ul class="qrl"><li>${t('qRule1')}</li><li>${t('qRule2')}</li><li>${t('qRule3')}</li><li>${t('qRule4')}</li></ul></section></aside></div>`);
-  if (PH()) stripRow($('qg'), cards.join(''), QS.tab === 'story' || QS.tab === 'daily' ? 3 : 4); else $('qg').innerHTML = `<div class="sw">${cards.join('')}</div>`;
+  if (PH()) stripRow($('qg'), cards.join(''), (n => window.UIV === 3 ? Math.max(2, Math.min(n, Math.floor(($('qg').clientWidth || innerWidth * .6) / 190))) : n)(QS.tab === 'story' || QS.tab === 'daily' ? 3 : 4));   // Classic Enhanced: as many cards as fit at readable sizes else $('qg').innerHTML = `<div class="sw">${cards.join('')}</div>`;
   clearInterval(QS.tick); QS.tick = setInterval(() => { if (view !== 'quests') { clearInterval(QS.tick); return; } const a = $('qResD'), b = $('qResW'); if (a) a.textContent = qLeft(V.next - Date.now()); if (b) b.textContent = qLeft(V.nextW - Date.now()); if (Date.now() >= V.next && SV.on) { clearInterval(QS.tick); SV.call('sync').then(() => openQuests()); } }, 1000);
   m.onclick = async e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; audio();
@@ -93,10 +93,57 @@ const tutStep = () => { const v = view, s = S.tut | 0;
   if (s === 3) return v === 'pit' ? 3 : v === 'reveal' ? (S.tut = 4, 4) : -1;
   if (s === 4) return v === 'reveal' ? 4 : v === 'field' || v === 'map' ? (S.tut = 5, 5) : -1;
   if (s === 5) return v === 'map' || v === 'field' ? 5 : -1; return -1; };
-function tutPaint() {
-  let c = $('coach'); if (S.tut == null) S.tut = (S.stat && S.stat.digs) || (S.xp > 0) ? 9 : 0; if (S.tut >= 6) { if (c) c.hidden = true; return; }
-  const i = tutStep(); if (!c) { c = document.createElement('div'); c.id = 'coach'; c.className = 'fr'; document.body.append(c); c.onclick = e => { const b = e.target.closest('button'); if (!b) return; audio(); if (b.dataset.tn) { S.tut = (S.tut | 0) + 1; save(); tutPaint(); } else if (b.dataset.ts) { S.tut = 9; save(); tutPaint(); } }; }
-  if (i < 0) { c.hidden = true; return; } if (!c.hidden && c.dataset.at === String(i)) return; const [h, p] = t('tut')[i];
-  c.innerHTML = `<b>${ic(i === 5 ? 'quest' : 'help')}${h}</b><p>${p}</p><div><button class="g" data-tn="1">${t('tutNext')}</button><button class="b" data-ts="1">${t('tutSkip')}</button></div>`; c.dataset.at = i; c.hidden = false;
+// Phase D: the notes are larger (16–18 px on phones), numbered, in short lines; a gold frame shows what each note is about, and the
+// note is placed beside it, never over it. Back shows the previous note again (the game's own progress does not go back), Next returns,
+// Got it moves on, Skip ends the tutorial.
+const TUT_AT = [() => [...document.querySelectorAll('#marks .mk:not(.done)')].find(e => e.getBoundingClientRect().width && e.style.visibility !== 'hidden'),
+  () => document.querySelector('#which:not([hidden]) .whs') || document.querySelector('#which:not([hidden])'), () => $('dash'), () => document.querySelector('#pit .tools') || $('pit'),
+  () => document.querySelector('#rBox .row.mid') || document.querySelector('#rBox .art'), () => $('bQuest')];
+const tutLines = i => { const sp = typeof scanPrice === 'function' ? [scanPrice(false), scanPrice(true)] : [1, 6];
+  return [['Tap a glowing zone on the island to start searching for relics.'],
+    [`A normal scan costs ${sp[0]} Energy.`, `A deep scan costs ${sp[1]} Energy and reads one layer deeper.`],
+    ['Move the detector over the ground.', 'The needle and the sound rise near a relic.', 'When the signal is strong, tap Excavate.'],
+    ['Dig with the shovel, then brush the relic free.', 'Lift it only when it is clear, or it gets damaged.'],
+    ['Your find goes to your Museum.', 'Damaged relics can be restored in the Workshop.'],
+    ['Quests give Energy, XP and tools.', 'Open them from the scroll at the top.', 'Day 1 of your journey is waiting.']][i] || [t('tut')[i][1]]; };
+let TUTK = 0;   // how many notes back the reader is looking
+function tutPlace(c, el) {
+  const hl = $('tutHl'), vw = innerWidth, vh = innerHeight, m = 10, top = ($('hud') && !$('hud').hidden ? $('hud').getBoundingClientRect().bottom : 0) + 6;
+  const r = el && el.getBoundingClientRect(), ok = r && r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < vh;
+  if (hl) { hl.hidden = !ok; if (ok) Object.assign(hl.style, { left: r.left - 6 + 'px', top: r.top - 6 + 'px', width: r.width + 12 + 'px', height: r.height + 12 + 'px' }); }
+  // where the note may go: beside what it explains first, then the corners and the edges; each place is scored by how much it would
+  // cover what it explains (heavily) and the screen's other buttons (they must stay reachable)
+  c.classList.toggle('tbar', vh <= 430);   // short screens (phones held sideways): a wide, low note, so it fits beside what it explains
+  const w = c.offsetWidth, h = c.offsetHeight, ov = (x, y, q) => Math.max(0, Math.min(x + w, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + h, q.bottom) - Math.max(y, q.top));
+  const scr = document.querySelector('.page:not([hidden]), #field:not([hidden]), #pit:not([hidden]), #reveal:not([hidden])') || document.body;
+  const btns = [...scr.querySelectorAll('button')].concat([...document.querySelectorAll('#marks .mk')]).filter(b => !c.contains(b)).map(b => b.getBoundingClientRect()).filter(q => q.width > 0 && q.bottom > 0 && q.top < vh);
+  const cand = ok ? [[r.right + m, (r.top + r.bottom - h) / 2], [r.left - m - w, (r.top + r.bottom - h) / 2], [(r.left + r.right - w) / 2, r.bottom + m], [(r.left + r.right - w) / 2, r.top - m - h]] : [];
+  for (const fx of [0, .5, 1]) for (const fy of [0, .5, 1]) cand.push([m + fx * (vw - w - 2 * m), top + fy * (vh - h - m - top)]);
+  let best = null;
+  for (let [x, y] of cand) { x = Math.max(m, Math.min(vw - w - m, x)); y = Math.max(top, Math.min(vh - h - m, y)); const sc = (ok ? ov(x, y, r) * 20 : 0) + btns.reduce((a, q) => a + ov(x, y, q), 0); if (!best || sc < best[2] - 1) best = [x, y, sc]; if (!sc) break; }
+  // the note stays where it is unless the new place is clearly better, so it never hops between two equal places
+  const x0 = parseFloat(c.style.left), y0 = parseFloat(c.style.top);
+  if (!isNaN(x0) && !isNaN(y0) && c.dataset.pn === c.dataset.n) { const cx = Math.max(m, Math.min(vw - w - m, x0)), cy = Math.max(top, Math.min(vh - h - m, y0)), now = (ok ? ov(cx, cy, r) * 20 : 0) + btns.reduce((a, q) => a + ov(cx, cy, q), 0); if (now <= best[2] * 1.25 + 400) best = [cx, cy, now]; }
+  c.dataset.pn = c.dataset.n; c.style.left = Math.round(best[0]) + 'px'; c.style.top = Math.round(best[1]) + 'px';
 }
-setInterval(() => { if (typeof view !== 'undefined' && document.getElementById('hud')) tutPaint(); }, 700);
+function tutPaint() {
+  let c = $('coach'); if (S.tut == null) S.tut = (S.stat && S.stat.digs) || (S.xp > 0) ? 9 : 0;
+  if (S.tut >= 6) { if (c) c.hidden = true; const hl = $('tutHl'); if (hl) hl.hidden = true; return; }
+  const i = tutStep(); if (!c) { c = document.createElement('div'); c.id = 'coach'; c.className = 'fr'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-live', 'polite'); document.body.append(c);
+    const hl = document.createElement('div'); hl.id = 'tutHl'; hl.hidden = true; hl.setAttribute('aria-hidden', 'true'); document.body.append(hl);
+    c.onclick = e => { const b = e.target.closest('button'); if (!b) return; audio(); const d = b.dataset;
+      if (d.tb) { TUTK = Math.min(TUTK + 1, +c.dataset.at); c.dataset.k = ''; tutPaint(); } else if (d.tf) { TUTK = Math.max(0, TUTK - 1); c.dataset.k = ''; tutPaint(); }
+      else if (d.tn) { TUTK = 0; S.tut = (S.tut | 0) + 1; save(); tutPaint(); } else if (d.ts) { TUTK = 0; S.tut = 9; save(); tutPaint(); } }; }
+  const hl = $('tutHl');
+  if (i < 0) { c.hidden = true; if (hl) hl.hidden = true; TUTK = 0; return; }
+  const k = Math.min(TUTK, i), n = i - k, key = `${i}.${k}`;
+  if (c.hidden || c.dataset.k !== key) {
+    const [h] = t('tut')[n], L = tutLines(n);
+    c.innerHTML = `<p class="tn">Step ${n + 1} of 6</p><b>${ic(n === 5 ? 'quest' : 'help')}${h}</b><ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>
+      <div>${n > 0 ? `<button class="b" data-tb="1" aria-label="Previous note">${ic('left')}Back</button>` : ''}<span class="sp"></span>${k > 0 ? `<button class="g" data-tf="1">Next${ic('right')}</button>` : `<button class="g" data-tn="1">${t('tutNext')}</button>`}<button class="b" data-ts="1">Skip</button></div>`;
+    c.dataset.at = i; c.dataset.k = key; c.dataset.n = n; c.hidden = false;
+  }
+  tutPlace(c, (TUT_AT[n] || (() => null))());
+}
+addEventListener('resize', () => { const c = $('coach'); if (c && !c.hidden) tutPlace(c, (TUT_AT[+c.dataset.n] || (() => null))()); });
+setInterval(() => { if (typeof view !== 'undefined' && document.getElementById('hud')) tutPaint(); }, 400);

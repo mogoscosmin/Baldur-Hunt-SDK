@@ -2,99 +2,99 @@
    Energy in gold frames, the painted menu icons as separate pictures, the profile medallion. Every control is at least 48 CSS px.
    The old header's rules (look.css, me.css, bar.css, mobile.css) style the same ids; inside the new header they are switched off first,
    so the two layouts never mix. */
-html.ui2 #hud.hb :where(:not(svg,svg *)),html.ui2 #hud.hb :where(:not(svg,svg *))::before,html.ui2 #hud.hb :where(:not(svg,svg *))::after{all:revert}
-html.ui2 #hud.hb{position:fixed;inset:0 0 auto;z-index:20;display:block;height:calc(var(--hdr) + var(--sa-t));margin:0;padding:var(--sa-t) calc(var(--sa-r) + 6px) 0 calc(var(--sa-l) + 6px);gap:0;background:linear-gradient(#0b3033,#061d1f 55%,#041619);box-shadow:0 3px 12px rgba(0,0,0,.55);color:var(--tx);font:400 var(--fs-body)/1.2 var(--text);box-sizing:border-box}
-html.ui2 #hud.hb[hidden]{display:none}
-html.ui2 #hud.hb::before{content:'';position:absolute;left:0;right:0;top:var(--sa-t);height:1px;background:linear-gradient(90deg,transparent,rgba(242,208,136,.55) 12%,rgba(242,208,136,.55) 88%,transparent);pointer-events:none}
-html.ui2 #hud.hb::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--goldline);box-shadow:0 1px 0 rgba(0,0,0,.6);pointer-events:none}
-html.ui2 #hud.hb .hb-row{display:flex;align-items:center;gap:4px;height:var(--hdr);min-width:0;overflow:hidden}
-html.ui2 #hud.hb .hb-b{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:var(--hit);min-height:var(--hit);margin:0;padding:0;border:0;border-radius:10px;background:none;color:var(--tx);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-html.ui2 #hud.hb .hb-b:focus-visible{outline:2px solid #ffd27a;outline-offset:-3px}
-html.ui2 #hud.hb .hb-b:active{transform:translateY(1px)}
+html:is(.ui2,.ce) #hud.hb :where(:not(svg,svg *)),html:is(.ui2,.ce) #hud.hb :where(:not(svg,svg *))::before,html:is(.ui2,.ce) #hud.hb :where(:not(svg,svg *))::after{all:revert}
+html:is(.ui2,.ce) #hud.hb{position:fixed;inset:0 0 auto;z-index:20;display:block;height:calc(var(--hdr) + var(--sa-t));margin:0;padding:var(--sa-t) calc(var(--sa-r) + 6px) 0 calc(var(--sa-l) + 6px);gap:0;background:linear-gradient(#0b3033,#061d1f 55%,#041619);box-shadow:0 3px 12px rgba(0,0,0,.55);color:var(--tx);font:400 var(--fs-body)/1.2 var(--text);box-sizing:border-box}
+html:is(.ui2,.ce) #hud.hb[hidden]{display:none}
+html:is(.ui2,.ce) #hud.hb::before{content:'';position:absolute;left:0;right:0;top:var(--sa-t);height:1px;background:linear-gradient(90deg,transparent,rgba(242,208,136,.55) 12%,rgba(242,208,136,.55) 88%,transparent);pointer-events:none}
+html:is(.ui2,.ce) #hud.hb::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--goldline);box-shadow:0 1px 0 rgba(0,0,0,.6);pointer-events:none}
+html:is(.ui2,.ce) #hud.hb .hb-row{display:flex;align-items:center;gap:4px;height:var(--hdr);min-width:0;overflow:hidden}
+html:is(.ui2,.ce) #hud.hb .hb-b{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:var(--hit);min-height:var(--hit);margin:0;padding:0;border:0;border-radius:10px;background:none;color:var(--tx);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html:is(.ui2,.ce) #hud.hb .hb-b:focus-visible{outline:2px solid #ffd27a;outline-offset:-3px}
+html:is(.ui2,.ce) #hud.hb .hb-b:active{transform:translateY(1px)}
 /* crest and title */
-html.ui2 #hud.hb .hb-crest{width:calc(var(--hdr) + 4px);height:var(--hdr)}
-html.ui2 #hud.hb .hb-crest img{display:block;height:calc(var(--hdr) + 2px);width:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
-html.ui2 #hud.hb .hb-title{display:grid;flex:none;justify-items:center;gap:2px;margin:0 6px 0 0;line-height:1;white-space:nowrap}
-html.ui2 #hud.hb .hb-title b{font:700 24px/1 var(--logo);color:#f8ead0;text-shadow:0 2px 3px rgba(0,0,0,.8)}
-html.ui2 #hud.hb .hb-title small{font:700 12px/1 var(--title);color:#e8c98a;letter-spacing:.14em;text-transform:uppercase}
-html.ui2 #hud.hb.notitle .hb-title{display:none}
+html:is(.ui2,.ce) #hud.hb .hb-crest{width:calc(var(--hdr) + 4px);height:var(--hdr)}
+html:is(.ui2,.ce) #hud.hb .hb-crest img{display:block;height:calc(var(--hdr) + 2px);width:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+html:is(.ui2,.ce) #hud.hb .hb-title{display:grid;flex:none;justify-items:center;gap:2px;margin:0 6px 0 0;line-height:1;white-space:nowrap}
+html:is(.ui2,.ce) #hud.hb .hb-title b{font:700 24px/1 var(--logo);color:#f8ead0;text-shadow:0 2px 3px rgba(0,0,0,.8)}
+html:is(.ui2,.ce) #hud.hb .hb-title small{font:700 12px/1 var(--title);color:#e8c98a;letter-spacing:.14em;text-transform:uppercase}
+html:is(.ui2,.ce) #hud.hb.notitle .hb-title{display:none}
 /* Gems and Energy: gold frames with cut corners, as on the painted bar */
-html.ui2 #hud.hb .hb-res{display:flex;flex:none;gap:6px}
-html.ui2 #hud.hb .hb-pill{--bev:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);isolation:isolate;gap:6px;height:var(--hit);padding:0 6px 0 8px;border-radius:0;background:linear-gradient(#f2d088,#9c6e25 50%,#e6bf6c);clip-path:var(--bev)}
-html.ui2 #hud.hb .hb-pill::before{content:'';position:absolute;inset:1.5px;z-index:-1;background:linear-gradient(#0d3c42,#06262c 60%,#041c21);clip-path:var(--bev)}
-html.ui2 #hud.hb .hb-pill:focus-visible{outline:0}html.ui2 #hud.hb .hb-pill:focus-visible::before{background:linear-gradient(#1c5f66,#0b3a40)}
-html.ui2 #hud.hb .hb-pill>img{width:24px;height:24px;object-fit:contain;filter:drop-shadow(0 0 4px rgba(80,230,240,.5))}
-html.ui2 #hud.hb .hb-bolt{width:22px;height:22px;fill:#e6fbff;filter:drop-shadow(0 0 4px rgba(111,240,245,.8))}
-html.ui2 #hud.hb .hb-pill b{min-width:2.2ch;font:700 var(--fs-body)/1 var(--head);color:#f6c451;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.8);font-variant-numeric:tabular-nums;white-space:nowrap}
-html.ui2 #hud.hb .hb-pill.en b{color:#e9fbff}
-html.ui2 #hud.hb .hb-plus{display:grid;place-items:center;width:22px;height:22px;margin-left:2px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #d9a64a;background:rgba(2,18,22,.6)}
-html.ui2 #hud.hb .hb-pg{width:14px;height:14px}html.ui2 #hud.hb .hb-pg g{stroke:none}html.ui2 #hud.hb .hb-pg path{stroke:#f2d088}
-html.ui2 #hud.hb .hb-tm{position:absolute;left:36px;right:34px;bottom:7px;height:3px;border-radius:2px;background:rgba(2,18,22,.9);overflow:hidden}
-html.ui2 #hud.hb .hb-tm u{display:block;height:100%;width:0;background:linear-gradient(90deg,#1aa7b4,var(--cy));box-shadow:0 0 6px var(--cy)}
-html.ui2 #hud.hb .hb-tm.full u{background:linear-gradient(90deg,#a87a2e,var(--gold1));box-shadow:none}
+html:is(.ui2,.ce) #hud.hb .hb-res{display:flex;flex:none;gap:6px}
+html:is(.ui2,.ce) #hud.hb .hb-pill{--bev:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);isolation:isolate;gap:6px;height:var(--hit);padding:0 6px 0 8px;border-radius:0;background:linear-gradient(#f2d088,#9c6e25 50%,#e6bf6c);clip-path:var(--bev)}
+html:is(.ui2,.ce) #hud.hb .hb-pill::before{content:'';position:absolute;inset:1.5px;z-index:-1;background:linear-gradient(#0d3c42,#06262c 60%,#041c21);clip-path:var(--bev)}
+html:is(.ui2,.ce) #hud.hb .hb-pill:focus-visible{outline:0}html:is(.ui2,.ce) #hud.hb .hb-pill:focus-visible::before{background:linear-gradient(#1c5f66,#0b3a40)}
+html:is(.ui2,.ce) #hud.hb .hb-pill>img{width:24px;height:24px;object-fit:contain;filter:drop-shadow(0 0 4px rgba(80,230,240,.5))}
+html:is(.ui2,.ce) #hud.hb .hb-bolt{width:22px;height:22px;fill:#e6fbff;filter:drop-shadow(0 0 4px rgba(111,240,245,.8))}
+html:is(.ui2,.ce) #hud.hb .hb-pill b{min-width:2.2ch;font:700 var(--fs-body)/1 var(--head);color:#f6c451;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.8);font-variant-numeric:tabular-nums;white-space:nowrap}
+html:is(.ui2,.ce) #hud.hb .hb-pill.en b{color:#e9fbff}
+html:is(.ui2,.ce) #hud.hb .hb-plus{display:grid;place-items:center;width:22px;height:22px;margin-left:2px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #d9a64a;background:rgba(2,18,22,.6)}
+html:is(.ui2,.ce) #hud.hb .hb-pg{width:14px;height:14px}html:is(.ui2,.ce) #hud.hb .hb-pg g{stroke:none}html:is(.ui2,.ce) #hud.hb .hb-pg path{stroke:#f2d088}
+html:is(.ui2,.ce) #hud.hb .hb-tm{position:absolute;left:36px;right:34px;bottom:7px;height:3px;border-radius:2px;background:rgba(2,18,22,.9);overflow:hidden}
+html:is(.ui2,.ce) #hud.hb .hb-tm u{display:block;height:100%;width:0;background:linear-gradient(90deg,#1aa7b4,var(--cy));box-shadow:0 0 6px var(--cy)}
+html:is(.ui2,.ce) #hud.hb .hb-tm.full u{background:linear-gradient(90deg,#a87a2e,var(--gold1));box-shadow:none}
 /* the menu */
-html.ui2 #hud.hb .hb-nav{display:flex;flex:1 1 auto;justify-content:center;align-items:stretch;gap:2px;min-width:0;height:var(--hdr);margin:0;padding:0;overflow:hidden}
-html.ui2 #hud.hb .hb-grp{display:flex;flex:none;align-items:stretch}
-html.ui2 #hud.hb .hb-grp.out{display:none}
-html.ui2 #hud.hb .hb-grp.fold .hb-in,html.ui2 #hud.hb .hb-grp:not(.fold) .hb-gt{display:none}
-html.ui2 #hud.hb .hb-tab{flex-direction:column;gap:2px;min-width:66px;height:var(--hdr);padding:2px 6px 0;border-radius:12px 12px 4px 4px}
-html.ui2 #hud.hb.tight .hb-tab{min-width:56px;padding:2px 4px 0}
-html.ui2 #hud.hb .hb-tab:hover{background:radial-gradient(closest-side at 50% 38%,rgba(255,214,130,.16),transparent)}
-html.ui2 #hud.hb .hb-tab>span{font:700 12px/1.1 var(--head);color:#f3e7cd;letter-spacing:.01em;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.85)}
-html.ui2 #hud.hb .hb-pi,html.ui2 #hud.hb .hb-gi{display:block;height:28px;width:auto;max-width:44px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))}
-html.ui2 #hud.hb .hb-gi{width:28px}
-html.ui2 #hud.hb .hb-chev{position:absolute;right:2px;top:8px;width:12px;height:12px;color:#e8c98a}
-html.ui2 #hud.hb .hb-tab[aria-current=page]>span{color:#ffd54a;text-shadow:0 0 9px rgba(255,184,50,.8),0 1px 2px rgba(0,0,0,.7)}
-html.ui2 #hud.hb .hb-tab[aria-current=page]{background:radial-gradient(60% 55% at 50% 40%,rgba(255,206,110,.2),transparent)}
-html.ui2 #hud.hb .hb-tab[aria-current=page]::after{content:'';position:absolute;left:10%;right:10%;bottom:1px;height:2px;border-radius:2px;background:var(--goldline);box-shadow:0 0 8px rgba(255,190,80,.8)}
-html.ui2 #hud.hb.nolabel .hb-tab{min-width:var(--hit);width:var(--hit);padding:0}
-html.ui2 #hud.hb.nolabel .hb-tab>span{display:none}   /* the name stays in the button's aria-label */
-html.ui2 #hud.hb.nolabel .hb-chev{top:6px;right:0}
+html:is(.ui2,.ce) #hud.hb .hb-nav{display:flex;flex:1 1 auto;justify-content:center;align-items:stretch;gap:2px;min-width:0;height:var(--hdr);margin:0;padding:0;overflow:hidden}
+html:is(.ui2,.ce) #hud.hb .hb-grp{display:flex;flex:none;align-items:stretch}
+html:is(.ui2,.ce) #hud.hb .hb-grp.out{display:none}
+html:is(.ui2,.ce) #hud.hb .hb-grp.fold .hb-in,html:is(.ui2,.ce) #hud.hb .hb-grp:not(.fold) .hb-gt{display:none}
+html:is(.ui2,.ce) #hud.hb .hb-tab{flex-direction:column;gap:2px;min-width:66px;height:var(--hdr);padding:2px 6px 0;border-radius:12px 12px 4px 4px}
+html:is(.ui2,.ce) #hud.hb.tight .hb-tab{min-width:56px;padding:2px 4px 0}
+html:is(.ui2,.ce) #hud.hb .hb-tab:hover{background:radial-gradient(closest-side at 50% 38%,rgba(255,214,130,.16),transparent)}
+html:is(.ui2,.ce) #hud.hb .hb-tab>span{font:700 12px/1.1 var(--head);color:#f3e7cd;letter-spacing:.01em;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.85)}
+html:is(.ui2,.ce) #hud.hb .hb-pi,html:is(.ui2,.ce) #hud.hb .hb-gi{display:block;height:28px;width:auto;max-width:44px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))}
+html:is(.ui2,.ce) #hud.hb .hb-gi{width:28px}
+html:is(.ui2,.ce) #hud.hb .hb-chev{position:absolute;right:2px;top:8px;width:12px;height:12px;color:#e8c98a}
+html:is(.ui2,.ce) #hud.hb .hb-tab[aria-current=page]>span{color:#ffd54a;text-shadow:0 0 9px rgba(255,184,50,.8),0 1px 2px rgba(0,0,0,.7)}
+html:is(.ui2,.ce) #hud.hb .hb-tab[aria-current=page]{background:radial-gradient(60% 55% at 50% 40%,rgba(255,206,110,.2),transparent)}
+html:is(.ui2,.ce) #hud.hb .hb-tab[aria-current=page]::after{content:'';position:absolute;left:10%;right:10%;bottom:1px;height:2px;border-radius:2px;background:var(--goldline);box-shadow:0 0 8px rgba(255,190,80,.8)}
+html:is(.ui2,.ce) #hud.hb.nolabel .hb-tab{min-width:var(--hit);width:var(--hit);padding:0}
+html:is(.ui2,.ce) #hud.hb.nolabel .hb-tab>span{display:none}   /* the name stays in the button's aria-label */
+html:is(.ui2,.ce) #hud.hb.nolabel .hb-chev{top:6px;right:0}
 /* badges: quests ready, news, the Mythics crown */
-html.ui2 #hud.hb #bQuest em,html.ui2 #hud.hb .hb-me em{font-style:normal}
-html.ui2 #hud.hb #bQuest em{position:absolute;top:3px;right:6px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:radial-gradient(#ffe7a0,#f4ac2c 70%);color:#2a1a05;font:800 12px/18px var(--text);text-align:center;box-shadow:0 0 8px rgba(255,180,60,.7)}
-html.ui2 #hud.hb #bQuest em[hidden]{display:none}
-html.ui2 #hud.hb :is(.dot,.on,.hb-grp:has(.dot) .hb-gt)::before{content:'';position:absolute;top:6px;right:9px;width:10px;height:10px;border-radius:50%;background:radial-gradient(#ffe08a,#f2a42a);box-shadow:0 0 8px 2px rgba(255,180,60,.6)}
-html.ui2 #hud.hb #bQuest.on::before{display:none}
+html:is(.ui2,.ce) #hud.hb #bQuest em,html:is(.ui2,.ce) #hud.hb .hb-me em{font-style:normal}
+html:is(.ui2,.ce) #hud.hb #bQuest em{position:absolute;top:3px;right:6px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:radial-gradient(#ffe7a0,#f4ac2c 70%);color:#2a1a05;font:800 12px/18px var(--text);text-align:center;box-shadow:0 0 8px rgba(255,180,60,.7)}
+html:is(.ui2,.ce) #hud.hb #bQuest em[hidden]{display:none}
+html:is(.ui2,.ce) #hud.hb :is(.dot,.on,.hb-grp:has(.dot) .hb-gt)::before{content:'';position:absolute;top:6px;right:9px;width:10px;height:10px;border-radius:50%;background:radial-gradient(#ffe08a,#f2a42a);box-shadow:0 0 8px 2px rgba(255,180,60,.6)}
+html:is(.ui2,.ce) #hud.hb #bQuest.on::before{display:none}
 /* More, the bell and the profile medallion */
-html.ui2 #hud.hb .hb-more{min-width:56px}
-html.ui2 #hud.hb.nobell #bBell{display:none}
-html.ui2 #hud.hb .hb-ib{width:var(--hit);height:var(--hit)}html.ui2 #hud.hb .hb-ib .hb-gi{height:26px;width:26px}
-html.ui2 #hud.hb .hb-me{width:max(var(--hit),calc(var(--hdr) - 2px));height:var(--hdr)}
-html.ui2 #hud.hb .hb-me img{display:block;height:calc(var(--hdr) + 4px);width:auto;margin-top:2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
-html.ui2 #hud.hb .hb-me em{position:absolute;right:calc(var(--hdr) * .02);top:58%;min-width:calc(var(--hdr) * .27);transform:translateY(-50%);font:800 12px/1 var(--head);color:#3a2405;text-align:center;text-shadow:0 1px 0 rgba(255,240,200,.6)}
-html.ui2 #hud.hb .hb-me[aria-current=page] img{filter:drop-shadow(0 0 7px rgba(255,200,90,.9))}
+html:is(.ui2,.ce) #hud.hb .hb-more{min-width:56px}
+html:is(.ui2,.ce) #hud.hb.nobell #bBell{display:none}
+html:is(.ui2,.ce) #hud.hb .hb-ib{width:var(--hit);height:var(--hit)}html:is(.ui2,.ce) #hud.hb .hb-ib .hb-gi{height:26px;width:26px}
+html:is(.ui2,.ce) #hud.hb .hb-me{width:max(var(--hit),calc(var(--hdr) - 2px));height:var(--hdr)}
+html:is(.ui2,.ce) #hud.hb .hb-me img{display:block;height:calc(var(--hdr) + 4px);width:auto;margin-top:2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+html:is(.ui2,.ce) #hud.hb .hb-me em{position:absolute;right:calc(var(--hdr) * .02);top:58%;min-width:calc(var(--hdr) * .27);transform:translateY(-50%);font:800 12px/1 var(--head);color:#3a2405;text-align:center;text-shadow:0 1px 0 rgba(255,240,200,.6)}
+html:is(.ui2,.ce) #hud.hb .hb-me[aria-current=page] img{filter:drop-shadow(0 0 7px rgba(255,200,90,.9))}
 /* expanded: the full bar, larger parts */
-html.ui2[data-mode=expanded] #hud.hb .hb-pill{height:52px;padding:0 8px 0 10px;gap:8px}
-html.ui2[data-mode=expanded] #hud.hb .hb-pill b{font-size:18px}
-html.ui2[data-mode=expanded] #hud.hb .hb-pill>img{width:28px;height:28px}
-html.ui2[data-mode=expanded] #hud.hb .hb-tab{min-width:84px;gap:4px}html.ui2[data-mode=expanded] #hud.hb.tight .hb-tab{min-width:70px}
-html.ui2[data-mode=expanded] #hud.hb .hb-pi,html.ui2[data-mode=expanded] #hud.hb .hb-gi{height:38px;max-width:58px}html.ui2[data-mode=expanded] #hud.hb .hb-gi{width:36px}
-html.ui2[data-mode=expanded] #hud.hb .hb-tab>span{font-size:14px}
-html.ui2[data-mode=expanded] #hud.hb .hb-title b{font-size:30px}html.ui2[data-mode=expanded] #hud.hb .hb-title small{font-size:12.5px}
-html.ui2[data-mode=regular] #hud.hb .hb-pi,html.ui2[data-mode=regular] #hud.hb .hb-gi{height:30px}
+html:is(.ui2,.ce)[data-mode=expanded] #hud.hb .hb-pill{height:52px;padding:0 8px 0 10px;gap:8px}
+html:is(.ui2,.ce)[data-mode=expanded] #hud.hb .hb-pill b{font-size:18px}
+html:is(.ui2,.ce)[data-mode=expanded] #hud.hb .hb-pill>img{width:28px;height:28px}
+html:is(.ui2,.ce)[data-mode=expanded] #hud.hb .hb-tab{min-width:84px;gap:4px}html:is(.ui2,.ce)[data-mode=expanded] #hud.hb.tight .hb-tab{min-width:70px}
+html:is(.ui2,.ce)[data-mode=expanded] #hud.hb .hb-pi,html:is(.ui2,.ce)[data-mode=expanded] #hud.hb .hb-gi{height:38px;max-width:58px}html:is(.ui2,.ce)[data-mode=expanded] #hud.hb .hb-gi{width:36px}
+html:is(.ui2,.ce)[data-mode=expanded] #hud.hb .hb-tab>span{font-size:14px}
+html:is(.ui2,.ce)[data-mode=expanded] #hud.hb .hb-title b{font-size:30px}html:is(.ui2,.ce)[data-mode=expanded] #hud.hb .hb-title small{font-size:12.5px}
+html:is(.ui2,.ce)[data-mode=regular] #hud.hb .hb-pi,html:is(.ui2,.ce)[data-mode=regular] #hud.hb .hb-gi{height:30px}
 /* compact: one short row; the crest is small, labels go first */
-html.ui2[data-mode=compact] #hud.hb .hb-crest{width:var(--hit)}
-html.ui2[data-mode=compact] #hud.hb .hb-pill{padding:0 4px 0 6px;gap:4px}
-html.ui2[data-mode=compact] #hud.hb .hb-plus{width:18px;height:18px}html.ui2[data-mode=compact] #hud.hb .hb-pg{width:12px;height:12px}
-html.ui2[data-mode=compact] #hud.hb .hb-pi,html.ui2[data-mode=compact] #hud.hb .hb-gi{height:26px}html.ui2[data-mode=compact] #hud.hb .hb-gi{width:26px}
-html.ui2[data-mode=compact] #hud.hb .hb-tm{left:32px;right:28px;bottom:6px}
+html:is(.ui2,.ce)[data-mode=compact] #hud.hb .hb-crest{width:var(--hit)}
+html:is(.ui2,.ce)[data-mode=compact] #hud.hb .hb-pill{padding:0 4px 0 6px;gap:4px}
+html:is(.ui2,.ce)[data-mode=compact] #hud.hb .hb-plus{width:18px;height:18px}html:is(.ui2,.ce)[data-mode=compact] #hud.hb .hb-pg{width:12px;height:12px}
+html:is(.ui2,.ce)[data-mode=compact] #hud.hb .hb-pi,html:is(.ui2,.ce)[data-mode=compact] #hud.hb .hb-gi{height:26px}html:is(.ui2,.ce)[data-mode=compact] #hud.hb .hb-gi{width:26px}
+html:is(.ui2,.ce)[data-mode=compact] #hud.hb .hb-tm{left:32px;right:28px;bottom:6px}
 
 /* the menu of a folded group, and the More drawer */
-html.ui2 .hb-menu{position:fixed;z-index:85;display:grid;gap:2px;min-width:200px;padding:6px;border-radius:12px;background:linear-gradient(170deg,#0b434b,#04242c);box-shadow:0 0 0 1px rgba(224,178,90,.6),0 12px 30px rgba(0,0,0,.6)}
-html.ui2 .hb-mi,html.ui2 .hb-di{display:flex;align-items:center;gap:12px;min-height:var(--hit);padding:4px 12px;border:0;border-radius:9px;background:none;color:var(--tx);font:700 var(--fs-body)/1.2 var(--head);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-html.ui2 .hb-mi:hover,html.ui2 .hb-di:hover{background:rgba(255,214,130,.1)}
-html.ui2 :is(.hb-mi,.hb-di):focus-visible{outline:2px solid #ffd27a;outline-offset:-2px}
-html.ui2 :is(.hb-mi,.hb-di)[aria-current=page]{background:linear-gradient(90deg,rgba(255,200,100,.2),transparent);color:var(--gold1)}
-html.ui2 :is(.hb-mi,.hb-di) :is(.hb-pi,.hb-gi){height:30px;width:36px;object-fit:contain;flex:none}
-html.ui2 .hb-di em{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:radial-gradient(#ffe7a0,#f4ac2c 70%);color:#2a1a05;font:800 12px/20px var(--text);font-style:normal;text-align:center}
-html.ui2 .hb-dr{display:grid;gap:14px}
-html.ui2 .hb-dg h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font:700 var(--fs-sm)/1.2 var(--title);color:var(--gold2);letter-spacing:.12em;text-transform:uppercase}
-html.ui2 .hb-dg h3 :is(.hb-pi,.hb-gi){height:20px;width:24px;object-fit:contain}
-html.ui2 .hb-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}
-html.ui2 .hb-di{background:rgba(2,18,22,.45);box-shadow:inset 0 0 0 1px rgba(224,178,90,.25)}
-html.ui2 .hb-soon{display:flex;align-items:center;gap:10px;margin:0;min-height:var(--hit);padding:6px 12px;border-radius:9px;background:rgba(2,18,22,.35);outline:1px dashed rgba(224,178,90,.3);outline-offset:-1px;color:var(--tx3);font:500 var(--fs-cap)/1.35 var(--text)}
-html.ui2 .hb-soon svg{width:22px;height:22px;flex:none;color:var(--gold3)}html.ui2 .hb-soon b{display:block;color:var(--tx2);font:700 var(--fs-sm)/1.3 var(--head)}
-html.ui2 .hb-cr{display:flex;align-items:center;justify-content:space-between;min-height:40px;border-bottom:1px solid rgba(224,178,90,.15);font:600 var(--fs-body)/1.2 var(--text)}
-html.ui2 .hb-en{display:grid;gap:10px}
-html.ui2 .hb-en .bh-h{margin:6px 0 0}
+html:is(.ui2,.ce) .hb-menu{position:fixed;z-index:85;display:grid;gap:2px;min-width:200px;padding:6px;border-radius:12px;background:linear-gradient(170deg,#0b434b,#04242c);box-shadow:0 0 0 1px rgba(224,178,90,.6),0 12px 30px rgba(0,0,0,.6)}
+html:is(.ui2,.ce) .hb-mi,html:is(.ui2,.ce) .hb-di{display:flex;align-items:center;gap:12px;min-height:var(--hit);padding:4px 12px;border:0;border-radius:9px;background:none;color:var(--tx);font:700 var(--fs-body)/1.2 var(--head);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html:is(.ui2,.ce) .hb-mi:hover,html:is(.ui2,.ce) .hb-di:hover{background:rgba(255,214,130,.1)}
+html:is(.ui2,.ce) :is(.hb-mi,.hb-di):focus-visible{outline:2px solid #ffd27a;outline-offset:-2px}
+html:is(.ui2,.ce) :is(.hb-mi,.hb-di)[aria-current=page]{background:linear-gradient(90deg,rgba(255,200,100,.2),transparent);color:var(--gold1)}
+html:is(.ui2,.ce) :is(.hb-mi,.hb-di) :is(.hb-pi,.hb-gi){height:30px;width:36px;object-fit:contain;flex:none}
+html:is(.ui2,.ce) .hb-di em{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:radial-gradient(#ffe7a0,#f4ac2c 70%);color:#2a1a05;font:800 12px/20px var(--text);font-style:normal;text-align:center}
+html:is(.ui2,.ce) .hb-dr{display:grid;gap:14px}
+html:is(.ui2,.ce) .hb-dg h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font:700 var(--fs-sm)/1.2 var(--title);color:var(--gold2);letter-spacing:.12em;text-transform:uppercase}
+html:is(.ui2,.ce) .hb-dg h3 :is(.hb-pi,.hb-gi){height:20px;width:24px;object-fit:contain}
+html:is(.ui2,.ce) .hb-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}
+html:is(.ui2,.ce) .hb-di{background:rgba(2,18,22,.45);box-shadow:inset 0 0 0 1px rgba(224,178,90,.25)}
+html:is(.ui2,.ce) .hb-soon{display:flex;align-items:center;gap:10px;margin:0;min-height:var(--hit);padding:6px 12px;border-radius:9px;background:rgba(2,18,22,.35);outline:1px dashed rgba(224,178,90,.3);outline-offset:-1px;color:var(--tx3);font:500 var(--fs-cap)/1.35 var(--text)}
+html:is(.ui2,.ce) .hb-soon svg{width:22px;height:22px;flex:none;color:var(--gold3)}html:is(.ui2,.ce) .hb-soon b{display:block;color:var(--tx2);font:700 var(--fs-sm)/1.3 var(--head)}
+html:is(.ui2,.ce) .hb-cr{display:flex;align-items:center;justify-content:space-between;min-height:40px;border-bottom:1px solid rgba(224,178,90,.15);font:600 var(--fs-body)/1.2 var(--text)}
+html:is(.ui2,.ce) .hb-en{display:grid;gap:10px}
+html:is(.ui2,.ce) .hb-en .bh-h{margin:6px 0 0}

@@ -1,7 +1,7 @@
 /* Design tokens of the new layout (mobile spec v1.0, Phase B). One place for type, spacing, touch sizes, colours, frames and safe areas.
-   The values are in CSS pixels of the real screen: nothing in the new layout is scaled. Everything here applies only with html.ui2,
+   The values are in CSS pixels of the real screen: nothing in the new layout is scaled. Everything here applies only with html:is(.ui2,.ce),
    so the old layout (the rollback) is untouched. The three modes come from fit.js (html[data-mode]). */
-html.ui2{
+html:is(.ui2,.ce){
   /* type: captions 12–14, body 14–16, headings 18–24 (spec §3). Nothing smaller than --fs-cap. */
   --fs-cap:12px;--fs-sm:13px;--fs-body:15px;--fs-lg:16px;--fs-h3:18px;--fs-h2:21px;--fs-h1:24px;
   --lh-tight:1.15;--lh:1.4;
@@ -33,9 +33,9 @@ html.ui2{
   /* how many card columns a grid aims for */
   --card-min:148px;
 }
-html.ui2[data-mode=compact]{--hdr:52px;--hdr-pad:6px;--card-min:132px;--sp5:16px;--sp6:24px}
-html.ui2[data-mode=regular]{--hdr:60px;--card-min:150px}
-html.ui2[data-mode=expanded]{--hdr:76px;--card-min:168px;--fs-body:16px;--fs-h1:28px;--fs-h2:23px}
+html:is(.ui2,.ce)[data-mode=compact]{--hdr:52px;--hdr-pad:6px;--card-min:132px;--sp5:16px;--sp6:24px}
+html:is(.ui2,.ce)[data-mode=regular]{--hdr:60px;--card-min:150px}
+html:is(.ui2,.ce)[data-mode=expanded]{--hdr:76px;--card-min:168px;--fs-body:16px;--fs-h1:28px;--fs-h2:23px}
 /* reduced motion: animations of the interface stop (the game's own effects follow the graphics setting) */
-@media (prefers-reduced-motion:reduce){html.ui2{--motion:0}}
-html.ui2.gfx-low,html.ui2.rm{--motion:0}
+@media (prefers-reduced-motion:reduce){html:is(.ui2,.ce){--motion:0}}
+html:is(.ui2,.ce).gfx-low,html:is(.ui2,.ce).rm{--motion:0}

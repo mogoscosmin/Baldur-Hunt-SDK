@@ -9,7 +9,7 @@ Object.assign(TEXT.en, { ui: {
   rar: { common: 'Common', uncommon: 'Uncommon', rare: 'Rare', epic: 'Epic', legendary: 'Legendary', mythic: 'Mythic', original: 'One of one' },
   gfx: 'Graphics', gfxP: 'Changes how much the screens draw: resolution, particles, water and shadows. It never changes rewards or difficulty.',
   gfxL: { low: 'Low', balanced: 'Balanced', high: 'High' }, gfxNote: { low: 'Saves battery and keeps the phone cool.', balanced: 'Sharp and smooth on most phones.', high: 'Full resolution and every effect.' },
-  layout: 'Layout', layoutP: 'The new layout is being tested. The classic layout stays available until the new one is finished.', layoutNew: 'New', layoutOld: 'Classic',
+  layout: 'Layout', layoutP: 'Classic Enhanced is the classic look made for this screen. Classic and New stay available while it is tested.', layoutNew: 'New', layoutOld: 'Classic', layoutCe: 'Enhanced',
   motion: 'Reduce motion', motionP: 'Fewer moving effects in menus.', on: 'On', off: 'Off', hand: 'Controls', handP: 'Which side the dig tools and the scan buttons sit on.', right: 'Right hand', left: 'Left hand'
 } });
 const UI = (() => {
@@ -84,12 +84,12 @@ const UI = (() => {
     el.innerHTML = `<div class="bh-set"><div><b>${t.gfx}</b><span class="bh-sub">${t.gfxP}</span><div class="bh-cap" data-gn>${t.gfxNote[g]}</div></div>${seg(t.gfx, Object.entries(t.gfxL), g)}</div>
       <div class="bh-set"><div><b>${t.motion}</b><span class="bh-sub">${t.motionP}</span></div>${seg(t.motion, [['0', t.off], ['1', t.on]], rm ? '1' : '0')}</div>
       <div class="bh-set"><div><b>${t.hand}</b><span class="bh-sub">${t.handP}</span></div>${seg(t.hand, [['0', t.right], ['1', t.left]], H.classList.contains('lh') ? '1' : '0')}</div>
-      <div class="bh-set"><div><b>${t.layout}</b><span class="bh-sub">${t.layoutP}</span></div>${seg(t.layout, [['2', t.layoutNew], ['1', t.layoutOld]], H.classList.contains('ui2') ? '2' : '1')}</div>`;
+      <div class="bh-set"><div><b>${t.layout}</b><span class="bh-sub">${t.layoutP}</span></div>${seg(t.layout, [['3', t.layoutCe], ['1', t.layoutOld], ['2', t.layoutNew]], String(window.UIV || 1))}</div>`;
     const [sg, sm, sh, sl] = el.querySelectorAll('.bh-seg'), pick = (s, v) => { for (const b of s.children) b.setAttribute('aria-checked', b.dataset.v === v); };
     sg.onclick = e => { const b = e.target.closest('button'); if (!b) return; gfxSet(b.dataset.v); pick(sg, b.dataset.v); el.querySelector('[data-gn]').textContent = t.gfxNote[b.dataset.v]; };
     sm.onclick = e => { const b = e.target.closest('button'); if (!b) return; try { localStorage.setItem('bh.rm', b.dataset.v); } catch (x) { } pick(sm, b.dataset.v); gfxApply(); };
     sh.onclick = e => { const b = e.target.closest('button'); if (!b) return; try { localStorage.setItem('bh.lh', b.dataset.v); } catch (x) { } pick(sh, b.dataset.v); gfxApply(); dispatchEvent(new Event('resize')); };
-    sl.onclick = e => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-checked') === 'true') return; pick(sl, b.dataset.v); setTimeout(() => window.setLayout && setLayout(b.dataset.v === '2'), 150); };
+    sl.onclick = e => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-checked') === 'true') return; pick(sl, b.dataset.v); setTimeout(() => window.setLayout && setLayout(b.dataset.v), 150); };
     for (const s of [sg, sm, sh, sl]) s.onkeydown = e => { if (!/Arrow(Left|Right)/.test(e.key)) return; const bs = [...s.children], i = bs.findIndex(b => b.getAttribute('aria-checked') === 'true'), n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.focus(); n.click(); };
     return el;
   }

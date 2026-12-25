@@ -3,7 +3,7 @@
 // the buttons work at once. Built on the same screen (#reveal, game.js frame) so the classic layout is unchanged.
 Object.assign(TEXT.en, { rv: { coll: 'Collection', island: '{n} of {m} relics found on {i}', quests: 'Quests', ready: '{n} ready to claim', open: 'Open the quests', next: 'Next', hunt: 'Keep hunting', museum: 'View in museum', work: 'Restore it', list: 'Sell on market' } });
 function revealWrap(kind, k, c) {
-  if (!window.UI2) return; const box = $('rBox'); if (!box || box.querySelector('.rinfo')) return;
+  if (!window.UI2 && window.UIV !== 3) return; const box = $('rBox'); if (!box || box.querySelector('.rinfo')) return;
   const art = box.querySelector('.art'), info = document.createElement('div'); info.className = 'rinfo';
   for (const el of [...box.children]) if (el !== art) info.append(el);
   box.append(info); box.classList.add('rv2');

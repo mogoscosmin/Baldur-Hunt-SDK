@@ -85,29 +85,29 @@ html.ui2:is([data-mode=compact],[data-mode=regular]) #field #dash .rd{min-width:
 /* ---------- Reward ----------
    Landscape: the relic and its light on the left, what it is and what it moved forward on the right; Keep hunting is always on screen
    (sticky at the foot of the column). The light starts at once; nothing waits for an animation. */
-html.ui2 #reveal{padding:calc(var(--sa-t)) var(--sa-r) var(--sa-b) var(--sa-l)}
-html.ui2 #rBox.rv2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:8px 24px;width:min(1100px,100%);min-height:100%;margin:0 auto;padding:12px 16px;box-sizing:border-box;text-align:left}
-html.ui2 #rBox.rv2 .art{justify-self:center;width:min(100%,calc(100dvh - 40px),420px);height:auto;aspect-ratio:1;margin:0}
-html.ui2 #rBox.rv2 .rinfo{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-height:calc(100dvh - 24px - var(--sa-t) - var(--sa-b));overflow:auto;overscroll-behavior:contain;padding-right:4px}
-html.ui2 #rBox.rv2 .rinfo>*{margin:0;max-width:100%}
-html.ui2 #rBox.rv2 .tag{font-size:13px;letter-spacing:.14em}
-html.ui2 #rBox.rv2 h2{font-size:var(--fs-h1);line-height:1.15}
-html.ui2 #rBox.rv2 p{font-size:var(--fs-body);line-height:1.4}
-html.ui2 #rBox.rv2 .ctag{width:min(360px,100%)}
-html.ui2 #rBox.rv2 .xpl{width:min(360px,100%)}
-html.ui2 #rBox.rv2 .rmore{display:grid;gap:10px;width:100%}
-html.ui2 #rBox.rv2 .rmore h3{margin:0 0 4px;font:700 12px/1.2 var(--title);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
-html.ui2 #rBox.rv2 .rq{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(90px,38%);align-items:center;gap:8px;font:500 13px/1.3 var(--text);color:var(--tx2)}
-html.ui2 #rBox.rv2 .rq .ic{width:20px;height:20px;color:var(--gold2)}
-html.ui2 #rBox.rv2 .rq .qp b{font-size:12px}
-html.ui2 #rBox.rv2 .rqb{margin-top:4px;min-height:var(--hit);font-size:14px}
-html.ui2 #rBox.rv2 .racts{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;width:100%;justify-content:flex-start;padding:8px 0 2px;background:linear-gradient(transparent,var(--r2,#052a31) 30%)}
-html.ui2 #rBox.rv2 .racts button{min-height:var(--hit);flex:1 1 140px;font-size:15px;padding:0 12px}
-html.ui2 #rBox.rv2 .racts #rOk{flex:2 1 180px}
-html.ui2[data-mode=compact] #rBox.rv2 h2{font-size:21px}
-html.ui2[data-mode=compact] #rBox.rv2 .piece{font-size:13px}
-@media (max-height:380px){html.ui2 #rBox.rv2 .rinfo>p:nth-of-type(2):empty{display:none}}
-html.ui2[data-mode=compact] #rBox.rv2 .racts button,html.ui2[data-mode=compact] #rBox.rv2 .racts #rOk{flex:1 1 calc(50% - 4px);font-size:14px;padding:0 8px}
+html:is(.ui2,.ce) #reveal{padding:calc(var(--sa-t)) var(--sa-r) var(--sa-b) var(--sa-l)}
+html:is(.ui2,.ce) #rBox.rv2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:8px 24px;width:min(1100px,100%);min-height:100%;margin:0 auto;padding:12px 16px;box-sizing:border-box;text-align:left}
+html:is(.ui2,.ce) #rBox.rv2 .art{justify-self:center;width:min(100%,calc(100dvh - 40px),420px);height:auto;aspect-ratio:1;margin:0}
+html:is(.ui2,.ce) #rBox.rv2 .rinfo{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-height:calc(100dvh - 24px - var(--sa-t) - var(--sa-b));overflow:auto;overscroll-behavior:contain;padding-right:4px}
+html:is(.ui2,.ce) #rBox.rv2 .rinfo>*{margin:0;max-width:100%}
+html:is(.ui2,.ce) #rBox.rv2 .tag{font-size:13px;letter-spacing:.14em}
+html:is(.ui2,.ce) #rBox.rv2 h2{font-size:var(--fs-h1);line-height:1.15}
+html:is(.ui2,.ce) #rBox.rv2 p{font-size:var(--fs-body);line-height:1.4}
+html:is(.ui2,.ce) #rBox.rv2 .ctag{width:min(360px,100%)}
+html:is(.ui2,.ce) #rBox.rv2 .xpl{width:min(360px,100%)}
+html:is(.ui2,.ce) #rBox.rv2 .rmore{display:grid;gap:10px;width:100%}
+html:is(.ui2,.ce) #rBox.rv2 .rmore h3{margin:0 0 4px;font:700 12px/1.2 var(--title);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+html:is(.ui2,.ce) #rBox.rv2 .rq{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(90px,38%);align-items:center;gap:8px;font:500 13px/1.3 var(--text);color:var(--tx2)}
+html:is(.ui2,.ce) #rBox.rv2 .rq .ic{width:20px;height:20px;color:var(--gold2)}
+html:is(.ui2,.ce) #rBox.rv2 .rq .qp b{font-size:12px}
+html:is(.ui2,.ce) #rBox.rv2 .rqb{margin-top:4px;min-height:var(--hit);font-size:14px}
+html:is(.ui2,.ce) #rBox.rv2 .racts{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;width:100%;justify-content:flex-start;padding:8px 0 2px;background:linear-gradient(transparent,var(--r2,#052a31) 30%)}
+html:is(.ui2,.ce) #rBox.rv2 .racts button{min-height:var(--hit);flex:1 1 140px;font-size:15px;padding:0 12px}
+html:is(.ui2,.ce) #rBox.rv2 .racts #rOk{flex:2 1 180px}
+html:is(.ui2,.ce)[data-mode=compact] #rBox.rv2 h2{font-size:21px}
+html:is(.ui2,.ce)[data-mode=compact] #rBox.rv2 .piece{font-size:13px}
+@media (max-height:380px){html:is(.ui2,.ce) #rBox.rv2 .rinfo>p:nth-of-type(2):empty{display:none}}
+html:is(.ui2,.ce)[data-mode=compact] #rBox.rv2 .racts button,html:is(.ui2,.ce)[data-mode=compact] #rBox.rv2 .racts #rOk{flex:1 1 calc(50% - 4px);font-size:14px;padding:0 8px}
 
 /* ---------- Pages (Museum, Inscriptions, Mythics, Workshop, Forge, Market, Shop, Profile, Quests) ----------
    Compact and regular: the banner becomes a strip (its painting stays as the strip's background), so the screen opens on its content;
@@ -231,82 +231,82 @@ html.ui2[data-mode=compact] #shop .crt :is(button,.g,.b){font-size:15px!importan
    Overview: the rank, name and XP on top; the explorer in the middle with the six gear slots on both sides; the gear bonuses beside.
    Gear: the same figure with the slot's details and upgrades beside it, and the cosmetics. Bag, Talismans, Progress, Stats and Settings
    each fill the screen and scroll inside. The tab row stays at the foot. */
-html.ui2[data-mode=compact] #me>.w{display:grid;grid-template-columns:minmax(0,1fr) min(300px,37vw);grid-template-rows:auto minmax(0,1fr) auto;gap:8px;height:calc(100dvh - var(--hh) - var(--sa-b));padding:6px 10px 6px;overflow:hidden;max-width:none}
-html.ui2[data-mode=compact] #me>.w>*{display:none;min-height:0;margin:0}
-html.ui2[data-mode=compact] #me>.w>.rim{display:block}
-html.ui2[data-mode=compact] #me .mnav{display:flex;grid-row:3;grid-column:1/-1;gap:6px}
-html.ui2[data-mode=compact] #me .mnav button{flex:1 1 0;min-width:0;min-height:var(--hit);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;font:600 13px/1.1 var(--head);border:1px solid #9b7a35;border-radius:8px;background:linear-gradient(#0c2a2c,#06191b);color:#e8d9b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.ui2[data-mode=compact] #me .mnav button[aria-pressed=true]{background:linear-gradient(#f0c46a,#b98a33);color:#2a1804;border-color:#f3cf7c}
-html.ui2[data-mode=compact] #me .mnav .ic{width:18px;height:18px;flex:none}
-@media (max-width:760px){html.ui2[data-mode=compact] #me .mnav button{flex-direction:column;gap:2px;font-size:12px;padding:2px}}
+html:is(.ui2,.ce)[data-mode=compact] #me>.w{display:grid;grid-template-columns:minmax(0,1fr) min(300px,37vw);grid-template-rows:auto minmax(0,1fr) auto;gap:8px;height:calc(100dvh - var(--hh) - var(--sa-b));padding:6px 10px 6px;overflow:hidden;max-width:none}
+html:is(.ui2,.ce)[data-mode=compact] #me>.w>*{display:none;min-height:0;margin:0}
+html:is(.ui2,.ce)[data-mode=compact] #me>.w>.rim{display:block}
+html:is(.ui2,.ce)[data-mode=compact] #me .mnav{display:flex;grid-row:3;grid-column:1/-1;gap:6px}
+html:is(.ui2,.ce)[data-mode=compact] #me .mnav button{flex:1 1 0;min-width:0;min-height:var(--hit);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;font:600 13px/1.1 var(--head);border:1px solid #9b7a35;border-radius:8px;background:linear-gradient(#0c2a2c,#06191b);color:#e8d9b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:is(.ui2,.ce)[data-mode=compact] #me .mnav button[aria-pressed=true]{background:linear-gradient(#f0c46a,#b98a33);color:#2a1804;border-color:#f3cf7c}
+html:is(.ui2,.ce)[data-mode=compact] #me .mnav .ic{width:18px;height:18px;flex:none}
+@media (max-width:760px){html:is(.ui2,.ce)[data-mode=compact] #me .mnav button{flex-direction:column;gap:2px;font-size:12px;padding:2px}}
 /* overview */
-html.ui2[data-mode=compact] #me[data-pv=ov] .mtop{display:grid;grid-row:1;grid-column:2;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding:6px 10px;min-height:0}
-html.ui2[data-mode=compact] #me .mtop .mbg{display:none}
-html.ui2[data-mode=compact] #me .mtop .mrk{width:44px}
-html.ui2[data-mode=compact] #me .mtop .mrk img{width:44px;height:auto}
-html.ui2[data-mode=compact] #me .mtop .mrk b{font-size:12px;min-width:22px;padding:1px 5px;bottom:-4px}
-html.ui2[data-mode=compact] #me .mtop .mwho{gap:2px;min-width:0}
-html.ui2[data-mode=compact] #me .mtop .mwho .eye{display:none}
-html.ui2[data-mode=compact] #me .mtop .mnick{font-size:17px;padding:0 4px;min-height:36px;width:100%}
-html.ui2[data-mode=compact] #me .mtop .mr{font-size:13px;margin:0}
-html.ui2[data-mode=compact] #me .mtop .q2{font-size:12px;margin:0;line-height:1.25}
-html.ui2[data-mode=compact] #me .mtop .mbigs{display:none}
-html.ui2[data-mode=compact] #me .mtop .mbigs>div{padding:4px 2px;min-height:0}
-html.ui2[data-mode=compact] #me .mtop .mbigs dd{font-size:16px;margin:0}
-html.ui2[data-mode=compact] #me .mtop .mbigs dt{font-size:12px;line-height:1.15}
-html.ui2[data-mode=compact] #me .mtop .mbigs .ic{width:16px;height:16px}
-@media (max-width:700px){html.ui2[data-mode=compact] #me[data-pv=ov] .mtop{grid-template-columns:44px minmax(0,1fr)}
-  html.ui2[data-mode=compact] #me .mtop .mbigs{display:none}
-  html.ui2[data-mode=compact] #me .mtop .mrk,html.ui2[data-mode=compact] #me .mtop .mrk img{width:44px}}
-html.ui2[data-mode=compact] #me:is([data-pv=ov],[data-pv=gear]) .mgr{display:contents}
-html.ui2[data-mode=compact] #me[data-pv=ov] .meq{display:block;grid-row:1/3;grid-column:1;position:relative;padding:6px;overflow:hidden}
-html.ui2[data-mode=compact] #me[data-pv=gear] .meq{display:block;grid-row:1/3;grid-column:1;position:relative;padding:6px;overflow:hidden}
-html.ui2[data-mode=compact] #me .meq>:where(h2,.q2,.talrow,#mSlot){display:none}
-html.ui2[data-mode=compact] #me .doll{position:relative;display:flex;justify-content:space-between;gap:8px;min-height:0;height:100%;margin:0}
-html.ui2[data-mode=compact] #me .doll>div:not(.fig){position:relative;z-index:1;display:grid;align-content:center;gap:6px;margin:0;width:min(150px,30%)}
-html.ui2[data-mode=compact] #me .doll>.fig{position:absolute;left:50%;bottom:0;top:0;height:100%;width:auto;aspect-ratio:1360/1049;translate:-50% 0;margin:0}
-html.ui2[data-mode=compact] #me .doll .eqs{grid-template-columns:36px minmax(0,1fr);gap:6px;min-height:var(--hit);padding:4px 6px}
-html.ui2[data-mode=compact] #me .doll .eqs .tile{width:36px;height:36px}
-html.ui2[data-mode=compact] #me .doll .eqs b{font-size:13px;line-height:1.15}
-html.ui2[data-mode=compact] #me .doll .eqs small{font-size:12px;line-height:1.15}
-html.ui2[data-mode=compact] #me[data-pv=ov] .meff{display:block;grid-row:2;grid-column:2;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px}
-html.ui2[data-mode=compact] #me .meff h2{font-size:15px;margin:0 0 4px!important}
-html.ui2[data-mode=compact] #me .meff .eff li{font-size:13px;padding:3px 0;min-height:0}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=ov] .mtop{display:grid;grid-row:1;grid-column:2;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding:6px 10px;min-height:0}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mbg{display:none}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mrk{width:44px}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mrk img{width:44px;height:auto}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mrk b{font-size:12px;min-width:22px;padding:1px 5px;bottom:-4px}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mwho{gap:2px;min-width:0}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mwho .eye{display:none}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mnick{font-size:17px;padding:0 4px;min-height:36px;width:100%}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mr{font-size:13px;margin:0}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .q2{font-size:12px;margin:0;line-height:1.25}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mbigs{display:none}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mbigs>div{padding:4px 2px;min-height:0}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mbigs dd{font-size:16px;margin:0}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mbigs dt{font-size:12px;line-height:1.15}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mbigs .ic{width:16px;height:16px}
+@media (max-width:700px){html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=ov] .mtop{grid-template-columns:44px minmax(0,1fr)}
+  html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mbigs{display:none}
+  html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mrk,html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mrk img{width:44px}}
+html:is(.ui2,.ce)[data-mode=compact] #me:is([data-pv=ov],[data-pv=gear]) .mgr{display:contents}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=ov] .meq{display:block;grid-row:1/3;grid-column:1;position:relative;padding:6px;overflow:hidden}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] .meq{display:block;grid-row:1/3;grid-column:1;position:relative;padding:6px;overflow:hidden}
+html:is(.ui2,.ce)[data-mode=compact] #me .meq>:where(h2,.q2,.talrow,#mSlot){display:none}
+html:is(.ui2,.ce)[data-mode=compact] #me .doll{position:relative;display:flex;justify-content:space-between;gap:8px;min-height:0;height:100%;margin:0}
+html:is(.ui2,.ce)[data-mode=compact] #me .doll>div:not(.fig){position:relative;z-index:1;display:grid;align-content:center;gap:6px;margin:0;width:min(150px,30%)}
+html:is(.ui2,.ce)[data-mode=compact] #me .doll>.fig{position:absolute;left:50%;bottom:0;top:0;height:100%;width:auto;aspect-ratio:1360/1049;translate:-50% 0;margin:0}
+html:is(.ui2,.ce)[data-mode=compact] #me .doll .eqs{grid-template-columns:36px minmax(0,1fr);gap:6px;min-height:var(--hit);padding:4px 6px}
+html:is(.ui2,.ce)[data-mode=compact] #me .doll .eqs .tile{width:36px;height:36px}
+html:is(.ui2,.ce)[data-mode=compact] #me .doll .eqs b{font-size:13px;line-height:1.15}
+html:is(.ui2,.ce)[data-mode=compact] #me .doll .eqs small{font-size:12px;line-height:1.15}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=ov] .meff{display:block;grid-row:2;grid-column:2;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px}
+html:is(.ui2,.ce)[data-mode=compact] #me .meff h2{font-size:15px;margin:0 0 4px!important}
+html:is(.ui2,.ce)[data-mode=compact] #me .meff .eff li{font-size:13px;padding:3px 0;min-height:0}
 /* gear: the figure with the slot panel and the cosmetics beside it */
-html.ui2[data-mode=compact] #me[data-pv=gear] .meq{display:contents}
-html.ui2[data-mode=compact] #me[data-pv=gear] .doll{grid-row:1/3;grid-column:1;padding:6px;border:1px solid rgba(214,166,88,.55);border-radius:8px;background:linear-gradient(#0b2427e6,#041416e6)}
-html.ui2[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk{display:grid;grid-row:1;grid-column:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
-html.ui2[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk .eqs{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2px;padding:4px;min-height:var(--hit)}
-html.ui2[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk .eqs .tile{width:32px;height:32px}
-html.ui2[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk .eqs b{font-size:12px}
-html.ui2[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk .eqs small{font-size:12px;line-height:1.1}
-html.ui2[data-mode=compact] #me[data-pv=gear] .meq>#mSlot{display:block;grid-row:2;grid-column:2;overflow-y:auto;overscroll-behavior:contain;font-size:13px;padding:8px 10px}
-html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot :is(h3,h4){font-size:15px}
-html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot button{min-height:var(--hit);font-size:14px}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] .meq{display:contents}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] .doll{grid-row:1/3;grid-column:1;padding:6px;border:1px solid rgba(214,166,88,.55);border-radius:8px;background:linear-gradient(#0b2427e6,#041416e6)}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk{display:grid;grid-row:1;grid-column:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk .eqs{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2px;padding:4px;min-height:var(--hit)}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk .eqs .tile{width:32px;height:32px}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk .eqs b{font-size:12px}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk .eqs small{font-size:12px;line-height:1.1}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] .meq>#mSlot{display:block;grid-row:2;grid-column:2;overflow-y:auto;overscroll-behavior:contain;font-size:13px;padding:8px 10px}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] #mSlot :is(h3,h4){font-size:15px}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] #mSlot button{min-height:var(--hit);font-size:14px}
 /* the other tabs fill the screen */
-html.ui2[data-mode=compact] #me[data-pv=bag] #mBag,html.ui2[data-mode=compact] #me[data-pv=tal] #mTal,html.ui2[data-mode=compact] #me[data-pv=set] .mset,html.ui2[data-mode=compact] #me[data-pv=stats] .mgr{display:block;grid-row:1/3;grid-column:1/-1;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px}
-html.ui2[data-mode=compact] #me[data-pv=stats] .mgr>.meq{display:none}
-html.ui2[data-mode=compact] #me[data-pv=stats] .mgr>.meff{display:block;columns:2 260px;column-gap:24px}
-html.ui2[data-mode=compact] #me[data-pv=prog] #mProg{display:block;grid-row:1/3;grid-column:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px}
-html.ui2[data-mode=compact] #me[data-pv=prog] .mpm{display:block;grid-row:1/3;grid-column:2;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px}
-html.ui2[data-mode=compact] #me[data-pv=set] .w>:is(.spanel,.acct){display:block}
-html.ui2[data-mode=compact] #me :is(#mBag,#mTal,#mProg,.mpm,.mset,.meff) h2{font-size:16px;margin:0 0 6px}
-html.ui2[data-mode=compact] #me :is(#mBag,#mTal,#mProg,.mpm,.mset) :is(p,li,small,span){font-size:max(12px,min(1em,14px))}
-html.ui2[data-mode=compact] #me .mset .row{display:flex;flex-wrap:wrap;gap:8px}
-html.ui2[data-mode=compact] #me .mset button,html.ui2[data-mode=compact] #me #mBag .btabs button{min-height:var(--hit);font-size:14px}
-html.ui2[data-mode=compact] #me #mBag .bagw{grid-template-columns:minmax(0,1fr) min(260px,36vw);gap:10px}
-html.ui2[data-mode=compact] #me #mBag #mDet{position:sticky;top:0;font-size:13px}
-html.ui2[data-mode=compact] #me[data-pv=gear] .meff{display:none}
-@media (max-width:700px){html.ui2[data-mode=compact] #me .doll>div:not(.fig){width:36%}
-  html.ui2[data-mode=compact] #me .doll .eqs{grid-template-columns:30px minmax(0,1fr);padding:3px 4px;gap:4px}
-  html.ui2[data-mode=compact] #me .doll .eqs .tile{width:30px;height:30px}
-  html.ui2[data-mode=compact] #me .doll .eqs b{font-size:12px}}
-html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot .opts{max-height:none;gap:6px}
-html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot .opts li{grid-template-columns:40px minmax(0,1fr);gap:8px;font-size:13px;padding:6px}
-html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot .opts .tile{width:40px;height:40px}
-html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot .opts b{font-size:14px}
-html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot .opts li>:last-child:not(:nth-child(2)){grid-column:1/-1;justify-self:stretch}
-html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot .opts .b{min-height:var(--hit);font-size:14px;width:100%}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=bag] #mBag,html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=tal] #mTal,html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=set] .mset,html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=stats] .mgr{display:block;grid-row:1/3;grid-column:1/-1;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=stats] .mgr>.meq{display:none}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=stats] .mgr>.meff{display:block;columns:2 260px;column-gap:24px}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=prog] #mProg{display:block;grid-row:1/3;grid-column:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=prog] .mpm{display:block;grid-row:1/3;grid-column:2;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=set] .w>:is(.spanel,.acct){display:block}
+html:is(.ui2,.ce)[data-mode=compact] #me :is(#mBag,#mTal,#mProg,.mpm,.mset,.meff) h2{font-size:16px;margin:0 0 6px}
+html:is(.ui2,.ce)[data-mode=compact] #me :is(#mBag,#mTal,#mProg,.mpm,.mset) :is(p,li,small,span){font-size:max(12px,min(1em,14px))}
+html:is(.ui2,.ce)[data-mode=compact] #me .mset .row{display:flex;flex-wrap:wrap;gap:8px}
+html:is(.ui2,.ce)[data-mode=compact] #me .mset button,html:is(.ui2,.ce)[data-mode=compact] #me #mBag .btabs button{min-height:var(--hit);font-size:14px}
+html:is(.ui2,.ce)[data-mode=compact] #me #mBag .bagw{grid-template-columns:minmax(0,1fr) min(260px,36vw);gap:10px}
+html:is(.ui2,.ce)[data-mode=compact] #me #mBag #mDet{position:sticky;top:0;font-size:13px}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] .meff{display:none}
+@media (max-width:700px){html:is(.ui2,.ce)[data-mode=compact] #me .doll>div:not(.fig){width:36%}
+  html:is(.ui2,.ce)[data-mode=compact] #me .doll .eqs{grid-template-columns:30px minmax(0,1fr);padding:3px 4px;gap:4px}
+  html:is(.ui2,.ce)[data-mode=compact] #me .doll .eqs .tile{width:30px;height:30px}
+  html:is(.ui2,.ce)[data-mode=compact] #me .doll .eqs b{font-size:12px}}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] #mSlot .opts{max-height:none;gap:6px}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] #mSlot .opts li{grid-template-columns:40px minmax(0,1fr);gap:8px;font-size:13px;padding:6px}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] #mSlot .opts .tile{width:40px;height:40px}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] #mSlot .opts b{font-size:14px}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] #mSlot .opts li>:last-child:not(:nth-child(2)){grid-column:1/-1;justify-self:stretch}
+html:is(.ui2,.ce)[data-mode=compact] #me[data-pv=gear] #mSlot .opts .b{min-height:var(--hit);font-size:14px;width:100%}
 
 /* ---------- Quests (new layout, every size) ----------
    Tabs on the left (Journey, Daily, Weekly, Story, Tutorial), the cards in the middle, the reward caps and reset times on the right.
@@ -409,13 +409,13 @@ html.ui2[data-mode=compact] #hall .trin .rw{grid-column:2/-1;display:flex;gap:10
 html.ui2[data-mode=compact] #hall .trin .rw .tcr{width:72px;height:72px;min-height:var(--hit)}
 html.ui2[data-mode=compact] #hall .trin .rw>span{font-size:12px}
 html.ui2[data-mode=compact] :is(#museum,#hall) .split>aside .tag2{font-size:12px;padding:2px 8px;max-width:100%}
-html.ui2 #rBox.rv2 .rinfo>:last-child{position:sticky;bottom:0;z-index:1;padding:8px 0 2px;background:linear-gradient(transparent,var(--r2,#052a31) 30%);width:100%}
-html.ui2 #rBox.rv2 .rinfo>:last-child :is(input,button){min-height:var(--hit)}
-html.ui2[data-mode=compact] #rBox.rv2 p{font-size:14px}
-html.ui2[data-mode=compact] #rBox.rv2 .xpl{font-size:15px}
+html:is(.ui2,.ce) #rBox.rv2 .rinfo>:last-child{position:sticky;bottom:0;z-index:1;padding:8px 0 2px;background:linear-gradient(transparent,var(--r2,#052a31) 30%);width:100%}
+html:is(.ui2,.ce) #rBox.rv2 .rinfo>:last-child :is(input,button){min-height:var(--hit)}
+html:is(.ui2,.ce)[data-mode=compact] #rBox.rv2 p{font-size:14px}
+html:is(.ui2,.ce)[data-mode=compact] #rBox.rv2 .xpl{font-size:15px}
 /* zone names that would overlap (views.js marksTidy): above the pin, or hidden when both places are taken */
-html.ui2 #marks .mk.up span{top:auto;bottom:calc(100% - .3rem)}
-html.ui2 #marks .mk.nl span{visibility:hidden}
+html:is(.ui2,.ce) #marks .mk.up span{top:auto;bottom:calc(100% - .3rem)}
+html:is(.ui2,.ce) #marks .mk.nl span{visibility:hidden}
 /* scan on the smallest phones: the zone's story stays left of the dashboard; the reward strip scrolls sideways instead of being cut */
 @media (max-width:700px){html.ui2[data-mode=compact] #field #fLine{max-width:calc(100vw - min(290px,51vw) - 100px)}
   html.ui2[data-mode=compact] #field #loot ul{overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none;flex-wrap:nowrap;scroll-snap-type:x mandatory}
@@ -427,7 +427,7 @@ html.ui2 #stone .insm span button[data-ins].on::before{background:#f0c46a;box-sh
 html.ui2 #stone .har{min-width:var(--hit);min-height:var(--hit)}
 html.ui2 .vt button{min-width:var(--hit);min-height:var(--hit)}
 html.ui2 #shop .hz,html.ui2 #market .hz{min-width:var(--hit);min-height:var(--hit)}
-html.ui2[data-mode=compact] #me .mtop .mnick{min-height:var(--hit)}
+html:is(.ui2,.ce)[data-mode=compact] #me .mtop .mnick{min-height:var(--hit)}
 html.ui2 #bSwap small{font-size:12px}
 html.ui2:is([data-mode=compact],[data-mode=regular]) :is(#shop,#museum,#hall,#stone,#quests) .split>.stack{min-width:0}
 html.ui2:is([data-mode=compact],[data-mode=regular]) #shop .tabs4{min-width:0;max-width:100%}
@@ -437,7 +437,7 @@ html.ui2:is([data-mode=compact],[data-mode=regular]) #quests :is(.qc2 .ql,.q2sid
 html.ui2:is([data-mode=compact],[data-mode=regular]) :is(#museum,#stone,#hall) .split>aside p{font-size:14px}
 html.ui2 #work .wkm .wbench :is(.note,.q2){font-size:14px}
 html.ui2 #forge .fgn .fx-det p{font-size:14px}
-html.ui2[data-mode=compact] #me .meff .eff li{font-size:14px}
+html:is(.ui2,.ce)[data-mode=compact] #me .meff .eff li{font-size:14px}
 html.ui2[data-mode=compact] #shop .crt p{font-size:14px!important}
 /* expanded (desktops, and tablets of 1100 × 600 and more, which are touched): the controls keep 48 px, the fine print 12 px */
 html.ui2[data-mode=expanded] .page :is(.hero .btns button,.tabs4>button,.tools :is(input.in,select.in),.arr,.ob,.mtabs button){min-height:var(--hit)}

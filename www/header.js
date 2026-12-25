@@ -26,7 +26,7 @@ const NAV = (() => {
     { id: 'shop', icon: 'shop', p: 8, items: [{ id: 'bShop', k: 'shop', icon: 'shop', go: go(() => openShop()), on: v => v === 'shop' }] },
     { id: 'profile', icon: 'profile', p: 10, items: [{ id: 'bMe', k: 'prof', icon: 'profile', go: go(() => openMe()), on: v => v === 'me' }] }
   ];
-  return { groups: G, add(g, item) { const x = G.find(q => q.id === g); if (x && !x.items.some(i => i.id === item.id)) x.items.push(item); if (window.UI2 && typeof hudPaint === 'function') hudPaint(); }, find: id => { for (const g of G) for (const i of g.items) if (i.id === id) return [g, i]; return [] } };
+  return { groups: G, add(g, item) { const x = G.find(q => q.id === g); if (x && !x.items.some(i => i.id === item.id)) x.items.push(item); if ((window.UI2 || window.UIV === 3) && typeof hudPaint === 'function') hudPaint(); }, find: id => { for (const g of G) for (const i of g.items) if (i.id === id) return [g, i]; return [] } };
 })();
 const HDR = (() => {
   const PIC = { explore: 1, museum: 1, inscriptions: 1, mythics: 1, workshop: 1, forge: 1, market: 1, shop: 1 };
@@ -87,7 +87,7 @@ const HDR = (() => {
     requestAnimationFrame(() => { fit(); tick(); });
   }
   function click(e) {
-    if (!window.UI2) return;
+    if (!window.UI2 && window.UIV !== 3) return;
     const gt = e.target.closest('[data-gt]'); if (gt) { e.stopPropagation(); groupMenu(gt); return; }
       const b = e.target.closest('button'); if (!b) return;
       if (b.id === 'bMore') { e.stopPropagation(); audio(); drawer(); return; }

@@ -1,0 +1,31 @@
+/* The first-session tutorial (qpage.js tutPaint), in every layout (Phase D). Sizes are real screen pixels: in the classic layout the page
+   is drawn on a larger virtual screen and shrunk by --vz, so its pixels are divided by it; elsewhere --vz is not set. */
+#coach[data-at]{--p:calc(1px / var(--vz, 1));position:fixed;height:auto!important;z-index:81;transform:none!important;right:auto!important;bottom:auto!important;
+  width:min(calc(380 * var(--p)), calc(100vw - 20 * var(--p)))!important;max-height:calc(100dvh - 20 * var(--p));overflow:auto;
+  padding:calc(12 * var(--p)) calc(16 * var(--p)) calc(12 * var(--p))!important;display:grid;gap:calc(8 * var(--p))!important;
+  background:linear-gradient(180deg,rgba(7,36,39,.985),rgba(3,19,21,.985));border:calc(1.5 * var(--p)) solid #d9a94e;border-radius:calc(12 * var(--p));
+  box-shadow:0 calc(8 * var(--p)) calc(28 * var(--p)) rgba(0,0,0,.7),inset 0 0 0 calc(1 * var(--p)) rgba(255,220,150,.12);transition:left .2s,top .2s}
+#coach[data-at] .tn{margin:0;font:700 calc(13 * var(--p))/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:#d9b46a}
+#coach[data-at]>b{display:flex;align-items:center;gap:calc(8 * var(--p));font:700 calc(18 * var(--p))/1.2 var(--head)!important;color:#ffd77a}
+#coach[data-at]>b .ic{width:calc(22 * var(--p));height:calc(22 * var(--p));flex:none}
+#coach[data-at] ul{margin:0;padding:0;list-style:none;display:grid;gap:calc(6 * var(--p))}
+#coach[data-at] li{position:relative;padding-left:calc(18 * var(--p));font:500 calc(16 * var(--p))/1.4 var(--text)!important;color:#f7f3e8}
+#coach[data-at] li::before{content:"";position:absolute;left:calc(2 * var(--p));top:.6em;width:calc(7 * var(--p));height:calc(7 * var(--p));border-radius:50%;background:#e9b95e}
+#coach[data-at]>div{display:flex;gap:calc(8 * var(--p));align-items:center;justify-content:flex-start;flex-wrap:wrap}
+#coach[data-at]>div .sp{flex:1}
+#coach[data-at] button{min-height:calc(48 * var(--p))!important;padding:0 calc(16 * var(--p))!important;font-size:calc(15 * var(--p))!important;display:inline-flex;align-items:center;gap:calc(6 * var(--p))}
+#coach[data-at] button .ic{width:calc(16 * var(--p));height:calc(16 * var(--p))}
+@media (max-height:420px){#coach[data-at]{width:min(calc(400 * var(--p)), 52vw)!important}}
+/* the frame round what the note explains; the rest of the screen dims a little; it never takes a tap */
+#tutHl{position:fixed;z-index:80;pointer-events:none;border-radius:14px;box-shadow:0 0 0 3px #ffd77a,0 0 22px 6px rgba(255,196,80,.75),0 0 0 100vmax rgba(1,10,12,.42);transition:left .2s,top .2s,width .2s,height .2s;animation:tutHl 1.6s ease-in-out infinite alternate}
+#tutHl[hidden]{display:none}
+@keyframes tutHl{to{box-shadow:0 0 0 3px #ffe7a8,0 0 34px 10px rgba(255,206,100,.9),0 0 0 100vmax rgba(1,10,12,.42)}}
+@media (prefers-reduced-motion:reduce){#tutHl{animation:none;transition:none}#coach[data-at]{transition:none}}
+html.rm #tutHl{animation:none}
+/* phones held sideways: one wide, low note — counter and title on the left, the buttons on the right, the lines below */
+#coach.tbar[data-at]{width:min(calc(660 * var(--p)), calc(100vw - 20 * var(--p)))!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tn bt" "ti bt" "ul ul";column-gap:calc(14 * var(--p));row-gap:calc(4 * var(--p))!important;padding:calc(10 * var(--p)) calc(14 * var(--p))!important}
+#coach.tbar[data-at] .tn{grid-area:tn}
+#coach.tbar[data-at]>b{grid-area:ti}
+#coach.tbar[data-at] ul{grid-area:ul;gap:calc(2 * var(--p));margin-top:calc(2 * var(--p))}
+#coach.tbar[data-at]>div{grid-area:bt;flex-wrap:nowrap;align-self:center}
+#coach.tbar[data-at]>div .sp{display:none}
