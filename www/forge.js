@@ -47,7 +47,7 @@ function openForge(sel) {
     <span class="fx-made" aria-live="polite">${made ? `${cutPic(o.w, o.k, true)}<b>${F.out}: ${name(o.w, o.k)}</b>` : ''}</span></div>`;
   const list = `<h2 class="fx-t">${ic('tools')}${F.rec}<span class="fx-cnt">${L.length}</span></h2><p class="fx-sub">${F.recL}</p><div class="fx-rows">${L.map(row).join('')}</div>`;
   const foot = `${F.foot} <b>${F.mine.replace('{n}', S.stat.forged || 0)}</b>`;
-  $('forge').classList.toggle('wfull', FG.wide = matchMedia('(min-width:1100px)').matches);
+  $('forge').classList.toggle('wfull', FG.wide = roomWide());
   const el = FG.wide
     ? page('forge', `<div class="fgx" role="region" aria-label="${F.t}"><h1 class="sr">${F.t}</h1><div class="fx-list">${list}</div>${mid}<aside class="fx-det" id="fDet">${det}</aside><p class="fx-foot">${foot}</p></div>`)
     : page('forge', `<div class="hero whero">${titleBox(t('eco'), F.t, F.caps, F.txt)}</div><ol class="steps">${F.steps.map(([i, a, b], n) => `<li class="card">${ic(i)}<span><b>${n + 1}. ${a}</b>${b}</span></li>`).join('')}</ol>
@@ -71,4 +71,6 @@ function wireForge(el, o, fee) {
     }
   };
 }
-addEventListener('resize', () => { if (view === 'forge' && FG.wide !== matchMedia('(min-width:1100px)').matches) openForge(); });
+addEventListener('resize', () => { if (view === 'forge' && FG.wide !== roomWide()) openForge(); });
+
+addEventListener('uimode', () => { if (view === 'forge' && FG.wide !== roomWide()) openForge(); });

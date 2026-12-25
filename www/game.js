@@ -213,13 +213,13 @@ function finish() {
 /* ---------- finds ---------- */
 // On the reward screen a painted relic comes from its own large picture (img-c22ee04e/cut), the others are drawn.
 const bigArt = (k, m) => { if (!(k in PAINT)) return copy(relicArt(k, m, 512)); const i = new Image(); i.src = `img-c22ee04e/cut/${k}.webp`; i.alt = ''; i.decoding = 'async'; return i; };
-function frame(html, color, art) { $('reveal').style.setProperty('--rc', color); show('reveal'); $('rBox').innerHTML = html; if (art) $('rBox').querySelector('.art').append(art); $('reveal').scrollTop = 0; }
+function frame(html, color, art) { $('reveal').style.setProperty('--rc', color); show('reveal'); $('rBox').innerHTML = html; $('rBox').classList.remove('rv2'); if (art) $('rBox').querySelector('.art').append(art); $('reveal').scrollTop = 0; if (typeof revealWrap === 'function') requestAnimationFrame(() => revealWrap('other')); }
 const sells = k => RELICS[k].r !== 'original';
 const xpLine = n => { const l = lvOf(S.xp), a = xpAt(l), b = xpAt(l + 1); return `<div class="xpl"><b>+${n} XP</b><span>${t('lvN', { n: l })}</span>${bar((S.xp - a) / (b - a))}</div>`; };
 function revealFind(k, c, up, dup, first, why = '', xp = 0) {
   const r = RELICS[k], x = relTx(k), v = worth(S.world, k, c); back = 'field';
   frame(`<div class="art"><div id="rays"></div></div><span class="tag">${t(r.r)}</span><h2>${x[0]}</h2><p>${x[1]}</p><p>${why}</p>${condTag(c)}<p>${t(dup ? 'dup' : 'firstOne')} ${t('worthNow', { v: num(v) })}</p>${r.f && first ? `<div class="piece">${fragCut(S.world, r.s)}<span><b>${fragName(S.world, r.s)}</b><br><i>“${stoneTx(S.world, r.s)[1]}”</i><br>${t('fragGot')}</span></div>` : ''}${xp ? xpLine(xp) : ''}${up.map(u => `<p class="up">${u}</p>`).join('')}<div class="row mid"><button class="g" id="rOk">${t('keepIt')}</button><button class="b" id="rSell">${t('sellNow')}</button></div>`, hue[r.r], bigArt(r.k, r.m)); chord(r.r); buzz([20, 40, 60]);
-  $('rOk').onclick = onward; $('rSell').onclick = () => askLot([k], '', S.world, onward); $('rOk').focus({ preventScroll: true });
+  $('rOk').onclick = onward; $('rSell').onclick = () => askLot([k], '', S.world, onward); if (typeof revealWrap === 'function') revealWrap('find', k, c); $('rOk').focus({ preventScroll: true });
 }
 const chaChing = () => { tone(1320, 0, .18, .08, 'triangle'); tone(1760, .07, .35, .09, 'triangle'); };
 function revealJunk(j, up = []) { back = 'field'; frame(`<div class="art"></div><span class="tag" style="color:#cbb7a6">${t('junk')}</span><h2>${JUNK[j][S.lang]}</h2><p>${t('junkLine', { n: scrapPer() })}</p>${xpLine(XP.scrap)}${up.map(u => `<p class="up">${u}</p>`).join('')}<div class="row mid"><button class="g" id="rOk">${t('toss')}</button></div>`, '#6d5a4c', bigArt(JUNK[j].k, JUNK[j].m || 'iron')); tone(160, 0, .3, .12, 'square'); $('rOk').onclick = onward; $('rOk').focus({ preventScroll: true }); }

@@ -17,10 +17,12 @@ const MAP = {
   load(i) { const e = this.els[i]; if (e && !e.m.src) e.m.src = e.P.src; },
   // Another island becomes the current one while the view stays where it is.
   settle(i) { const O = this.O, N = ISLES[i], s = this.cs; this.set(i); this.x += (N.x - O.x) * s; this.y += (N.y - O.y) * s; this.xT = this.x; this.yT = this.y; this.place(); },
-  wide: () => innerWidth > 1000,   // the same limit as in the style sheets
+  wide: () => window.UI2 ? document.documentElement.dataset.mode === 'expanded' : innerWidth > 1000,   // the same limit as in the style sheets (new layout: the expanded mode)
   // Where the current island sits in each view, in the proportions of the design.
   fit() {
     const w = innerWidth, h = innerHeight, q = UNIT / 1188, big = this.wide(), top = $('hud').offsetHeight || 60;
+    // New layout, phones and small tablets: the whole island fits in the space the panels leave free (views.js mapFree), so no pin is under a panel.
+    if (window.UI2 && !big && !this.intro && typeof mapFree === 'function') { const f = mapFree(), fw = Math.max(80, f.r - f.l), fh = Math.max(80, f.b - f.t), W = Math.min(fw * .98, fh / .93 * q); return { cx: (f.l + f.r) / 2, cy: (f.t + f.b) / 2 + .0175 * W / q, w: W }; }
     if (big) {
       // The land runs from 3% to 93.5% of the picture's height. Its peaks stay clear of the top bar, and its shore of the cards below: it moves down first, and gets a little smaller only where there is no room.
       const b = this.intro ? { cx: w * .688, cy: Math.max(h * .375, top + 10), w: Math.min(w * .617, h * .632 * q) } : { cx: w * .478, cy: h * .425, w: Math.min(w * .60, h * .66 * q) }, up = top * 1.15 + 4;
@@ -32,7 +34,7 @@ const MAP = {
   // On the front page the map keeps its own place and size, but it can still be dragged.
   resize(now) { const b = this.fit(); this.base = b; if (now || !this.on) { this.z = this.zT; this.x = this.xT; this.y = this.yT; this.on = true; } const c = this.fx; c.width = innerWidth; c.height = innerHeight; SEA.resize(); this.look(this.focus); this.place(); },
   unit(z = this.zT) { return this.base.w / UNIT * (this.intro ? 1 : z); },
-  look(i) { this.focus = i; if (this.wide() || this.intro) { if (i < 0 || this.intro) return; if (Math.hypot(this.xT, this.yT) > innerWidth * .5) this.back(); } else if (i >= 0) { const s = this.unit() * this.O.k, [px, py] = this.P.at[i]; this.xT = innerWidth * .5 - this.base.cx - (px - this.P.w / 2) * s; this.yT = innerHeight * .27 - this.base.cy - (py - this.P.h / 2) * s; } },
+  look(i) { this.focus = i; if (this.wide() || this.intro) { if (i < 0 || this.intro) return; if (Math.hypot(this.xT, this.yT) > innerWidth * .5) this.back(); } else if (i >= 0) { const s = this.unit() * this.O.k, [px, py] = this.P.at[i]; const f = window.UI2 && typeof mapFree === 'function' ? mapFree() : null, cx = f ? (f.l + f.r) / 2 : innerWidth * .5, cy = f ? (f.t + f.b) / 2 : innerHeight * .27; this.xT = cx - this.base.cx - (px - this.P.w / 2) * s; this.yT = cy - this.base.cy - (py - this.P.h / 2) * s; } },
   pan(dx, dy) { this.xT += dx; this.yT += dy; this.clampPan(); this.x = this.xT; this.y = this.yT; },
   // Closer or further around a point on the screen, so the place under the mouse stays there.
   zoom(k, px = innerWidth / 2, py = innerHeight / 2) { if (this.intro) return; const z = this.zT; this.zT = clamp(z * k, this.wide() ? .42 : .3, 2.6); const f = this.zT / z; this.xT = px - this.base.cx - (px - this.base.cx - this.xT) * f; this.yT = py - this.base.cy - (py - this.base.cy - this.yT) * f; this.clampPan(); },

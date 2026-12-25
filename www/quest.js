@@ -74,9 +74,12 @@ function makeQuests(H) {
   // H: { rng(seed) → () ⇒ [0,1), has(st, 'solved@0' | 'ended@0' | 'open@1') }
   const DAY = 864e5, dayOf = ms => Math.floor(ms / DAY), weekOf = ms => Math.floor((dayOf(ms) + 3) / 7);   // weeks start on Monday (UTC)
   const REW = ['xp', 'en', 'kits', 'restore', 'junk', 'cos'], int = (v, a, b) => Math.max(a, Math.min(b, Math.round(+v || 0)));
-  const EV = /^[a-zA-Z]+(@\d{1,2}(\.\d{1,2})?)?$/;
+  // An objective is one of the events the game really counts (core.mjs questEvents, plus zoneD and zoneW), with an optional map or map.zone;
+  // anything else could never be completed, so it is dropped like a malformed quest.
+  const KNOWN = new Set(['find', 'careful', 'newRelic', 'set', 'original', 'scrap', 'restore', 'whole', 'dig', 'scan', 'deep', 'zoneD', 'zoneW', 'enter', 'frag', 'solve', 'secret', 'forge', 'salvage', 'talisman']);
+  const EV0 = /^([a-zA-Z]+)(@\d{1,2}(\.\d{1,2})?)?$/, EV = { test: e => { const m = EV0.exec(e || ''); return !!m && KNOWN.has(m[1]); } };
   // A reward keeps only what quests may give: no Gems, nothing unknown, no huge numbers.
-  const rew = r => { const o = {}; for (const k of REW) if (r && r[k] != null) o[k] = k === 'cos' ? String(r[k]).slice(0, 24) : int(r[k], 0, k === 'xp' ? 5000 : k === 'en' ? 60 : 20); return o; };
+  const COS = /^glow[PMSL]$/, rew = r => { const o = {}; for (const k of REW) if (r && r[k] != null && (k !== 'cos' || COS.test(String(r[k])))) o[k] = k === 'cos' ? String(r[k]) : int(r[k], 0, k === 'xp' ? 5000 : k === 'en' ? 60 : 20); return o; };
   const quest = q => q && typeof q.id === 'string' && EV.test(q.ev || '') ? { id: q.id.slice(0, 40), ev: q.ev, n: int(q.n, 1, 1000), r: rew(q.r) } : null;
   const task = q => q && EV.test(q.ev || '') ? { ev: q.ev, n: int(q.n, 1, 1000) } : null;
   // The definitions in force: the built-in ones, or those set in the Economy Control Center (econ.config.quests), checked the same way.

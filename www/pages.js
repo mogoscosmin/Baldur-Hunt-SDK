@@ -11,6 +11,11 @@ const viewBtns = st => `<span class="vt">${['grid', 'list'].map(v => `<button da
 const pgList = (k, p) => { if (k <= 7) return [...Array(k).keys()]; const keep = new Set([0, k - 1, p - 1, p, p + 1].filter(i => i >= 0 && i < k)), out = []; let last = -1; for (let i = 0; i < k; i++) if (keep.has(i)) { if (i - last > 1) out.push(-1); out.push(i); last = i; } return out; };
 // Phones held sideways (fit.js): grids show one row of cards, turned with the arrows at their sides or a swipe.
 const PH = () => document.documentElement.classList.contains('scaled');
+// the phone composition of a screen (from the landscape mockups): the classic layout on phones, or the new layout below the desktop size
+// the painted Workshop and Forge rooms carry their controls inside the picture, scaled with it; the new layout keeps them only on wide
+// desktops, where that scale keeps their text at 12 px or more, and otherwise puts the controls in panels beside the picture
+const roomWide = () => window.UI2 ? document.documentElement.dataset.mode === 'expanded' && innerWidth >= 1560 : matchMedia('(min-width:1100px)').matches;
+const PHL = () => PH() || (!!window.UI2 && document.documentElement.dataset.mode !== 'expanded');
 const pager = (st, n, per) => { const k = Math.ceil(n / per); if (k < 2) return ''; st.p = Math.min(st.p, k - 1); return `<div class="pager"><button data-p="${Math.max(0, st.p - 1)}" aria-label="‹">${ic('left')}</button>${pgList(k, st.p).map(i => i < 0 ? '<i class="pgx">…</i>' : `<button data-p="${i}" ${i === st.p ? 'aria-current="page"' : ''}>${i + 1}</button>`).join('')}<button data-p="${Math.min(k - 1, st.p + 1)}" aria-label="›">${ic('right')}</button></div>`; };
 // Typing repaints only the list, so the search box keeps its focus.
 function bindList(m, st, paint) { const set = e => { const f = e.target.dataset.f; if (!f) return; if (e.target.type === 'checkbox') { const v = e.target.value; st[f] = e.target.checked ? [...st[f], v] : st[f].filter(q => q !== v); } else st[f] = e.target.value; st.p = 0; paint(); }; m.oninput = set; return b => { const d = b.dataset; if (d.v && !d.f) { st.v = d.v; for (const q of m.querySelectorAll('[data-v]')) q.setAttribute('aria-pressed', q.dataset.v === d.v); paint(); return true; } if (d.p != null) { st.p = +d.p; paint(); return true; } }; }

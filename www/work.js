@@ -35,7 +35,7 @@ function openWork(to) {
     <button class="g wgo" id="wGo" ${funds() < fee && ECON.pay ? 'disabled' : ''}>${ic('tools')}${m.go.replace('{v}', num(fee))}</button>${S.restore ? `<button class="b" id="wKit">${ic('boxes')}${m.kit.replace('{p}', KIT_MEND).replace('{n}', S.restore)}</button>` : `<p class="q2"><button class="lnk" data-shop="tools">${m.buyKit}</button></p>`}${funds() < fee ? `<p class="note">${t('poor')}</p>` : ''}`}
     <ol class="wlog" aria-live="polite">${WK.log.map(q => `<li>${q}</li>`).join('')}</ol>`; };
   // On a wide screen the workshop is the painted room itself: everything sits where the picture has its panels (positions in its own pixels, 1672 × 941).
-  $('work').classList.toggle('wfull', WK.wide = matchMedia('(min-width:1100px)').matches);
+  $('work').classList.toggle('wfull', WK.wide = roomWide());
   if (WK.wide) {
     const r0 = o ? WORLDS[o.w].relics[o.k] : null, coin = '<img class="coin" src="img-c22ee04e/gem.webp" alt="">';
     const head = () => { if (!o) return `<p class="wx-none">${hurt.length ? m.none : m.noHurt}</p>`; const r = r0, P = WK.prec, fee = mendFee(o.w, o.k, P), v = r.r === 'original' ? 0 : worth(o.w, o.k, o.c), full = o.c >= 100, T = P ? PREC : MEND;
@@ -76,7 +76,7 @@ function wireWork(el, o, open) {
   };
 }
 // Crossing the width where the page changes shape draws it again.
-addEventListener('resize', () => { if (view === 'work' && WK.wide !== matchMedia('(min-width:1100px)').matches) openWork(); });
+addEventListener('resize', () => { if (view === 'work' && WK.wide !== roomWide()) openWork(); });
 
 /* ---------- the swirl around the relic on the table ---------- */
 // Ribbons of cyan light wind around the piece; the half of each turn behind it is drawn on a canvas under the picture, the half in front on one over it.
@@ -108,3 +108,5 @@ function swirl(on) {
   };
   SW.last = 0; SW.raf = requestAnimationFrame(draw);
 }
+
+addEventListener('uimode', () => { if (view === 'work' && WK.wide !== roomWide()) openWork(); });

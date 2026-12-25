@@ -1,0 +1,456 @@
+/* Phase C: the game's screens in the new layout (html.ui2), one section per screen. The classic layout is not touched.
+   Compact = phones held sideways; regular = large phones and small tablets; expanded keeps the desktop arrangement. */
+
+/* ---------- Maps ----------
+   The island fills the space left free by the panels (plate.js fit, mapFree in views.js), so no pin sits under a panel.
+   Compact and regular: the four map tabs become a column of 48 px buttons on the left; the island choice is a short bar at the bottom;
+   the exploration bar moves to the Progress tab; a picked zone opens its panel on the right, with Scan and Excavate and their costs
+   always at its foot. */
+html.ui2:is([data-mode=compact],[data-mode=regular]) #explore .xl{position:absolute;left:calc(var(--sa-l) + 6px)!important;right:auto;top:calc(var(--hh) + 8px)!important;width:auto!important;padding:0;pointer-events:none}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #explore .tit{display:none}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #explore .xm{display:grid;grid-auto-flow:row;gap:6px;width:auto;margin:0;padding:0;overflow:visible;pointer-events:auto}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #explore .xm button{justify-content:flex-start;gap:8px;min-height:var(--hit);height:var(--hit);padding:0 12px;font-size:14px;white-space:nowrap}
+html.ui2[data-mode=compact] #explore .xm button{width:var(--hit);padding:0;justify-content:center}
+html.ui2[data-mode=compact] #explore .xm button>span{display:none}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #explore .xm .ic{width:22px;height:22px;flex:none}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #hop{left:calc(var(--sa-l) + (100% - var(--sa-l) - var(--sa-r) - var(--site-w,0px)) / 2);bottom:calc(var(--sa-b) + 6px);translate:-50% 0;max-width:min(380px,calc(100% - 140px));min-height:var(--hit);padding:3px;gap:6px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #hop .har{width:42px;height:42px;min-width:42px;border:3px solid transparent;background-clip:padding-box;box-sizing:content-box}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #hop .hm{font-size:14px;line-height:1.2}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #hop .hm small,html.ui2:is([data-mode=compact],[data-mode=regular]) #hop .hm span{font-size:12px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #explore #bar{display:none}
+html.ui2:is([data-mode=compact],[data-mode=regular]).picked{--site-w:calc(min(340px,44vw) + 12px)}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #site{left:auto!important;right:calc(var(--sa-r) + 6px);top:calc(var(--hh) + 6px);bottom:calc(var(--sa-b) + 6px);width:min(340px,44vw);max-height:none;padding:6px;display:flex;flex-direction:column}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #site .scr{padding:0 10px 4px;gap:6px;font-size:14px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #site .im{height:64px;margin-bottom:-18px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #site h2{font-size:19px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #site :is(p,.kind,.tiersl span,h3){font-size:13px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #site .rews .tile{width:48px;height:48px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #site .acts{grid-template-columns:1fr 1fr;gap:6px;padding:6px 4px 2px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #site .acts button{min-height:var(--hit);padding:2px 6px;font-size:15px;gap:6px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #site .acts button small{font-size:12px;white-space:nowrap}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #site .x,html.ui2:is([data-mode=compact],[data-mode=regular]) #site #sX{width:var(--hit);height:var(--hit)}
+/* pins: the touch area is 48 px whatever the drawing; the selected one is lifted above its neighbours */
+html.ui2 #marks .mk{min-width:var(--hit);min-height:var(--hit)}
+html.ui2 #marks .mk[aria-pressed=true]{z-index:3}
+html.ui2[data-mode=compact] #explore .xm button{clip-path:none;border-radius:12px;background:linear-gradient(#0d4c55,#06303a);box-shadow:inset 0 0 0 1.5px #b88d3f,0 2px 6px rgba(0,0,0,.45)}
+html.ui2[data-mode=compact] #explore .xm button.g,html.ui2[data-mode=compact] #explore .xm button[aria-pressed=true]{background:linear-gradient(#f6d98e,#c8933c);color:#2a1a05}
+html.ui2[data-mode=compact] #explore .xm button::before,html.ui2[data-mode=compact] #explore .xm button::after{display:none}
+/* the zone names on the map: readable, never under 12 px, and clear of the pin above */
+html.ui2:is([data-mode=compact],[data-mode=regular]) #marks .mk b,html.ui2:is([data-mode=compact],[data-mode=regular]) #marks .mk span{font-size:max(12px,min(1.7vw,15px))}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #bIsle{left:calc(var(--sa-l) + 64px);top:calc(var(--hh) + 8px);translate:none;min-height:var(--hit);font-size:14px}
+html.ui2[data-mode=regular] #bIsle{left:calc(var(--sa-l) + 190px)}
+
+/* ---------- Scan ----------
+   The detector, its feel and its sounds are unchanged. Signal and Target keep their words, the exit stays at the top right,
+   and while the scan choice is open the dashboard behind it steps back instead of sitting under it. */
+html.ui2:is([data-mode=compact],[data-mode=regular]) #field #dash dt{display:flex;align-items:center;gap:4px;font:600 12px/1.2 var(--text);color:#cfe7e2}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #field #dash dt span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #field #dash dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;align-items:center}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #field #dash dd{margin:0;font-size:14px;overflow-wrap:anywhere}
+html.ui2 #field:has(#which:not([hidden])) :is(#dash,#loot,#boosts){visibility:hidden}
+html.ui2[data-mode=compact] #field #bLeave{min-width:var(--hit);min-height:var(--hit);padding:0 10px}
+html.ui2[data-mode=compact] #field #bLeave>span{display:none}
+html.ui2[data-mode=compact] #field #bSwap{min-height:var(--hit)}
+/* the scan choice on small phones: the whole panel on screen, the two scans side by side, their cost first */
+html.ui2[data-mode=compact] #which{top:calc(50% + 4px);max-height:calc(100% - 12px);width:min(560px,calc(100% - 16px - var(--sa-l) - var(--sa-r)));overflow:auto;padding:8px 10px 10px;font-size:13px}
+html.ui2[data-mode=compact] #which .whh{gap:4px 10px;align-items:start}
+html.ui2[data-mode=compact] #which .whh h3{font-size:16px;line-height:1.2}
+html.ui2[data-mode=compact] #which .whh p{font-size:13px;line-height:1.3}
+html.ui2[data-mode=compact] #which .whh .xb{width:var(--hit);height:var(--hit)}
+html.ui2[data-mode=compact] #which .whs{gap:8px}
+html.ui2[data-mode=compact] #which .wh{padding:8px 10px;gap:4px;min-height:var(--hit)}
+html.ui2[data-mode=compact] #which .wh :is(b,strong,h4){font-size:15px}
+html.ui2[data-mode=compact] #which .wh span{font-size:13px;line-height:1.3}
+html.ui2[data-mode=compact] #which .fbar.w{display:none}
+@media (max-width:700px){html.ui2[data-mode=compact] #field #dash{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);width:min(290px,51vw)}html.ui2[data-mode=compact] #field #dash>svg{max-width:96px;justify-self:center}html.ui2[data-mode=compact] #field #loot{max-width:calc(100% - min(290px,51vw) - var(--sa-l) - var(--sa-r) - 28px)}html.ui2[data-mode=compact] #field .top .fh{max-width:calc(100% - min(290px,51vw) - 24px)}html.ui2[data-mode=compact] #field #dash dd{font-size:13px}}
+
+/* ---------- Excavation ----------
+   The soil, the tools and their rules are the same (dig.js works on its own 132 × 90 grid whatever the screen size). Tools, condition,
+   Lift and Fill sit in the column beside the soil; left-handed players (Settings → Controls) get that column on the left, and the
+   scan buttons on the left too. */
+html.ui2.lh #pit .box{grid-template-columns:var(--c) var(--d)}
+html.ui2.lh #pit #digw{grid-column:2}
+html.ui2.lh #pit :is(.ins,.tools,#cond,.ends){grid-column:1}
+html.ui2.lh #pit #cond{border-left:0;padding-left:0;border-right:1px solid rgba(214,166,88,.35);padding-right:10px}
+html.ui2.lh #field #dash{right:auto;left:calc(var(--sa-l) + 6px)}
+html.ui2.lh:is([data-mode=compact],[data-mode=regular]) #field #loot{left:auto;right:calc(var(--sa-r) + 8px)}
+html.ui2.lh:is([data-mode=compact],[data-mode=regular]) #field .top .fh{margin-left:auto}
+html.ui2 #pit #bLift{min-height:var(--hit);font-size:16px}
+html.ui2[data-mode=compact] #pit .tools button span{letter-spacing:.02em;font-size:13px;overflow:visible;text-overflow:clip}
+html.ui2[data-mode=compact] #pit .tools button img{height:22px}
+html.ui2[data-mode=compact] #pit .ends :is(#bLift,#bFill:not(.mini)){aspect-ratio:auto;width:100%;min-height:var(--hit);padding:0 10px;background-size:100% 100%;font-size:16px;line-height:1.1}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #field #dash :is(dd,dd small){white-space:normal;min-width:0}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #field #dash .rd{min-width:0;overflow:hidden}
+
+/* ---------- Reward ----------
+   Landscape: the relic and its light on the left, what it is and what it moved forward on the right; Keep hunting is always on screen
+   (sticky at the foot of the column). The light starts at once; nothing waits for an animation. */
+html.ui2 #reveal{padding:calc(var(--sa-t)) var(--sa-r) var(--sa-b) var(--sa-l)}
+html.ui2 #rBox.rv2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:8px 24px;width:min(1100px,100%);min-height:100%;margin:0 auto;padding:12px 16px;box-sizing:border-box;text-align:left}
+html.ui2 #rBox.rv2 .art{justify-self:center;width:min(100%,calc(100dvh - 40px),420px);height:auto;aspect-ratio:1;margin:0}
+html.ui2 #rBox.rv2 .rinfo{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-height:calc(100dvh - 24px - var(--sa-t) - var(--sa-b));overflow:auto;overscroll-behavior:contain;padding-right:4px}
+html.ui2 #rBox.rv2 .rinfo>*{margin:0;max-width:100%}
+html.ui2 #rBox.rv2 .tag{font-size:13px;letter-spacing:.14em}
+html.ui2 #rBox.rv2 h2{font-size:var(--fs-h1);line-height:1.15}
+html.ui2 #rBox.rv2 p{font-size:var(--fs-body);line-height:1.4}
+html.ui2 #rBox.rv2 .ctag{width:min(360px,100%)}
+html.ui2 #rBox.rv2 .xpl{width:min(360px,100%)}
+html.ui2 #rBox.rv2 .rmore{display:grid;gap:10px;width:100%}
+html.ui2 #rBox.rv2 .rmore h3{margin:0 0 4px;font:700 12px/1.2 var(--title);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+html.ui2 #rBox.rv2 .rq{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(90px,38%);align-items:center;gap:8px;font:500 13px/1.3 var(--text);color:var(--tx2)}
+html.ui2 #rBox.rv2 .rq .ic{width:20px;height:20px;color:var(--gold2)}
+html.ui2 #rBox.rv2 .rq .qp b{font-size:12px}
+html.ui2 #rBox.rv2 .rqb{margin-top:4px;min-height:var(--hit);font-size:14px}
+html.ui2 #rBox.rv2 .racts{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;width:100%;justify-content:flex-start;padding:8px 0 2px;background:linear-gradient(transparent,var(--r2,#052a31) 30%)}
+html.ui2 #rBox.rv2 .racts button{min-height:var(--hit);flex:1 1 140px;font-size:15px;padding:0 12px}
+html.ui2 #rBox.rv2 .racts #rOk{flex:2 1 180px}
+html.ui2[data-mode=compact] #rBox.rv2 h2{font-size:21px}
+html.ui2[data-mode=compact] #rBox.rv2 .piece{font-size:13px}
+@media (max-height:380px){html.ui2 #rBox.rv2 .rinfo>p:nth-of-type(2):empty{display:none}}
+html.ui2[data-mode=compact] #rBox.rv2 .racts button,html.ui2[data-mode=compact] #rBox.rv2 .racts #rOk{flex:1 1 calc(50% - 4px);font-size:14px;padding:0 8px}
+
+/* ---------- Pages (Museum, Inscriptions, Mythics, Workshop, Forge, Market, Shop, Profile, Quests) ----------
+   Compact and regular: the banner becomes a strip (its painting stays as the strip's background), so the screen opens on its content;
+   the detail column stays beside the content as on the desktop, narrower, scrolling on its own. */
+html.ui2:is([data-mode=compact],[data-mode=regular]) :is(#museum,#stone,#hall,#market,#shop,#quests,#me,#wallet) .hero:not(.whero){min-height:0!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:8px 14px!important;margin:0 0 8px;overflow:hidden}
+html.ui2:is([data-mode=compact],[data-mode=regular]) :is(#museum,#stone,#hall,#market,#shop,#quests,#me,#wallet) .hero:not(.whero) .tit{display:flex;align-items:baseline;gap:10px;min-width:0;padding:0;margin:0}
+html.ui2:is([data-mode=compact],[data-mode=regular]) :is(#museum,#stone,#hall,#market,#shop,#quests,#me,#wallet) .hero:not(.whero) .tit :is(.eye,.glow,.txt){display:none}
+html.ui2:is([data-mode=compact],[data-mode=regular]) :is(#museum,#stone,#hall,#market,#shop,#quests,#me,#wallet) .hero:not(.whero) .tit .caps{margin:0;font-size:12px;letter-spacing:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ui2:is([data-mode=compact],[data-mode=regular]) :is(#museum,#stone,#hall,#market,#shop,#quests,#me,#wallet) .hero:not(.whero) h1{margin:0;font-size:24px;line-height:1.1;white-space:nowrap}
+html.ui2[data-mode=compact] :is(#museum,#stone,#hall,#market,#shop,#quests,#me,#wallet) .hero:not(.whero) h1{font-size:21px}
+html.ui2[data-mode=compact] :is(#museum,#stone,#hall,#market,#shop,#quests,#me,#wallet) .hero:not(.whero) .tit .caps{display:none}
+html.ui2:is([data-mode=compact],[data-mode=regular]) :is(#museum,#stone,#hall,#market,#shop,#quests,#me,#wallet) .hero:not(.whero) .btns{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+html.ui2:is([data-mode=compact],[data-mode=regular]) :is(#museum,#stone,#hall,#market,#shop,#quests,#me,#wallet) .hero:not(.whero) .btns button{min-height:var(--hit);height:auto;padding:0 14px;font-size:14px;gap:8px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) :is(#museum,#stone,#hall,#market,#shop,#quests,#me,#wallet) .hero:not(.whero) .bgp{opacity:.45}
+html.ui2:is([data-mode=compact],[data-mode=regular]) .page .w{padding:6px 10px 16px;max-width:none}
+html.ui2:is([data-mode=compact],[data-mode=regular]) .page .split{grid-template-columns:minmax(0,1fr) min(320px,38vw)!important;gap:10px;height:auto;align-items:start}
+html.ui2:is([data-mode=compact],[data-mode=regular]) .page .split>aside{position:sticky;top:6px;max-height:calc(100dvh - var(--hh) - var(--sa-b) - 14px);overflow:auto;overscroll-behavior:contain}
+html.ui2:is([data-mode=compact],[data-mode=regular]) .page .tabs4{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+html.ui2:is([data-mode=compact],[data-mode=regular]) .page .tabs4>button{flex:1 0 auto;min-height:var(--hit);height:var(--hit);padding:0 12px;font-size:14px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) .page .tabs4>button :is(small,em){font-size:12px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) .page .tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+html.ui2:is([data-mode=compact],[data-mode=regular]) .page .tools :is(input.in,select.in){min-height:var(--hit);font-size:14px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) .page .tools .sech{font-size:17px;flex-basis:100%}
+html.ui2[data-mode=compact] #museum .fset{display:none}
+/* Tablets (regular mode wider than 1000 px) used the desktop's 12 px base, which put a third of the text under 12 px; the new layout keeps
+   the phones' 15 px base there. The desktop (expanded) keeps its own scale with a 14 px floor. */
+html.ui2[data-mode=regular]{font-size:15px}
+html.ui2[data-mode=expanded]{font-size:max(15px,min(calc(10px + .4vw),1.92vh,1.18vw))}
+html.ui2[data-mode=compact] .page .split>aside :is(h2,.dh){font-size:19px;line-height:1.2}
+html.ui2[data-mode=compact] .page .split{grid-template-columns:minmax(0,1fr) min(250px,40vw)!important}
+
+/* ---------- Workshop and Forge (compact and regular) ----------
+   The painted room is no longer the interface: its picture stays as the stage in the middle (the relic, the cyan whirl, the anvil), and
+   the controls are real panels beside it: what needs work on the left, the bench with its cost and button on the right. One screen high;
+   the talismans and the four steps follow below. */
+html.ui2 :is(#work,#forge){--stage-h:max(236px,calc(100dvh - var(--hh) - var(--sa-b) - 62px))}
+html.ui2 :is(#work,#forge)>.w{display:flex;flex-direction:column;gap:8px;padding:6px 10px 16px}
+html.ui2 :is(#work,#forge) .whero{min-height:0!important;display:flex;align-items:center;padding:4px 12px!important;margin:0;overflow:hidden}
+html.ui2 :is(#work,#forge) .whero .bgp{opacity:.4}
+html.ui2 :is(#work,#forge) .whero .tit{display:flex;align-items:baseline;gap:12px;padding:0;margin:0}
+html.ui2 :is(#work,#forge) .whero .tit :is(.eye,.glow,.txt){display:none}
+html.ui2 :is(#work,#forge) .whero h1{margin:0;font-size:22px;line-height:1.15;white-space:nowrap}
+html.ui2 :is(#work,#forge) .whero .caps{margin:0;font-size:12px;letter-spacing:.14em;white-space:nowrap}
+html.ui2 :is(#work,#forge) .steps{order:9;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html.ui2:not([data-mode=compact]) :is(#work,#forge) .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+html.ui2 :is(#work,#forge) .steps li{padding:8px 10px;font-size:13px;gap:8px}
+html.ui2 :is(#work,#forge) .steps b{font-size:14px}
+html.ui2 :is(#work,#forge) .steps .ic{width:22px;height:22px}
+html.ui2 :is(#work,#forge) .fx-foot{order:10;font-size:13px}
+html.ui2 :is(.wkm,.fgn){display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.2fr)!important;gap:10px;height:var(--stage-h);padding:8px;align-items:stretch}
+html.ui2 :is(.wkm,.fgn)>*{min-height:0;min-width:0;grid-column:auto!important;order:0!important}
+html.ui2 :is(.wkl,.wbench,.fgn .fx-list,.fgn .fx-det){overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+html.ui2 .wkl h2{font-size:16px;margin:0}
+html.ui2 .wkl .q2{font-size:13px;margin:2px 0 0}
+html.ui2 .wgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:6px}
+html.ui2 .wgrid .wi{min-height:var(--hit);font-size:13px}
+html.ui2 .wks{aspect-ratio:auto;height:100%;align-self:stretch}
+html.ui2 .wks .wrel{width:auto;height:34%}
+html.ui2 .wks .widle{font-size:13px}
+html.ui2 .wbench{font-size:14px;gap:8px;align-content:start}
+html.ui2 .wbench .whead{grid-template-columns:64px minmax(0,1fr);gap:10px}
+html.ui2 .wbench .whead .tile{width:64px;height:64px}
+html.ui2 .wbench .whead h3{font-size:17px}
+html.ui2 .wbench :is(.wmode button,.lnk,#wKit){min-height:var(--hit)}
+html.ui2 .wbench .wgo{position:sticky;bottom:0;min-height:var(--hit);font-size:15px;z-index:1}
+html.ui2 .wbench :is(.odd,.wcost,.wval,.wlog,.note,.q2){font-size:13px}
+/* the forge: its stage keeps the anvil picture; the recipe list and the details scroll on their own */
+html.ui2 .fgn{--u:1.05px}
+html.ui2 .fgn .fx-mid{width:auto;height:100%;max-width:100%;margin:0 auto;aspect-ratio:605/640;align-self:center;--u:calc(var(--stage-h) / 680)}
+html.ui2 .fgn .fx-rows{grid-auto-rows:56px}
+html.ui2 .fgn .fx-det .fx-go{position:sticky;bottom:0;min-height:var(--hit);z-index:1}
+html.ui2 #work .wkm .wkl h2{font-size:15px;line-height:1.2;gap:6px}
+html.ui2 #work .wkm .wkl h2 .ic{width:18px;height:18px}
+html.ui2 #work .wkm .wkl h2 .cnt{min-width:22px;height:22px;font-size:12px;margin-left:6px}
+html.ui2 #forge .fgn .fx-t{font-size:15px;gap:8px;letter-spacing:.06em}
+html.ui2 #forge .fgn .fx-t .ic{width:20px;height:20px}
+html.ui2 #forge .fgn .fx-cnt{width:24px;height:24px;font-size:12px}
+html.ui2 #forge .fgn .fx-head{grid-template-columns:64px minmax(0,1fr);gap:10px}
+html.ui2 #forge .fgn .fx-head .tile{width:64px;height:62px}
+html.ui2 #forge .fgn .fx-head h3{font-size:17px}
+html.ui2 #forge .fgn .fx-list p{font-size:13px}
+html.ui2 #forge .fgn .fx-nm b{font-size:14px}
+html.ui2 #forge .fgn .fx-nm small{font-size:12px}
+@media (max-width:700px){html.ui2 :is(.wkm,.fgn){grid-template-columns:minmax(0,.85fr) minmax(0,.7fr) minmax(0,1.3fr)!important;gap:8px!important;padding:6px!important}
+  html.ui2 #work .wkm .wkl .q2{display:none}}
+html.ui2 #forge .fgn .fx-row{grid-template-columns:40px minmax(0,1fr) auto;gap:6px;padding:4px 6px;min-height:var(--hit)}
+html.ui2 #forge .fgn .fx-row .tile{width:40px;height:40px}
+html.ui2 #forge .fgn .fx-st{font-size:12px;gap:4px}
+html.ui2 #forge .fgn .fx-st .ring{width:16px;height:16px}
+@media (max-width:700px){html.ui2 #forge .fgn .fx-list>p{display:none}
+  html.ui2 #forge .fgn .fx-row{grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;row-gap:2px}
+  html.ui2 #forge .fgn .fx-row .tile{width:34px;height:34px;grid-row:1/3}
+  html.ui2 #forge .fgn .fx-row .fx-st{grid-column:2}
+  html.ui2 #forge .fgn .fx-rows{grid-auto-rows:auto}}
+html.ui2 #forge .fgn .fx-det :is(li,p,small,em){font-size:13px;line-height:1.3}
+html.ui2 #forge .fgn .fx-det .ic{width:16px;height:16px}
+html.ui2 #forge .fgn .fx-det .fx-go{font-size:14px;white-space:nowrap;padding:0 10px;height:var(--hit)}
+html.ui2 #work .wkm .wbench .wgo{font-size:14px;padding:0 10px}
+@media (max-width:700px){html.ui2 #work .wkm .wbench .wgo{white-space:normal;line-height:1.15}}
+html.ui2 #market .hero>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%}
+html.ui2 #market .mtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+html.ui2 #market .mtabs button{min-height:var(--hit);height:var(--hit);padding:0 12px;font-size:14px}
+html.ui2 #shop h1 small{display:none}
+html.ui2[data-mode=compact] #shop .split{grid-template-columns:minmax(0,1fr) min(240px,36vw)!important}
+html.ui2[data-mode=compact] #shop .crt{font-size:13px}
+html.ui2[data-mode=compact] #shop .crt :is(h2,h3){font-size:16px}
+html.ui2[data-mode=compact] #shop .crt :is(p,li,span,b,small){font-size:13px}
+/* Market: the wallet and the filters stay a narrow column beside the lots (scrolling on their own), so the lots are on the first screen */
+html.ui2 #market .mk2{display:grid;grid-template-columns:min(240px,32vw) minmax(0,1fr);gap:10px;align-items:start}
+html.ui2 #market .mk2>aside.side{position:sticky;top:6px;max-height:calc(100dvh - var(--hh) - var(--sa-b) - 14px);overflow-y:auto;overscroll-behavior:contain;font-size:14px;padding:8px}
+html.ui2 #market .mk2 label.ck{min-height:var(--hit);align-items:center}
+html.ui2 #market .mk2 summary{min-height:var(--hit)}
+html.ui2 #market .mk2 .wbox .q2{font-size:12px}
+html.ui2 #market .mk2 h4 button{min-height:var(--hit)}
+html.ui2 #market .mk2 .ob{min-width:var(--hit);min-height:var(--hit)}
+html.ui2[data-mode=compact] #shop .crt *{font-size:13px!important}
+html.ui2[data-mode=compact] #shop .crt :is(h2,h3),html.ui2[data-mode=compact] #shop .crt h2 *{font-size:16px!important}
+html.ui2[data-mode=compact] #shop .crt :is(button,.g,.b){font-size:15px!important;min-height:var(--hit)}
+
+/* ---------- My Profile (compact: tabs, one screen each) ----------
+   Overview: the rank, name and XP on top; the explorer in the middle with the six gear slots on both sides; the gear bonuses beside.
+   Gear: the same figure with the slot's details and upgrades beside it, and the cosmetics. Bag, Talismans, Progress, Stats and Settings
+   each fill the screen and scroll inside. The tab row stays at the foot. */
+html.ui2[data-mode=compact] #me>.w{display:grid;grid-template-columns:minmax(0,1fr) min(300px,37vw);grid-template-rows:auto minmax(0,1fr) auto;gap:8px;height:calc(100dvh - var(--hh) - var(--sa-b));padding:6px 10px 6px;overflow:hidden;max-width:none}
+html.ui2[data-mode=compact] #me>.w>*{display:none;min-height:0;margin:0}
+html.ui2[data-mode=compact] #me>.w>.rim{display:block}
+html.ui2[data-mode=compact] #me .mnav{display:flex;grid-row:3;grid-column:1/-1;gap:6px}
+html.ui2[data-mode=compact] #me .mnav button{flex:1 1 0;min-width:0;min-height:var(--hit);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;font:600 13px/1.1 var(--head);border:1px solid #9b7a35;border-radius:8px;background:linear-gradient(#0c2a2c,#06191b);color:#e8d9b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ui2[data-mode=compact] #me .mnav button[aria-pressed=true]{background:linear-gradient(#f0c46a,#b98a33);color:#2a1804;border-color:#f3cf7c}
+html.ui2[data-mode=compact] #me .mnav .ic{width:18px;height:18px;flex:none}
+@media (max-width:760px){html.ui2[data-mode=compact] #me .mnav button{flex-direction:column;gap:2px;font-size:12px;padding:2px}}
+/* overview */
+html.ui2[data-mode=compact] #me[data-pv=ov] .mtop{display:grid;grid-row:1;grid-column:2;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding:6px 10px;min-height:0}
+html.ui2[data-mode=compact] #me .mtop .mbg{display:none}
+html.ui2[data-mode=compact] #me .mtop .mrk{width:44px}
+html.ui2[data-mode=compact] #me .mtop .mrk img{width:44px;height:auto}
+html.ui2[data-mode=compact] #me .mtop .mrk b{font-size:12px;min-width:22px;padding:1px 5px;bottom:-4px}
+html.ui2[data-mode=compact] #me .mtop .mwho{gap:2px;min-width:0}
+html.ui2[data-mode=compact] #me .mtop .mwho .eye{display:none}
+html.ui2[data-mode=compact] #me .mtop .mnick{font-size:17px;padding:0 4px;min-height:36px;width:100%}
+html.ui2[data-mode=compact] #me .mtop .mr{font-size:13px;margin:0}
+html.ui2[data-mode=compact] #me .mtop .q2{font-size:12px;margin:0;line-height:1.25}
+html.ui2[data-mode=compact] #me .mtop .mbigs{display:none}
+html.ui2[data-mode=compact] #me .mtop .mbigs>div{padding:4px 2px;min-height:0}
+html.ui2[data-mode=compact] #me .mtop .mbigs dd{font-size:16px;margin:0}
+html.ui2[data-mode=compact] #me .mtop .mbigs dt{font-size:12px;line-height:1.15}
+html.ui2[data-mode=compact] #me .mtop .mbigs .ic{width:16px;height:16px}
+@media (max-width:700px){html.ui2[data-mode=compact] #me[data-pv=ov] .mtop{grid-template-columns:44px minmax(0,1fr)}
+  html.ui2[data-mode=compact] #me .mtop .mbigs{display:none}
+  html.ui2[data-mode=compact] #me .mtop .mrk,html.ui2[data-mode=compact] #me .mtop .mrk img{width:44px}}
+html.ui2[data-mode=compact] #me:is([data-pv=ov],[data-pv=gear]) .mgr{display:contents}
+html.ui2[data-mode=compact] #me[data-pv=ov] .meq{display:block;grid-row:1/3;grid-column:1;position:relative;padding:6px;overflow:hidden}
+html.ui2[data-mode=compact] #me[data-pv=gear] .meq{display:block;grid-row:1/3;grid-column:1;position:relative;padding:6px;overflow:hidden}
+html.ui2[data-mode=compact] #me .meq>:where(h2,.q2,.talrow,#mSlot){display:none}
+html.ui2[data-mode=compact] #me .doll{position:relative;display:flex;justify-content:space-between;gap:8px;min-height:0;height:100%;margin:0}
+html.ui2[data-mode=compact] #me .doll>div:not(.fig){position:relative;z-index:1;display:grid;align-content:center;gap:6px;margin:0;width:min(150px,30%)}
+html.ui2[data-mode=compact] #me .doll>.fig{position:absolute;left:50%;bottom:0;top:0;height:100%;width:auto;aspect-ratio:1360/1049;translate:-50% 0;margin:0}
+html.ui2[data-mode=compact] #me .doll .eqs{grid-template-columns:36px minmax(0,1fr);gap:6px;min-height:var(--hit);padding:4px 6px}
+html.ui2[data-mode=compact] #me .doll .eqs .tile{width:36px;height:36px}
+html.ui2[data-mode=compact] #me .doll .eqs b{font-size:13px;line-height:1.15}
+html.ui2[data-mode=compact] #me .doll .eqs small{font-size:12px;line-height:1.15}
+html.ui2[data-mode=compact] #me[data-pv=ov] .meff{display:block;grid-row:2;grid-column:2;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px}
+html.ui2[data-mode=compact] #me .meff h2{font-size:15px;margin:0 0 4px!important}
+html.ui2[data-mode=compact] #me .meff .eff li{font-size:13px;padding:3px 0;min-height:0}
+/* gear: the figure with the slot panel and the cosmetics beside it */
+html.ui2[data-mode=compact] #me[data-pv=gear] .meq{display:contents}
+html.ui2[data-mode=compact] #me[data-pv=gear] .doll{grid-row:1/3;grid-column:1;padding:6px;border:1px solid rgba(214,166,88,.55);border-radius:8px;background:linear-gradient(#0b2427e6,#041416e6)}
+html.ui2[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk{display:grid;grid-row:1;grid-column:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+html.ui2[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk .eqs{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2px;padding:4px;min-height:var(--hit)}
+html.ui2[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk .eqs .tile{width:32px;height:32px}
+html.ui2[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk .eqs b{font-size:12px}
+html.ui2[data-mode=compact] #me[data-pv=gear] .meq>.talrow.lk .eqs small{font-size:12px;line-height:1.1}
+html.ui2[data-mode=compact] #me[data-pv=gear] .meq>#mSlot{display:block;grid-row:2;grid-column:2;overflow-y:auto;overscroll-behavior:contain;font-size:13px;padding:8px 10px}
+html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot :is(h3,h4){font-size:15px}
+html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot button{min-height:var(--hit);font-size:14px}
+/* the other tabs fill the screen */
+html.ui2[data-mode=compact] #me[data-pv=bag] #mBag,html.ui2[data-mode=compact] #me[data-pv=tal] #mTal,html.ui2[data-mode=compact] #me[data-pv=set] .mset,html.ui2[data-mode=compact] #me[data-pv=stats] .mgr{display:block;grid-row:1/3;grid-column:1/-1;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px}
+html.ui2[data-mode=compact] #me[data-pv=stats] .mgr>.meq{display:none}
+html.ui2[data-mode=compact] #me[data-pv=stats] .mgr>.meff{display:block;columns:2 260px;column-gap:24px}
+html.ui2[data-mode=compact] #me[data-pv=prog] #mProg{display:block;grid-row:1/3;grid-column:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px}
+html.ui2[data-mode=compact] #me[data-pv=prog] .mpm{display:block;grid-row:1/3;grid-column:2;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px}
+html.ui2[data-mode=compact] #me[data-pv=set] .w>:is(.spanel,.acct){display:block}
+html.ui2[data-mode=compact] #me :is(#mBag,#mTal,#mProg,.mpm,.mset,.meff) h2{font-size:16px;margin:0 0 6px}
+html.ui2[data-mode=compact] #me :is(#mBag,#mTal,#mProg,.mpm,.mset) :is(p,li,small,span){font-size:max(12px,min(1em,14px))}
+html.ui2[data-mode=compact] #me .mset .row{display:flex;flex-wrap:wrap;gap:8px}
+html.ui2[data-mode=compact] #me .mset button,html.ui2[data-mode=compact] #me #mBag .btabs button{min-height:var(--hit);font-size:14px}
+html.ui2[data-mode=compact] #me #mBag .bagw{grid-template-columns:minmax(0,1fr) min(260px,36vw);gap:10px}
+html.ui2[data-mode=compact] #me #mBag #mDet{position:sticky;top:0;font-size:13px}
+html.ui2[data-mode=compact] #me[data-pv=gear] .meff{display:none}
+@media (max-width:700px){html.ui2[data-mode=compact] #me .doll>div:not(.fig){width:36%}
+  html.ui2[data-mode=compact] #me .doll .eqs{grid-template-columns:30px minmax(0,1fr);padding:3px 4px;gap:4px}
+  html.ui2[data-mode=compact] #me .doll .eqs .tile{width:30px;height:30px}
+  html.ui2[data-mode=compact] #me .doll .eqs b{font-size:12px}}
+html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot .opts{max-height:none;gap:6px}
+html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot .opts li{grid-template-columns:40px minmax(0,1fr);gap:8px;font-size:13px;padding:6px}
+html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot .opts .tile{width:40px;height:40px}
+html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot .opts b{font-size:14px}
+html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot .opts li>:last-child:not(:nth-child(2)){grid-column:1/-1;justify-self:stretch}
+html.ui2[data-mode=compact] #me[data-pv=gear] #mSlot .opts .b{min-height:var(--hit);font-size:14px;width:100%}
+
+/* ---------- Quests (new layout, every size) ----------
+   Tabs on the left (Journey, Daily, Weekly, Story, Tutorial), the cards in the middle, the reward caps and reset times on the right.
+   Every card is the same component (quests2.js qCard): kind and timer, what to do, progress, reward, and one action (Go, Claim). */
+html.ui2 #quests .q2h{min-height:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:8px 14px;margin:0 0 8px;overflow:hidden}
+html.ui2 #quests .q2h .bgp{right:-1rem;top:-1rem;width:55%;aspect-ratio:1704/512;opacity:.5;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}
+html.ui2 #quests .q2h .tit{display:flex;align-items:baseline;gap:12px;padding:0;margin:0;position:relative}
+html.ui2 #quests .q2h h1{margin:0;font:600 clamp(21px,2.2vw,34px)/1.1 var(--title,var(--head));color:#f3d9a0;white-space:nowrap}
+html.ui2 #quests .q2h .caps{margin:0;font:600 12px/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:#cdb47c}
+html.ui2 #quests .q2h .btns{display:flex;gap:8px;position:relative}
+html.ui2 #quests .q2h .btns button{min-height:var(--hit);padding:0 14px;font-size:14px}
+html.ui2 #quests .q2b{display:grid;grid-template-columns:min(210px,22vw) minmax(0,1fr) min(290px,26vw);gap:12px;align-items:start}
+html.ui2 #quests .q2tabs{display:grid;gap:6px;position:sticky;top:6px}
+html.ui2 #quests .q2tabs button{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px;text-align:left;border:1px solid #8a6a2c;border-radius:8px;background:linear-gradient(#0c2a2c,#06191b);color:#e8d9b4}
+html.ui2 #quests .q2tabs button.on{background:linear-gradient(#f0c46a,#b98a33);color:#2a1804;border-color:#f3cf7c}
+html.ui2 #quests .q2tabs .ic{width:22px;height:22px;flex:none}
+html.ui2 #quests .q2tabs span{display:grid;gap:2px;min-width:0}
+html.ui2 #quests .q2tabs b{font:600 15px/1.1 var(--head)}
+html.ui2 #quests .q2tabs small{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ui2 #quests .q2tabs .qn{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:4px;padding:0 5px;border-radius:10px;background:#e0483a;color:#fff;font:700 12px/1 var(--text);font-style:normal}
+html.ui2 #quests .q2g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;align-content:start;min-width:0}
+html.ui2 #quests .qc2{display:flex;flex-direction:column;gap:8px;padding:12px;min-height:0;border-radius:8px}
+html.ui2 #quests .qc2 .qh{display:flex;align-items:center;gap:6px;margin:0;font:600 12px/1.1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:#e9c37a}
+html.ui2 #quests .qc2 .qh>.ic{width:18px;height:18px;flex:none}
+html.ui2 #quests .qc2 .qtm{margin-left:auto;display:inline-flex;align-items:center;gap:4px;letter-spacing:0;text-transform:none;font:600 12px/1 var(--text);color:#bfe3dd}
+html.ui2 #quests .qc2 .qtm .ic{width:14px;height:14px}
+html.ui2 #quests .qc2 .qrr{margin-left:auto;min-width:var(--hit);min-height:36px;display:grid;place-items:center;border:1px solid rgba(214,172,96,.5);border-radius:6px;background:rgba(2,20,24,.6);color:#e9c37a}
+html.ui2 #quests .qc2 .qtm+.qrr{margin-left:4px}
+html.ui2 #quests .qc2 h3{margin:0;font:600 16px/1.2 var(--head);color:#f6ead0}
+html.ui2 #quests .qc2 .ql{margin:0;font-size:13px;line-height:1.35;color:#c9d6cf}
+html.ui2 #quests .qc2 .qt{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+html.ui2 #quests .qc2 .qt li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:6px;align-items:center;font-size:13px;line-height:1.3;color:#d7e0da}
+html.ui2 #quests .qc2 .qt li .ic{width:16px;height:16px;color:#e9c37a}
+html.ui2 #quests .qc2 .qt li.ok{color:#9fd9ab}
+html.ui2 #quests .qc2 .qt li.ok .ic{color:#6fd896}
+html.ui2 #quests .qc2 .qt li.now{color:#fbe6ba}
+html.ui2 #quests .qc2 .qt b{font:700 12px/1 var(--head);color:#f3b738}
+html.ui2 #quests .qc2 .qp b{font-size:13px}
+html.ui2 #quests .qc2 .qr{font-size:12px;padding:3px 7px}
+html.ui2 #quests .qc2 .qrw{margin-top:auto}
+html.ui2 #quests .qc2 .qact{display:flex;gap:8px;align-items:center}
+html.ui2 #quests .qc2 .qact button{flex:1;min-height:var(--hit);font-size:14px;justify-content:center}
+html.ui2 #quests .qc2 .qst{display:inline-flex;align-items:center;gap:6px;min-height:36px;font:600 13px/1 var(--head);color:#c9d6cf}
+html.ui2 #quests .qc2 .qst.c{color:#6fd896}
+html.ui2 #quests .qc2 .qst.ok{color:#ffd54a}
+html.ui2 #quests .qc2 .qst .ic{width:16px;height:16px}
+html.ui2 #quests .qc2.s-ready{box-shadow:0 0 0 1px #f0c46a,0 0 14px rgba(255,190,70,.35)}
+html.ui2 #quests .qc2:is(.s-claimed,.s-done){opacity:.75}
+html.ui2 #quests .qc2.s-lock{filter:grayscale(.55) brightness(.82)}
+html.ui2 #quests .q2side{position:sticky;top:6px;display:grid;gap:6px;padding:12px;font-size:13px}
+html.ui2 #quests .q2side h2{display:flex;align-items:center;gap:6px;margin:6px 0 0;font:600 15px/1.2 var(--head)}
+html.ui2 #quests .q2side h2 .ic{width:18px;height:18px}
+html.ui2 #quests .q2side .qline{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+html.ui2 #quests .q2side .note{margin:0;font-size:13px}
+html.ui2 #quests .q2side .qrl{margin:0;padding-left:16px;display:grid;gap:4px;font-size:13px;line-height:1.35}
+/* compact: the tabs become icons with their names, the side panel narrows and scrolls on its own */
+html.ui2[data-mode=compact] #quests .q2h{padding:4px 12px}
+html.ui2[data-mode=compact] #quests .q2h .caps{display:none}
+html.ui2[data-mode=compact] #quests .q2b{grid-template-columns:min(150px,20vw) minmax(0,1fr) min(220px,28vw);gap:8px}
+html.ui2[data-mode=compact] #quests .q2tabs button{min-height:var(--hit);padding:4px 8px;gap:6px}
+html.ui2[data-mode=compact] #quests .q2tabs b{font-size:14px}
+html.ui2[data-mode=compact] #quests .q2side{max-height:calc(100dvh - var(--hh) - var(--sa-b) - 14px);overflow-y:auto;overscroll-behavior:contain;padding:10px}
+html.ui2[data-mode=compact] #quests .q2g{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+@media (max-width:700px){html.ui2[data-mode=compact] #quests .q2b{grid-template-columns:56px minmax(0,1fr) min(190px,30vw)}
+  html.ui2[data-mode=compact] #quests .q2tabs button{justify-content:center;padding:4px}
+  html.ui2[data-mode=compact] #quests .q2tabs span{display:none}
+  html.ui2[data-mode=compact] #quests .q2g{grid-template-columns:minmax(0,1fr)}}
+html.ui2 #quests .q2tabs button.on .ic{color:#2a1804}
+html.ui2 #quests .q2h .btns .g{height:var(--hit)}
+html.ui2[data-mode=compact] #quests .q2h{min-height:0!important}
+/* collections in compact: the page strip spans the whole width (the detail column starts under it), the detail column is tighter */
+html.ui2[data-mode=compact] :is(#museum,#stone,#hall) .split{grid-template-columns:minmax(0,1fr) min(280px,40vw)!important}
+html.ui2[data-mode=compact] :is(#museum,#stone,#hall) .split>.stack:first-child{display:contents}
+html.ui2[data-mode=compact] :is(#museum,#stone,#hall) .split>.stack:first-child>*{grid-column:1;min-width:0}
+html.ui2[data-mode=compact] :is(#museum,#stone,#hall) .split>.stack:first-child>.hero{grid-column:1/-1;grid-row:1}
+html.ui2[data-mode=compact] :is(#museum,#stone,#hall) .split>aside{grid-column:2;grid-row:2/span 30;align-self:start}
+html.ui2[data-mode=compact] :is(#museum,#stone,#hall) .split{row-gap:8px}
+html.ui2[data-mode=compact] :is(#museum,#stone,#hall) .split>aside :is(p,li,dd,dt,td,th,.lh){font-size:13px;line-height:1.35}
+html.ui2[data-mode=compact] :is(#museum,#stone,#hall) .split>aside h2{font-size:18px;line-height:1.15}
+html.ui2[data-mode=compact] :is(#museum,#stone,#hall) .split>aside h4{font-size:13px}
+html.ui2[data-mode=compact] :is(#museum,#hall) .split>aside .hd{grid-template-columns:64px minmax(0,1fr);gap:8px 10px;align-items:center}
+html.ui2[data-mode=compact] :is(#museum,#hall) .split>aside .hd>div{display:contents}
+html.ui2[data-mode=compact] :is(#museum,#hall) .split>aside .hd .pic{grid-column:1;grid-row:1/3;width:64px;height:64px}
+html.ui2[data-mode=compact] :is(#museum,#hall) .split>aside .hd h2{grid-column:2;grid-row:1;margin:0}
+html.ui2[data-mode=compact] :is(#museum,#hall) .split>aside .hd .tag2{grid-column:2;grid-row:2;justify-self:start}
+html.ui2[data-mode=compact] :is(#museum,#hall) .split>aside .hd .mt{grid-column:1/-1;width:100%}
+html.ui2[data-mode=compact] :is(#museum,#hall) .split>aside .hd>:not(.pic):not(div):not(h2){grid-column:1/-1}
+html.ui2[data-mode=compact] :is(#museum,#stone,#hall) .split>aside img:not(.ic){max-height:110px;object-fit:cover}
+html.ui2[data-mode=compact] :is(#museum,#stone,#hall) .hero:not(.whero) .btns button{font-size:13px;padding:0 12px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #hall .hero>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #hall .hero h1{display:flex;align-items:baseline;gap:6px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #hall .hero h1 small{font-size:13px;margin:0}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #hall .hero h1 br{display:none}
+html.ui2[data-mode=compact] #hall .trin{grid-template-columns:80px minmax(0,1fr) auto;gap:8px 12px;padding:10px 12px;min-height:0;align-items:center}
+html.ui2[data-mode=compact] #hall .trin .em{width:80px;height:80px;grid-row:1/3}
+html.ui2[data-mode=compact] #hall .trin h2{font-size:17px;margin:0}
+html.ui2[data-mode=compact] #hall .trin p{font-size:13px;line-height:1.35;margin:4px 0 0}
+html.ui2[data-mode=compact] #hall .trin .pg span{font-size:12px}
+html.ui2[data-mode=compact] #hall .trin .rw{grid-column:2/-1;display:flex;gap:10px;align-items:center}
+html.ui2[data-mode=compact] #hall .trin .rw .tcr{width:72px;height:72px;min-height:var(--hit)}
+html.ui2[data-mode=compact] #hall .trin .rw>span{font-size:12px}
+html.ui2[data-mode=compact] :is(#museum,#hall) .split>aside .tag2{font-size:12px;padding:2px 8px;max-width:100%}
+html.ui2 #rBox.rv2 .rinfo>:last-child{position:sticky;bottom:0;z-index:1;padding:8px 0 2px;background:linear-gradient(transparent,var(--r2,#052a31) 30%);width:100%}
+html.ui2 #rBox.rv2 .rinfo>:last-child :is(input,button){min-height:var(--hit)}
+html.ui2[data-mode=compact] #rBox.rv2 p{font-size:14px}
+html.ui2[data-mode=compact] #rBox.rv2 .xpl{font-size:15px}
+/* zone names that would overlap (views.js marksTidy): above the pin, or hidden when both places are taken */
+html.ui2 #marks .mk.up span{top:auto;bottom:calc(100% - .3rem)}
+html.ui2 #marks .mk.nl span{visibility:hidden}
+/* scan on the smallest phones: the zone's story stays left of the dashboard; the reward strip scrolls sideways instead of being cut */
+@media (max-width:700px){html.ui2[data-mode=compact] #field #fLine{max-width:calc(100vw - min(290px,51vw) - 100px)}
+  html.ui2[data-mode=compact] #field #loot ul{overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none;flex-wrap:nowrap;scroll-snap-type:x mandatory}
+  html.ui2[data-mode=compact] #field #loot li{flex:none;scroll-snap-align:start}}
+/* touch targets found by the Phase C measurement: the inscription map dots, the grid/list switch, the wish star, the name field */
+html.ui2 #stone .insm span button[data-ins]{position:relative;width:var(--hit)!important;height:var(--hit)!important;min-width:0;padding:0;margin:0 -10px;border:0!important;background:none!important;box-shadow:none!important}
+html.ui2 #stone .insm span button[data-ins]::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;translate:-50% -50%;border-radius:50%;background:rgba(240,200,120,.35)}
+html.ui2 #stone .insm span button[data-ins].on::before{background:#f0c46a;box-shadow:0 0 6px #f0c46a}
+html.ui2 #stone .har{min-width:var(--hit);min-height:var(--hit)}
+html.ui2 .vt button{min-width:var(--hit);min-height:var(--hit)}
+html.ui2 #shop .hz,html.ui2 #market .hz{min-width:var(--hit);min-height:var(--hit)}
+html.ui2[data-mode=compact] #me .mtop .mnick{min-height:var(--hit)}
+html.ui2 #bSwap small{font-size:12px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) :is(#shop,#museum,#hall,#stone,#quests) .split>.stack{min-width:0}
+html.ui2:is([data-mode=compact],[data-mode=regular]) #shop .tabs4{min-width:0;max-width:100%}
+html.ui2[data-mode=compact] .page .tools :is(label.seek,span.sel){flex:1 1 150px;min-width:0}
+/* body text: 14 px for what is read (descriptions, rules, lore); 12–13 px stays for labels, counters and captions */
+html.ui2:is([data-mode=compact],[data-mode=regular]) #quests :is(.qc2 .ql,.q2side .qrl,.q2side .note){font-size:14px}
+html.ui2:is([data-mode=compact],[data-mode=regular]) :is(#museum,#stone,#hall) .split>aside p{font-size:14px}
+html.ui2 #work .wkm .wbench :is(.note,.q2){font-size:14px}
+html.ui2 #forge .fgn .fx-det p{font-size:14px}
+html.ui2[data-mode=compact] #me .meff .eff li{font-size:14px}
+html.ui2[data-mode=compact] #shop .crt p{font-size:14px!important}
+/* expanded (desktops, and tablets of 1100 × 600 and more, which are touched): the controls keep 48 px, the fine print 12 px */
+html.ui2[data-mode=expanded] .page :is(.hero .btns button,.tabs4>button,.tools :is(input.in,select.in),.arr,.ob,.mtabs button){min-height:var(--hit)}
+html.ui2[data-mode=expanded] .page :is(.arr,.ob){min-width:var(--hit)}
+html.ui2[data-mode=expanded] #field :is(#bScan,#bDeep,#bDig) small{font-size:12px}
+html.ui2[data-mode=expanded] #field #bLeave{min-height:var(--hit)}
+html.ui2[data-mode=expanded] #market .ck input{width:20px;height:20px}
+html.ui2 #pit .tools button{min-height:var(--hit);aspect-ratio:auto;background-size:100% 100%}
+html.ui2:not([data-mode=compact]) #pit .tools button img{height:26px;width:auto}
+/* tablet-size findings of the Phase C measurement */
+html.ui2 #market .need,html.ui2 #hall .badge,html.ui2 #forge .fx-mode span{font-size:max(12px,.8rem)}
+html.ui2 #me .mtop .mnick{min-height:var(--hit)}
+html.ui2:not([data-mode=compact]) #shop :is(.s,.crt .b,.crt .g){min-height:var(--hit)}
+html.ui2 #field :is(#bLeave,#wX){min-height:var(--hit);min-width:var(--hit)}
+html.ui2 #quests .qc2 .qrr{min-height:var(--hit)}
+html.ui2 #wX{min-width:var(--hit);min-height:var(--hit)}
