@@ -1,8 +1,8 @@
 // The painted maps. Each map is one picture: this file places it, moves it, and adds light, sparks and mist on top.
 const PLATES = {
-  island: { src: 'img-0a3abbc8/isle.webp', w: 2064, h: 1188, at: [[339, 617], [883, 797], [506, 436], [1306, 851], [1663, 753], [1499, 439], [209, 414], [433, 889], [531, 224], [1040, 149], [938, 552]], fire: [1545, 330] },
-  sands: { src: 'img-0a3abbc8/sands.webp', w: 1550, h: 995, at: [[661, 714], [1112, 641], [292, 572], [1325, 462], [460, 410], [1056, 219], [1073, 410], [731, 194], [1290, 305], [352, 232], [782, 413]] },
-  fjord: { src: 'img-0a3abbc8/fjord.webp', w: 1548, h: 891, at: [[752, 116], [1121, 177], [1363, 301], [1153, 334], [1288, 461], [1237, 655], [912, 604], [599, 639], [301, 550], [414, 327], [865, 438]] }, ember: { src: 'img-0a3abbc8/ember.webp', w: 1550, h: 995, at: [] }
+  island: { src: 'img-c22ee04e/isle.webp', w: 2064, h: 1188, at: [[339, 617], [883, 797], [506, 436], [1306, 851], [1663, 753], [1499, 439], [209, 414], [433, 889], [531, 224], [1040, 149], [938, 552]], fire: [1545, 330] },
+  sands: { src: 'img-c22ee04e/sands.webp', w: 1550, h: 995, at: [[661, 714], [1112, 641], [292, 572], [1325, 462], [460, 410], [1056, 219], [1073, 410], [731, 194], [1290, 305], [352, 232], [782, 413]] },
+  fjord: { src: 'img-c22ee04e/fjord.webp', w: 1548, h: 891, at: [[752, 116], [1121, 177], [1363, 301], [1153, 334], [1288, 461], [1237, 655], [912, 604], [599, 639], [301, 550], [414, 327], [865, 438]] }, ember: { src: 'img-c22ee04e/ember.webp', w: 1550, h: 995, at: [] }
 };
 // All the maps lie on one sea chart. x, y: the middle of each, in the island picture's own pixels, counted from the middle of Baldur's Island. k: size of the picture on the chart.
 const ISLES = [{ x: 0, y: 0, k: 1 }, { x: 4200, y: 560, k: 1.22 }, { x: 8300, y: -520, k: 1.32 }, { x: 12400, y: 480, k: 1.24 }], UNIT = 2064, CHART = { l: -4100, r: 16500, u: -2700, d: 2700 };
@@ -103,10 +103,10 @@ const SEA = {
   },
   init() {
     this.spread(); this.el = $('sea'); this.o = this.el.getContext('2d'); const all = new Set(['tile', 'whirl', 'whirl2', 'wake', 'serpent', ...this.spots.map(p => p[0]), ...this.ships.map(p => p[0])]);
-    for (const n of all) { const i = this.pics[n] = new Image(); i.onload = () => { i.ok = true; this.key = ''; }; i.src = `img-0a3abbc8/sea/${n}.webp`; } this.spots.sort((a, b) => a[2] - b[2]);
+    for (const n of all) { const i = this.pics[n] = new Image(); i.onload = () => { i.ok = true; this.key = ''; }; i.src = `img-c22ee04e/sea/${n}.webp`; } this.spots.sort((a, b) => a[2] - b[2]);
     const R = rng(8); this.gulls = Array.from({ length: 9 }, (_, i) => ({ c: this.spots.filter(p => /isle|arch|stones/.test(p[0]))[i * 2 % 20], r: 120 + R() * 150, v: (.16 + R() * .14) * (i % 2 ? 1 : -1), p: R() * 6 }));
   },
-  resize() { this.lite = document.documentElement.classList.contains('phone'); const k = this.k = Math.min(devicePixelRatio || 1, this.lite ? 1.5 : 2); this.el.width = Math.round(innerWidth * k); this.el.height = Math.round(innerHeight * k); this.key = ''; },
+  resize() { this.lite = document.documentElement.classList.contains('phone'); const k = this.k = Math.min(devicePixelRatio || 1, window.UI2 && window.GFX ? GFX.dpr : this.lite ? 1.5 : 2);   /* new layout: the graphics setting */ this.el.width = Math.round(innerWidth * k); this.el.height = Math.round(innerHeight * k); this.key = ''; },
   pic(n, x, y, size, flip, a = 1, lift = 0) { const i = this.pics[n]; if (!i.ok) return; const w = i.width * size * this.s, h = i.height * size * this.s, X = this.ox + x * this.s, Y = this.oy + y * this.s + lift; if (X + w / 2 < 0 || X - w / 2 > innerWidth || Y + h / 2 < 0 || Y - h / 2 > innerHeight) return; const o = this.o; o.globalAlpha = a; if (flip) { o.save(); o.translate(X, 0); o.scale(-1, 1); o.drawImage(i, -w / 2, Y - h / 2, w, h); o.restore(); } else o.drawImage(i, X - w / 2, Y - h / 2, w, h); },
   // The opening view stays calm where text and panels sit; those places fill up as soon as the map is moved.
   veil(x, y) { x -= MAP.O.x; y -= MAP.O.y; const near = this.near; return near >= 1 || !MAP.wide() ? 1 : clamp(near + Math.min(clamp((x + (MAP.intro || y > -330 ? 1250 : 560)) / 200), clamp((MAP.intro ? 760 : 1000) - y, 0, 100) / 100)); },
@@ -158,4 +158,4 @@ const SEA = {
   birds(o) { const s = this.s; o.strokeStyle = '#e9f3ee'; o.lineCap = 'round'; o.lineJoin = 'round'; for (const b of this.gulls) { if (!b.c || this.veil(b.c[1], b.c[2]) < .5) continue; const q = this.t * b.v + b.p, x = this.ox + (b.c[1] + Math.cos(q) * b.r) * s, y = this.oy + (b.c[2] - 150 + Math.sin(q) * b.r * .4) * s, f = Math.sin(this.t * 6 + b.p) * .5 + .15, z = 13 * s; if (x < -20 || x > innerWidth + 20 || y < 0 || y > innerHeight) continue; o.globalAlpha = .8; o.lineWidth = Math.max(1, 3 * s); o.beginPath(); o.moveTo(x - z, y - f * z); o.quadraticCurveTo(x - z * .45, y - z * .55, x, y); o.quadraticCurveTo(x + z * .45, y - z * .55, x + z, y - f * z); o.stroke(); } o.globalAlpha = 1; }
 };
 // A small view of one place on a map, for site panels, lists and origin maps. w, h: shape of the window; k: how much of the map it shows.
-function view2(wd, i, w, h, k = .3) { const P = PLATES[wd.id]; if (!P) return ''; if (!P.at[i]) return 'background-image:url(img-0a3abbc8/work/stage.webp);background-size:cover;background-position:50% 35%'; const [x, y] = P.at[i], vw = P.w * k, s = 100 / k, px = clamp((x - vw / 2) / (P.w - vw)) * 100, vh = vw * h / w, py = clamp((y - vh * .56) / (P.h - vh)) * 100; return `background-image:url(${P.src});background-size:${s.toFixed(0)}% auto;background-position:${px.toFixed(1)}% ${py.toFixed(1)}%`; }
+function view2(wd, i, w, h, k = .3) { const P = PLATES[wd.id]; if (!P) return ''; if (!P.at[i]) return 'background-image:url(img-c22ee04e/work/stage.webp);background-size:cover;background-position:50% 35%'; const [x, y] = P.at[i], vw = P.w * k, s = 100 / k, px = clamp((x - vw / 2) / (P.w - vw)) * 100, vh = vw * h / w, py = clamp((y - vh * .56) / (P.h - vh)) * 100; return `background-image:url(${P.src});background-size:${s.toFixed(0)}% auto;background-position:${px.toFixed(1)}% ${py.toFixed(1)}%`; }

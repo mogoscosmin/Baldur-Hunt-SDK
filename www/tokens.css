@@ -1,0 +1,41 @@
+/* Design tokens of the new layout (mobile spec v1.0, Phase B). One place for type, spacing, touch sizes, colours, frames and safe areas.
+   The values are in CSS pixels of the real screen: nothing in the new layout is scaled. Everything here applies only with html.ui2,
+   so the old layout (the rollback) is untouched. The three modes come from fit.js (html[data-mode]). */
+html.ui2{
+  /* type: captions 12–14, body 14–16, headings 18–24 (spec §3). Nothing smaller than --fs-cap. */
+  --fs-cap:12px;--fs-sm:13px;--fs-body:15px;--fs-lg:16px;--fs-h3:18px;--fs-h2:21px;--fs-h1:24px;
+  --lh-tight:1.15;--lh:1.4;
+  /* spacing */
+  --sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;
+  /* touch: primary controls are at least this big, and hit areas never overlap */
+  --hit:48px;--gap-hit:8px;
+  /* colours: dark teal and emerald grounds, antique gold, cyan light (the game's palette, look.css) */
+  --bg0:#02171c;--bg1:#04222a;--bg2:#063139;--bg3:#0a3f47;--emer:#0d4a44;
+  --gold1:#f6dc96;--gold2:#e0b25a;--gold3:#a87a2e;--gold4:#5c4217;
+  --goldline:linear-gradient(90deg,#7a5a22,#f2d088 18%,#b8892f 50%,#f2d088 82%,#7a5a22);
+  --goldv:linear-gradient(#f7e2a4,#d6a64c 45%,#9c6e25 55%,#e9c574);
+  --tx:#f4ecd8;--tx2:#c9d6cf;--tx3:#93a9a3;--cy:#6ff0f5;--cy2:#2bc6d2;
+  --okc:#62e095;--warn:#f2b84b;--bad:#ff7a6b;
+  /* rarity: colour, and always a word and an icon shape as well (ui.css .bh-rar) */
+  --r-common:#b9c6c0;--r-uncommon:#7fe08f;--r-original:#e9dcc0;--r-rare:#5fb8ff;--r-epic:#c48bff;--r-legendary:#ffb340;--r-mythic:#ff6f6f;
+  /* frames */
+  --fr-w:1.5px;--rad:10px;--rad-sm:7px;
+  --panel:linear-gradient(160deg,rgba(10,63,71,.96),rgba(4,34,42,.97) 55%,rgba(2,23,28,.98));
+  --shadow:0 6px 18px rgba(0,0,0,.45);
+  --focus:0 0 0 2px #02171c,0 0 0 4px #ffd27a;
+  /* safe areas: the browser's (env) or the app's own variables on older Android web views, whichever is larger. Never both added. */
+  --sa-t:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));
+  --sa-r:max(env(safe-area-inset-right,0px),var(--safe-area-inset-right,0px));
+  --sa-b:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));
+  --sa-l:max(env(safe-area-inset-left,0px),var(--safe-area-inset-left,0px));
+  /* the header: its height per mode; pages start under it */
+  --hdr:56px;--hdr-pad:var(--sp2);
+  /* how many card columns a grid aims for */
+  --card-min:148px;
+}
+html.ui2[data-mode=compact]{--hdr:52px;--hdr-pad:6px;--card-min:132px;--sp5:16px;--sp6:24px}
+html.ui2[data-mode=regular]{--hdr:60px;--card-min:150px}
+html.ui2[data-mode=expanded]{--hdr:76px;--card-min:168px;--fs-body:16px;--fs-h1:28px;--fs-h2:23px}
+/* reduced motion: animations of the interface stop (the game's own effects follow the graphics setting) */
+@media (prefers-reduced-motion:reduce){html.ui2{--motion:0}}
+html.ui2.gfx-low,html.ui2.rm{--motion:0}

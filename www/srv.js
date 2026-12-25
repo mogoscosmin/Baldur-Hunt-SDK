@@ -28,13 +28,14 @@ const SRV = (() => {
       if (ONCE.has(action) || i >= 3 || !(RETRY.has(st) || (st === 429 && i === 0))) break;
       await new Promise(res => setTimeout(res, (st === 429 ? 2500 : [600, 1500, 3000][i]) * (0.8 + Math.random() * 0.4)));
     }
+    if (window.UI) { if (j) UI.net.ok(); else UI.net.fail(); }   // no answer after the retries: the connection banner (new layout)
     if (j && j.view) apply(j.view, action === 'travel'); return j || { error: 'server' };
   }
   // The server's state goes into S; what carries no value (name, sound, language, news, favourites, cart) stays the browser's.
   function apply(v, keepWorld) {
     for (const k of ECO) if (k in v) S[k] = v[k]; S.stat = { ...S.stat, ...v.stat }; if (!keepWorld) S.world = v.world;
     v.w.forEach((x, i) => { const w = S.w[i] || (S.w[i] = newWorld()); w.own = x.own; w.seen = x.seen; w.slots = x.slots; w.solved = x.solved; w.ended = x.ended; });
-    S.tal = v.tal.map(q => q && { w: q.w, k: q.k, c: q.c }); S.ids = v.ids; sess = v.sess; SV.quests = v.quests || null; SV.blindCost = v.blindCost; SV.sell = v.sell; SV.scrapLeft = v.scrapLeft; if (!keepWorld && WD !== WORLDS[S.world]) enterWorld(S.world); else W = S.w[S.world];
+    S.tal = v.tal.map(q => q && { w: q.w, k: q.k, c: q.c }); S.ids = v.ids; sess = v.sess; SV.quests = v.quests || null; if (v.energy && typeof v.energy === 'object') ECON.energy = { ...ECON.energy, ...v.energy };   /* the Energy costs shown on every action are the server's (C7) */ SV.blindCost = v.blindCost; SV.sell = v.sell; SV.scrapLeft = v.scrapLeft; if (!keepWorld && WD !== WORLDS[S.world]) enterWorld(S.world); else W = S.w[S.world];
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } if (typeof hudPaint === 'function' && ready()) hudPaint(); if (typeof questBadge === 'function' && ready()) questBadge();
     if (v.ecoNote && ready()) { let seen = ''; try { seen = localStorage.getItem('bh.eco2') || ''; } catch (e) { } if (!seen) { try { localStorage.setItem('bh.eco2', '1'); } catch (e) { } const n = v.ecoNote; setTimeout(() => toast(t('ecoNote', { s: num(n.scans) }).replace('{k}', n.refund ? t('ecoKeys', { g: num(n.refund) }) : '')), 1500); } }
   }

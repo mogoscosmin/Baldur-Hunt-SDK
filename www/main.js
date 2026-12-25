@@ -35,6 +35,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { delete F.keys[e.key]; }); addEventListener('blur', () => { F.keys = {}; });
 addEventListener('visibilitychange', () => { if (A.x) document.hidden ? A.x.suspend().catch(() => { }) : S.sound && A.x.resume().catch(() => { }); });
 addEventListener('resize', () => { MAP.resize(true); if (F.i >= 0) sizeField(); });
+addEventListener('gfx', () => { MAP.resize(true); if (F.i >= 0) sizeField(); });   // the graphics setting changed: the map and the scan field are drawn again at the new resolution
 
 /* ---------- loop ---------- */
 let last = 0, farOn = false, tinyOn = false;

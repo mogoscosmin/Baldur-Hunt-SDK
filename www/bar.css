@@ -2,79 +2,79 @@
    with a strip of the plain band repeated between them on wide screens. One unit (--u) is one pixel of the picture; it follows the width
    of the window up to .75px, and the height of the window too, so the bar never eats a short screen. Every live part (counters, labels,
    the level, the glow under the open page) is drawn on its place in the picture. Below 1101px the flat bar of look.css stays. */
-.hart{display:none}.hgl,.hgr{display:contents}
+:where(html:not(.ui2)) .hart{display:none}:where(html:not(.ui2)) .hgl,:where(html:not(.ui2)) .hgr{display:contents}
 @media(min-width:1101px){
-:root{--hh:calc(152*min(100vw / 2172,.75px,100vh / 1150))}
-#hud{--u:min(100cqw / 2172,.75px,100vh / 1150);container-type:inline-size;display:block;height:var(--hh);padding:0;gap:0;background:none!important;box-shadow:none!important}
-.hart{display:block;position:absolute;inset:0 0 auto;height:calc(183*var(--u));pointer-events:none;filter:drop-shadow(0 calc(4*var(--u)) calc(6*var(--u)) rgba(0,0,0,.45))}
-.hart b{position:absolute;top:0;height:100%;background:0 0/100% 100% no-repeat}
-.hart .hl{left:0;width:calc(930*var(--u));background-image:url(img-0a3abbc8/bar/l.webp)}
-.hart .hr{right:0;width:calc(1242*var(--u));background-image:url(img-0a3abbc8/bar/r.webp)}
-.hart .hs{left:calc(929*var(--u));right:calc(1241*var(--u));background:url(img-0a3abbc8/bar/s.webp) 0 0/auto 100% repeat-x}
-.hart .hv{right:calc(1241*var(--u));width:calc(53*var(--u));height:calc(76*var(--u));background-image:url(img-0a3abbc8/bar/v.webp)}
-.hgl,.hgr{display:block;position:absolute;top:0;height:calc(152*var(--u))}.hgl{left:0;width:calc(930*var(--u))}.hgr{right:0;width:calc(1242*var(--u))}
-.hgl>*,.hgr>*{position:absolute!important;margin:0!important}
-#hud .vr,#hud #pRel{display:none}
-#hud button:focus-visible,#hud #nav button:focus-visible{outline:2px solid #ffd27a;outline-offset:-2px;border-radius:calc(10*var(--u))}
+:root:where(:not(.ui2)){--hh:calc(152*min(100vw / 2172,.75px,100vh / 1150))}
+:where(html:not(.ui2)) #hud{--u:min(100cqw / 2172,.75px,100vh / 1150);container-type:inline-size;display:block;height:var(--hh);padding:0;gap:0;background:none!important;box-shadow:none!important}
+:where(html:not(.ui2)) .hart{display:block;position:absolute;inset:0 0 auto;height:calc(183*var(--u));pointer-events:none;filter:drop-shadow(0 calc(4*var(--u)) calc(6*var(--u)) rgba(0,0,0,.45))}
+:where(html:not(.ui2)) .hart b{position:absolute;top:0;height:100%;background:0 0/100% 100% no-repeat}
+:where(html:not(.ui2)) .hart .hl{left:0;width:calc(930*var(--u));background-image:url(img-c22ee04e/bar/l.webp)}
+:where(html:not(.ui2)) .hart .hr{right:0;width:calc(1242*var(--u));background-image:url(img-c22ee04e/bar/r.webp)}
+:where(html:not(.ui2)) .hart .hs{left:calc(929*var(--u));right:calc(1241*var(--u));background:url(img-c22ee04e/bar/s.webp) 0 0/auto 100% repeat-x}
+:where(html:not(.ui2)) .hart .hv{right:calc(1241*var(--u));width:calc(53*var(--u));height:calc(76*var(--u));background-image:url(img-c22ee04e/bar/v.webp)}
+:where(html:not(.ui2)) .hgl,:where(html:not(.ui2)) .hgr{display:block;position:absolute;top:0;height:calc(152*var(--u))}:where(html:not(.ui2)) .hgl{left:0;width:calc(930*var(--u))}:where(html:not(.ui2)) .hgr{right:0;width:calc(1242*var(--u))}
+:where(html:not(.ui2)) .hgl>*,:where(html:not(.ui2)) .hgr>*{position:absolute!important;margin:0!important}
+:where(html:not(.ui2)) #hud .vr,:where(html:not(.ui2)) #hud #pRel{display:none}
+:where(html:not(.ui2)) #hud button:focus-visible,:where(html:not(.ui2)) #hud #nav button:focus-visible{outline:2px solid #ffd27a;outline-offset:-2px;border-radius:calc(10*var(--u))}
 /* logo and title are in the picture: the button keeps its name for screen readers */
-#hud #bHome{left:calc(58*var(--u));top:calc(30*var(--u));width:calc(345*var(--u));height:calc(120*var(--u));border-radius:calc(60*var(--u))}#hud #bHome>*{opacity:0}
-#hud #bHome:hover{background:radial-gradient(closest-side at 17% 50%,rgba(255,214,130,.16),transparent)}
+:where(html:not(.ui2)) #hud #bHome{left:calc(58*var(--u));top:calc(30*var(--u));width:calc(345*var(--u));height:calc(120*var(--u));border-radius:calc(60*var(--u))}:where(html:not(.ui2)) #hud #bHome>*{opacity:0}
+:where(html:not(.ui2)) #hud #bHome:hover{background:radial-gradient(closest-side at 17% 50%,rgba(255,214,130,.16),transparent)}
 /* the bar sits at the top of the page and scrolls away with it (views.js, hudSlide): pages now start under the bar, inside their own scroll */
-#hud{top:calc(-1*var(--hs,0px))}
-.page{top:0;padding-top:var(--hh);background-origin:content-box}
-#pop{top:calc(max(0px,var(--hh) - var(--hs,0px)) + .2rem)}
-#mDet{top:calc(max(0px,var(--hh) - var(--hs,0px)) + .5rem)}
-.ztop{top:calc(max(0px,var(--hh) - var(--hs,0px)) - .4rem)}
-:where(#more) #chap{top:calc(max(0px,var(--hh) - var(--hs,0px)))}
-:where(#more) .wpb aside nav{top:calc(max(0px,var(--hh) - var(--hs,0px)) + 4rem)}
+:where(html:not(.ui2)) #hud{top:calc(-1*var(--hs,0px))}
+:where(html:not(.ui2)) .page{top:0;padding-top:var(--hh);background-origin:content-box}
+:where(html:not(.ui2)) #pop{top:calc(max(0px,var(--hh) - var(--hs,0px)) + .2rem)}
+:where(html:not(.ui2)) #mDet{top:calc(max(0px,var(--hh) - var(--hs,0px)) + .5rem)}
+:where(html:not(.ui2)) .ztop{top:calc(max(0px,var(--hh) - var(--hs,0px)) - .4rem)}
+:where(html:not(.ui2)) :where(#more) #chap{top:calc(max(0px,var(--hh) - var(--hs,0px)))}
+:where(html:not(.ui2)) :where(#more) .wpb aside nav{top:calc(max(0px,var(--hh) - var(--hs,0px)) + 4rem)}
 /* the front page's words start where they did under the old, lower bar, unless the painted bar reaches further down */
-#hero{padding-top:max(calc(var(--hh) + 1rem),7.9rem)}
-@media(max-height:760px){#hero{padding-top:max(calc(var(--hh) + .8rem),6.1rem)}}
-@media(min-height:761px) and (max-height:830px){#hero{padding-top:max(calc(var(--hh) + .8rem),5.8rem)}}
+:where(html:not(.ui2)) #hero{padding-top:max(calc(var(--hh) + 1rem),7.9rem)}
+@media(max-height:760px){:where(html:not(.ui2)) #hero{padding-top:max(calc(var(--hh) + .8rem),6.1rem)}}
+@media(min-height:761px) and (max-height:830px){:where(html:not(.ui2)) #hero{padding-top:max(calc(var(--hh) + .8rem),5.8rem)}}
 /* the three counters: their frames and icons are painted, the words and numbers are live */
-#hud .hgl .pill{display:block;min-height:0;padding:0;top:calc(56*var(--u));height:calc(68*var(--u));border-radius:calc(8*var(--u))}#hud .hgl .pill::before{display:none}
-#hud .hgl .pill>.ic,#hud .hgl .pill>img{visibility:hidden}
-#hud .hgl .pill:hover{background:linear-gradient(rgba(130,230,220,.07),rgba(130,230,220,.03))}
-#hud .hgl .pill>span{position:absolute;top:calc(7*var(--u));display:block;white-space:nowrap}
-#hud .hgl .pill small{display:block;font:600 calc(18.5*var(--u))/calc(24*var(--u)) var(--head);color:#f6f0e2;letter-spacing:0;text-shadow:0 1px 2px #000;transform:scaleX(.86);transform-origin:0 50%}
-#hud .hgl .pill b{display:block;font:700 calc(25*var(--u))/calc(28*var(--u)) var(--head);color:#f3b738;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.8);transform:scaleX(.9);transform-origin:0 50%}
-#hud #pScan{left:calc(424*var(--u));width:calc(119*var(--u))}#hud #pScan>span{left:calc(64*var(--u))}
-#hud #pScan .ptm{left:calc(15*var(--u));right:calc(12*var(--u));top:calc(60*var(--u));bottom:auto;height:calc(3.5*var(--u));border-radius:calc(2*var(--u));background:rgba(6,40,44,.85)}
-#hud #bWal{left:calc(555*var(--u));width:calc(197*var(--u))}#hud #bWal>span{left:calc(70*var(--u))}
-#hud #pFree{left:calc(763*var(--u));width:calc(153*var(--u))}#hud #pFree>span{left:calc(52*var(--u));top:calc(19*var(--u))}#hud #pFree small{display:none}#hud #pFree b{font-size:calc(25.5*var(--u));color:#e4f7f3;letter-spacing:.02em}
+:where(html:not(.ui2)) #hud .hgl .pill{display:block;min-height:0;padding:0;top:calc(56*var(--u));height:calc(68*var(--u));border-radius:calc(8*var(--u))}:where(html:not(.ui2)) #hud .hgl .pill::before{display:none}
+:where(html:not(.ui2)) #hud .hgl .pill>.ic,:where(html:not(.ui2)) #hud .hgl .pill>img{visibility:hidden}
+:where(html:not(.ui2)) #hud .hgl .pill:hover{background:linear-gradient(rgba(130,230,220,.07),rgba(130,230,220,.03))}
+:where(html:not(.ui2)) #hud .hgl .pill>span{position:absolute;top:calc(7*var(--u));display:block;white-space:nowrap}
+:where(html:not(.ui2)) #hud .hgl .pill small{display:block;font:600 calc(18.5*var(--u))/calc(24*var(--u)) var(--head);color:#f6f0e2;letter-spacing:0;text-shadow:0 1px 2px #000;transform:scaleX(.86);transform-origin:0 50%}
+:where(html:not(.ui2)) #hud .hgl .pill b{display:block;font:700 calc(25*var(--u))/calc(28*var(--u)) var(--head);color:#f3b738;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.8);transform:scaleX(.9);transform-origin:0 50%}
+:where(html:not(.ui2)) #hud #pScan{left:calc(424*var(--u));width:calc(119*var(--u))}:where(html:not(.ui2)) #hud #pScan>span{left:calc(64*var(--u))}
+:where(html:not(.ui2)) #hud #pScan .ptm{left:calc(15*var(--u));right:calc(12*var(--u));top:calc(60*var(--u));bottom:auto;height:calc(3.5*var(--u));border-radius:calc(2*var(--u));background:rgba(6,40,44,.85)}
+:where(html:not(.ui2)) #hud #bWal{left:calc(555*var(--u));width:calc(197*var(--u))}:where(html:not(.ui2)) #hud #bWal>span{left:calc(70*var(--u))}
+:where(html:not(.ui2)) #hud #pFree{left:calc(763*var(--u));width:calc(153*var(--u))}:where(html:not(.ui2)) #hud #pFree>span{left:calc(52*var(--u));top:calc(19*var(--u))}:where(html:not(.ui2)) #hud #pFree small{display:none}:where(html:not(.ui2)) #hud #pFree b{font-size:calc(25.5*var(--u));color:#e4f7f3;letter-spacing:.02em}
 /* the menu: arches and icons are painted; each button covers its tab, the label is live */
-#hud #nav{position:absolute;inset:0;margin:0;display:block;gap:0;zoom:1!important}
-#hud #nav>button{position:absolute;top:0;height:calc(150*var(--u));min-width:0;padding:0;font:700 calc(21.5*var(--u))/1 var(--head);color:#f7eedb;letter-spacing:-.015em;text-shadow:0 calc(2*var(--u)) calc(3*var(--u)) rgba(0,0,0,.75);border-radius:calc(60*var(--u)) calc(60*var(--u)) 0 0}
-#hud #nav>button>span{position:absolute;left:0;right:0;top:calc(83*var(--u));text-align:center;white-space:nowrap}
-#hud #nav>button::before{content:'';position:absolute;inset:calc(2*var(--u)) calc(12*var(--u)) calc(70*var(--u));border-radius:50% 50% 30% 30%;background:radial-gradient(closest-side,rgba(255,220,140,.2),transparent);opacity:0;transition:opacity .2s}
-#hud #nav>button:hover::before{opacity:1}#hud #nav>button:hover{color:#ffe6a6}
-#hud #nav>[aria-current=page]{color:#ffd54a;text-shadow:0 0 calc(10*var(--u)) rgba(255,184,50,.75),0 calc(2*var(--u)) calc(3*var(--u)) rgba(0,0,0,.6)}
-#hud #nav>[aria-current=page]::after{content:'';position:absolute;left:50%;right:auto;bottom:auto;top:calc(95*var(--u));width:calc(182*var(--u));height:calc(51*var(--u));transform:translateX(-50%);background:url(img-0a3abbc8/bar/g.webp) 0 0/100% 100% no-repeat;mix-blend-mode:screen;pointer-events:none}
-@supports(mix-blend-mode:plus-lighter){#hud #nav>[aria-current=page]::after{mix-blend-mode:plus-lighter}}
-#hud #nav .dot::before{right:calc(34*var(--u));top:calc(10*var(--u));width:calc(13*var(--u));height:calc(13*var(--u));opacity:1;inset:calc(10*var(--u)) calc(34*var(--u)) auto auto;border-radius:50%;background:radial-gradient(#ffe08a,#f2a42a);box-shadow:0 0 calc(8*var(--u)) #ffb340}
-#hud #bMaps{left:calc(30*var(--u));width:calc(120*var(--u))}#hud #bMus{left:calc(150*var(--u));width:calc(120*var(--u))}#hud #bStone{left:calc(270*var(--u));width:calc(120*var(--u))}#hud #bHall{left:calc(390*var(--u));width:calc(120*var(--u))}#hud #bWork{left:calc(510*var(--u));width:calc(120*var(--u))}#bForge{left:calc(630*var(--u));width:calc(120*var(--u))}#hud #bMarket{left:calc(750*var(--u));width:calc(120*var(--u))}#hud #bShop{left:calc(870*var(--u));width:calc(120*var(--u))}
+:where(html:not(.ui2)) #hud #nav{position:absolute;inset:0;margin:0;display:block;gap:0;zoom:1!important}
+:where(html:not(.ui2)) #hud #nav>button{position:absolute;top:0;height:calc(150*var(--u));min-width:0;padding:0;font:700 calc(21.5*var(--u))/1 var(--head);color:#f7eedb;letter-spacing:-.015em;text-shadow:0 calc(2*var(--u)) calc(3*var(--u)) rgba(0,0,0,.75);border-radius:calc(60*var(--u)) calc(60*var(--u)) 0 0}
+:where(html:not(.ui2)) #hud #nav>button>span{position:absolute;left:0;right:0;top:calc(83*var(--u));text-align:center;white-space:nowrap}
+:where(html:not(.ui2)) #hud #nav>button::before{content:'';position:absolute;inset:calc(2*var(--u)) calc(12*var(--u)) calc(70*var(--u));border-radius:50% 50% 30% 30%;background:radial-gradient(closest-side,rgba(255,220,140,.2),transparent);opacity:0;transition:opacity .2s}
+:where(html:not(.ui2)) #hud #nav>button:hover::before{opacity:1}:where(html:not(.ui2)) #hud #nav>button:hover{color:#ffe6a6}
+:where(html:not(.ui2)) #hud #nav>[aria-current=page]{color:#ffd54a;text-shadow:0 0 calc(10*var(--u)) rgba(255,184,50,.75),0 calc(2*var(--u)) calc(3*var(--u)) rgba(0,0,0,.6)}
+:where(html:not(.ui2)) #hud #nav>[aria-current=page]::after{content:'';position:absolute;left:50%;right:auto;bottom:auto;top:calc(95*var(--u));width:calc(182*var(--u));height:calc(51*var(--u));transform:translateX(-50%);background:url(img-c22ee04e/bar/g.webp) 0 0/100% 100% no-repeat;mix-blend-mode:screen;pointer-events:none}
+@supports(mix-blend-mode:plus-lighter){:where(html:not(.ui2)) #hud #nav>[aria-current=page]::after{mix-blend-mode:plus-lighter}}
+:where(html:not(.ui2)) #hud #nav .dot::before{right:calc(34*var(--u));top:calc(10*var(--u));width:calc(13*var(--u));height:calc(13*var(--u));opacity:1;inset:calc(10*var(--u)) calc(34*var(--u)) auto auto;border-radius:50%;background:radial-gradient(#ffe08a,#f2a42a);box-shadow:0 0 calc(8*var(--u)) #ffb340}
+:where(html:not(.ui2)) #hud #bMaps{left:calc(30*var(--u));width:calc(120*var(--u))}:where(html:not(.ui2)) #hud #bMus{left:calc(150*var(--u));width:calc(120*var(--u))}:where(html:not(.ui2)) #hud #bStone{left:calc(270*var(--u));width:calc(120*var(--u))}:where(html:not(.ui2)) #hud #bHall{left:calc(390*var(--u));width:calc(120*var(--u))}:where(html:not(.ui2)) #hud #bWork{left:calc(510*var(--u));width:calc(120*var(--u))}:where(html:not(.ui2)) #bForge{left:calc(630*var(--u));width:calc(120*var(--u))}:where(html:not(.ui2)) #hud #bMarket{left:calc(750*var(--u));width:calc(120*var(--u))}:where(html:not(.ui2)) #hud #bShop{left:calc(870*var(--u));width:calc(120*var(--u))}
 /* the bell is painted; the dot says there is news */
-#hud #bBell{left:calc(1021*var(--u));top:calc(58*var(--u));width:calc(44*var(--u));height:calc(52*var(--u));border-radius:calc(12*var(--u))}#hud #bBell .ic{visibility:hidden}
-#hud #bBell.on::after{left:calc(31*var(--u));right:auto;top:calc(2*var(--u));width:calc(12*var(--u));height:calc(12*var(--u));background:radial-gradient(#ffe7a0,#f4ac2c 60%,#d88a1a);box-shadow:0 0 calc(9*var(--u)) calc(2*var(--u)) rgba(255,180,60,.7)}
-#hud #bBell:hover{background:radial-gradient(closest-side,rgba(255,240,200,.14),transparent)}
+:where(html:not(.ui2)) #hud #bBell{left:calc(1021*var(--u));top:calc(58*var(--u));width:calc(44*var(--u));height:calc(52*var(--u));border-radius:calc(12*var(--u))}:where(html:not(.ui2)) #hud #bBell .ic{visibility:hidden}
+:where(html:not(.ui2)) #hud #bBell.on::after{left:calc(31*var(--u));right:auto;top:calc(2*var(--u));width:calc(12*var(--u));height:calc(12*var(--u));background:radial-gradient(#ffe7a0,#f4ac2c 60%,#d88a1a);box-shadow:0 0 calc(9*var(--u)) calc(2*var(--u)) rgba(255,180,60,.7)}
+:where(html:not(.ui2)) #hud #bBell:hover{background:radial-gradient(closest-side,rgba(255,240,200,.14),transparent)}
 /* the medallion is the profile; the level is written on its gold coin */
-#hud #bMe{left:calc(1089*var(--u));top:calc(37*var(--u));width:calc(98*var(--u));height:calc(98*var(--u));border-radius:50%}#hud #bMe .ic{visibility:hidden}
-#hud #bMe:hover{background:radial-gradient(closest-side,rgba(255,226,150,.16),transparent)}
-#hud #bMe em{left:calc(68*var(--u));top:calc(58*var(--u));right:auto;bottom:auto;width:calc(30*var(--u));height:calc(30*var(--u));min-width:0;padding:0;display:grid;place-items:center;border-radius:50%;background:none;box-shadow:none;font:700 calc(19*var(--u))/1 var(--head);color:#2f1c04;text-shadow:0 1px 0 rgba(255,236,180,.5)}
+:where(html:not(.ui2)) #hud #bMe{left:calc(1089*var(--u));top:calc(37*var(--u));width:calc(98*var(--u));height:calc(98*var(--u));border-radius:50%}:where(html:not(.ui2)) #hud #bMe .ic{visibility:hidden}
+:where(html:not(.ui2)) #hud #bMe:hover{background:radial-gradient(closest-side,rgba(255,226,150,.16),transparent)}
+:where(html:not(.ui2)) #hud #bMe em{left:calc(68*var(--u));top:calc(58*var(--u));right:auto;bottom:auto;width:calc(30*var(--u));height:calc(30*var(--u));min-width:0;padding:0;display:grid;place-items:center;border-radius:50%;background:none;box-shadow:none;font:700 calc(19*var(--u))/1 var(--head);color:#2f1c04;text-shadow:0 1px 0 rgba(255,236,180,.5)}
 /* signed out on the website: "Sign in" takes the bell's place */
-#hud:has(.sin) #bBell{display:none}
-#hud .hgr .sin{left:calc(992*var(--u));top:calc(66*var(--u));height:calc(40*var(--u));min-height:0;padding:0 calc(14*var(--u));font:600 calc(18*var(--u))/1 var(--head);white-space:nowrap}
+:where(html:not(.ui2)) #hud:has(.sin) #bBell{display:none}
+:where(html:not(.ui2)) #hud .hgr .sin{left:calc(992*var(--u));top:calc(66*var(--u));height:calc(40*var(--u));min-height:0;padding:0 calc(14*var(--u));font:600 calc(18*var(--u))/1 var(--head);white-space:nowrap}
 }
-@media(min-width:1241px){.crt{top:calc(max(0px,var(--hh) - var(--hs,0px)) + 1rem)}}
+@media(min-width:1241px){:where(html:not(.ui2)) .crt{top:calc(max(0px,var(--hh) - var(--hs,0px)) + 1rem)}}
 
-#bStone>span{top:calc(84.5*var(--u));font-size:calc(19.5*var(--u));letter-spacing:-.03em}
+:where(html:not(.ui2)) #bStone>span{top:calc(84.5*var(--u));font-size:calc(19.5*var(--u));letter-spacing:-.03em}
 @media(min-width:1101px){
 /* Quests (GDD v2.0 §8): a live button beside the Energy counter, in the bar's own colours; the badge counts quests ready to claim */
-#hud #bQuest{position:absolute;left:calc(935*var(--u));top:calc(56*var(--u));height:calc(68*var(--u));width:calc(168*var(--u));min-height:0;min-width:0;padding:0 calc(14*var(--u)) 0 calc(10*var(--u));display:flex;align-items:center;gap:calc(8*var(--u));border-radius:calc(10*var(--u));border:calc(2.5*var(--u)) solid #b8862e;background:linear-gradient(180deg,#0d3a3c,#06201f);box-shadow:inset 0 0 calc(10*var(--u)) rgba(0,0,0,.6),0 calc(2*var(--u)) calc(6*var(--u)) rgba(0,0,0,.5);font:700 calc(21*var(--u))/1 var(--head);color:#f6ead0;text-shadow:0 1px 2px #000;white-space:nowrap}
-#hud #bQuest .ic{width:calc(36*var(--u));height:calc(36*var(--u));flex:none;color:#f3b738}
-#hud #bQuest:hover,#hud #bQuest[aria-current=page]{border-color:#f1c56b;color:#ffd54a;box-shadow:inset 0 0 calc(10*var(--u)) rgba(0,0,0,.5),0 0 calc(12*var(--u)) rgba(255,190,70,.45)}
-#hud #bQuest em{position:absolute;right:calc(-9*var(--u));top:calc(-11*var(--u));min-width:calc(28*var(--u));height:calc(28*var(--u));padding:0 calc(6*var(--u));display:grid;place-items:center;border-radius:calc(14*var(--u));background:radial-gradient(#ffe7a0,#f4ac2c 60%,#d88a1a);color:#2a1700;font:800 calc(17*var(--u))/1 var(--text);font-style:normal;box-shadow:0 0 calc(9*var(--u)) rgba(255,180,60,.75)}
-#hud #bQuest em[hidden]{display:none}
+:where(html:not(.ui2)) #hud #bQuest{position:absolute;left:calc(935*var(--u));top:calc(56*var(--u));height:calc(68*var(--u));width:calc(168*var(--u));min-height:0;min-width:0;padding:0 calc(14*var(--u)) 0 calc(10*var(--u));display:flex;align-items:center;gap:calc(8*var(--u));border-radius:calc(10*var(--u));border:calc(2.5*var(--u)) solid #b8862e;background:linear-gradient(180deg,#0d3a3c,#06201f);box-shadow:inset 0 0 calc(10*var(--u)) rgba(0,0,0,.6),0 calc(2*var(--u)) calc(6*var(--u)) rgba(0,0,0,.5);font:700 calc(21*var(--u))/1 var(--head);color:#f6ead0;text-shadow:0 1px 2px #000;white-space:nowrap}
+:where(html:not(.ui2)) #hud #bQuest .ic{width:calc(36*var(--u));height:calc(36*var(--u));flex:none;color:#f3b738}
+:where(html:not(.ui2)) #hud #bQuest:hover,:where(html:not(.ui2)) #hud #bQuest[aria-current=page]{border-color:#f1c56b;color:#ffd54a;box-shadow:inset 0 0 calc(10*var(--u)) rgba(0,0,0,.5),0 0 calc(12*var(--u)) rgba(255,190,70,.45)}
+:where(html:not(.ui2)) #hud #bQuest em{position:absolute;right:calc(-9*var(--u));top:calc(-11*var(--u));min-width:calc(28*var(--u));height:calc(28*var(--u));padding:0 calc(6*var(--u));display:grid;place-items:center;border-radius:calc(14*var(--u));background:radial-gradient(#ffe7a0,#f4ac2c 60%,#d88a1a);color:#2a1700;font:800 calc(17*var(--u))/1 var(--text);font-style:normal;box-shadow:0 0 calc(9*var(--u)) rgba(255,180,60,.75)}
+:where(html:not(.ui2)) #hud #bQuest em[hidden]{display:none}
 }
 /* below the painted bar: the Quests button is an ordinary round button like the bell */
-@media(max-width:1100px){#hud #bQuest{position:relative;display:grid;place-items:center;width:2.8rem;height:2.8rem;padding:0;flex:none;border-radius:50%;border:1.5px solid #b8862e;background:#06201f;color:#f3b738}#hud #bQuest>span{display:none}#hud #bQuest .ic{width:1.5rem;height:1.5rem}#hud #bQuest em{position:absolute;right:-.3rem;top:-.3rem;min-width:1.1rem;height:1.1rem;border-radius:.6rem;display:grid;place-items:center;background:#f4ac2c;color:#2a1700;font:800 .7rem/1 var(--text);font-style:normal}#hud #bQuest em[hidden]{display:none}}
+@media(max-width:1100px){:where(html:not(.ui2)) #hud #bQuest{position:relative;display:grid;place-items:center;width:2.8rem;height:2.8rem;padding:0;flex:none;border-radius:50%;border:1.5px solid #b8862e;background:#06201f;color:#f3b738}:where(html:not(.ui2)) #hud #bQuest>span{display:none}:where(html:not(.ui2)) #hud #bQuest .ic{width:1.5rem;height:1.5rem}:where(html:not(.ui2)) #hud #bQuest em{position:absolute;right:-.3rem;top:-.3rem;min-width:1.1rem;height:1.1rem;border-radius:.6rem;display:grid;place-items:center;background:#f4ac2c;color:#2a1700;font:800 .7rem/1 var(--text);font-style:normal}:where(html:not(.ui2)) #hud #bQuest em[hidden]{display:none}}

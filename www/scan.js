@@ -1,5 +1,5 @@
 // The scanning screen, after the owner's design: a painted scene, a detector of bronze, light in the grass and the panel below.
-{ const i = new Image(); i.onload = () => { PICS.scene = i; if (view === 'field') sizeField(); }; i.src = 'img-0a3abbc8/scan/scene.webp'; }
+{ const i = new Image(); i.onload = () => { PICS.scene = i; if (view === 'field') sizeField(); }; i.src = 'img-c22ee04e/scan/scene.webp'; }
 // How the painted meadow turns into each other kind of ground: colour of the ground, how much the rest follows, the light, what floats in the air.
 const LOOK = {
   grass: { air: 'fly' }, heath: { c: [1.1, .85, .95], a: .15, air: 'fly' }, mud: { c: [1.2, .98, .66], a: .12, air: 'fly' }, peat: { c: [.98, .80, .58], a: .22, dim: .9, air: 'fly' }, ash: { c: [1.02, .98, .97], a: .4, dim: .92, air: 'ember' }, gravel: { c: [1.18, 1.2, 1.2], a: .35, air: 'dust' },
@@ -101,7 +101,7 @@ function scanDraw(o, dt, n, s, sec, myth) {
 const ghostOf = v => v < 40 ? { k: 'nail', m: 'iron', g: 1 } : v < 47.5 ? { k: 'jug', m: 'clay', g: 1 } : v < 65 ? { k: 'coinRaven', m: 'bronze', g: 1 } : v < 83 ? { k: 'tidering', m: 'silver', g: 1 } : { k: 'sunward', m: 'gold', g: 1 };
 function lootPaint() {
   const el = $('loot'), i = F.i; if (i < 0) return; const sec = SITES[i].secret, O = oddsNow(), ks = sec ? [] : relicsAt(i).sort((a, b) => RELICS[a].d - RELICS[b].d || RELICS[a].v - RELICS[b].v), f = ks.find(k => RELICS[k].f), mine = myMyths().length, rows = ks.map(k => { const r = RELICS[k], n = copies(k).length, got = !!W.seen[k]; return [got, hue[r.r], picSlot(S.world, k, got), relTx(k)[0], t(r.r), n ? t('lHave', { n }) : t(got ? 'lHad' : 'lMiss'), pct(O[r.d - 1] / ks.filter(q => RELICS[q].d === r.d).length)]; });
-  if (f != null) rows.push([!!W.seen[f], '#7ff2fb', fragPic(S.world, i, stoneGot(S.world, i)), fragName(S.world, i), t('rFrag'), t(W.seen[f] ? 'lHaveF' : 'lMiss'), '']); if (!sec && !S.world) rows.push([mine > 0, hue.mythic, '<img src="img-0a3abbc8/frag/w2.webp" alt="">', t('rMyth'), t('lDay'), mine ? t('lHave', { n: mine }) : t('lMiss'), '']);
+  if (f != null) rows.push([!!W.seen[f], '#7ff2fb', fragPic(S.world, i, stoneGot(S.world, i)), fragName(S.world, i), t('rFrag'), t(W.seen[f] ? 'lHaveF' : 'lMiss'), '']); if (!sec && !S.world) rows.push([mine > 0, hue.mythic, '<img src="img-c22ee04e/frag/w2.webp" alt="">', t('rMyth'), t('lDay'), mine ? t('lHave', { n: mine }) : t('lMiss'), '']);
   const have = rows.filter(q => q[0]).length; if (!el.firstChild) el.innerHTML = '<h3></h3><ul></ul><div class="mm2"><canvas id="mini"></canvas></div>'; el.classList.toggle('sec', !!sec);
   el.children[0].innerHTML = `${ic('chest')}<span>${t('rewards')}</span><b>${have} / ${rows.length}</b>`; el.children[1].innerHTML = rows.map(([g, c, p, a, b, s, n]) => `<li class="${g ? 'has' : 'miss'}" style="--q:${c}" title="${a}: ${s}"><span class="tile">${p}</span><span><b>${a}</b><small><i>${b}</i>${s}</small></span>${n ? `<em title="${t('hm').mk.ch}">${n}</em>` : ''}</li>`).join(''); fillPics(el.children[1]);
 }

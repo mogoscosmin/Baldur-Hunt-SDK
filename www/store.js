@@ -40,7 +40,7 @@ const Store = (() => {
   // the website: where to get the apps
   function getApp(id) {
     const g = id && GOODS.find(q => q.id === id), box = $('ask'), btn = (k, name, sub) => links[k] ? `<a class="g store" href="${esc(links[k])}" target="_blank" rel="noopener">${ic(k === 'ios' ? 'apple' : 'play')}<span><small>${sub}</small>${name}</span></a>` : `<span class="b store off">${ic(k === 'ios' ? 'apple' : 'play')}<span><small>${t('appSoon')}</small>${name}</span></span>`;
-    box.innerHTML = `<div id="inf" class="fr getapp" role="dialog" aria-label="${t('appT')}"><button class="xb" data-x="1" aria-label="${t('close')}">${ic('x')}</button><div class="scr"><div class="ih"><span class="tile"><img src="img-0a3abbc8/mark.webp" alt=""></span><div><h2>${t('appT')}</h2><p>${g ? t('appBuy', { n: goodName(g), p: label(g) }) : t('appL')}</p></div></div>
+    box.innerHTML = `<div id="inf" class="fr getapp" role="dialog" aria-label="${t('appT')}"><button class="xb" data-x="1" aria-label="${t('close')}">${ic('x')}</button><div class="scr"><div class="ih"><span class="tile"><img src="img-c22ee04e/mark.webp" alt=""></span><div><h2>${t('appT')}</h2><p>${g ? t('appBuy', { n: goodName(g), p: label(g) }) : t('appL')}</p></div></div>
       <div class="stores">${btn('android', 'Google Play', t('getOn'))}${btn('ios', 'App Store', t('dlOn'))}</div><p class="q2">${t('appSame')}</p></div></div>`;
     box.hidden = false; box.onclick = e => { const b = e.target.closest('button'); if (e.target === box || b && b.dataset.x) box.hidden = true; };
   }
